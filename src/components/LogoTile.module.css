@@ -1,0 +1,55 @@
+/* LogoTile — flat solid tonal surface (content-tile rule: no border, no
+   shadow), tight 4px radius. The caller sets width + height. */
+.tile {
+  position: relative;
+  display: inline-grid;
+  /* One track exactly the tile's size: a logo box taller than the tile (a
+     square PNG with a wide wordmark) then overflows evenly both ways and
+     stays centred, instead of growing the track downward. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-color-secondary);
+  color: var(--text-color-primary);
+}
+
+/* The logo's box: 60% of the tile's width, times the per-logo scale; height
+   follows the art's own ratio. */
+.logo {
+  display: grid;
+  place-items: center;
+  width: calc(60% * var(--logo-scale, 1));
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mask {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask: var(--logo-mask) center / contain no-repeat;
+  -webkit-mask: var(--logo-mask) center / contain no-repeat;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  line-height: 18px;
+  letter-spacing: var(--tracking-18);
+}

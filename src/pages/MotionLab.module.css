@@ -37,7 +37,8 @@
   corner-shape: round;
   font: inherit;
   font-size: var(--text-sm);
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-14);
   color: var(--text-color-secondary);
   background: var(--glass-item-hover);
   border: 1px solid var(--glass-border);
@@ -71,6 +72,7 @@
   display: flex;
   justify-content: space-between;
   font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   color: var(--text-color-secondary);
 }
 .sliderLabel strong {
@@ -89,6 +91,7 @@
   corner-shape: round;
   font: inherit;
   font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   color: var(--text-color-primary);
   background: var(--glass-item-active);
   border: 1px solid var(--glass-border);

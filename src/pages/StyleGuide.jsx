@@ -25,17 +25,14 @@ const SAMPLE = 'Human-centered by design'
 // weight + tracking. The roles Figma defines carry its exact px leading; the
 // ones marked "code" have no Figma variable yet.
 const typeScale = [
-  { label: 'type-heading', cls: 'type-heading', size: '32 / 36', weight: 'Medium', track: '−4%' },
-  { label: 'type-heading-sm', cls: 'type-heading-sm', size: '24 / 26', weight: 'Medium', track: '−4%' },
-  { label: 'type-body-xl', cls: 'type-body-xl', size: '20 / 24', weight: 'Medium', track: '−3%' },
-  { label: 'type-body-lg', cls: 'type-body-lg', size: '18 / 24', weight: 'Medium', track: '−3%' },
-  { label: 'type-body', cls: 'type-body', size: '16 / 20', weight: 'Medium', track: '−3%' },
-  { label: 'type-body-sm', cls: 'type-body-sm', size: '14 / 18', weight: 'Medium', track: '−2.5%' },
-  { label: 'type-ui-14', cls: 'type-ui-14', size: '14 / 14', weight: 'Medium', track: '−3%' },
-  { label: 'type-ui-12', cls: 'type-ui-12', size: '12 / 12', weight: 'Medium', track: '−2.5%' },
-  { label: 'type-label', cls: 'type-label', size: '14 / 1.2', weight: 'Medium', track: '−3%' },
-  { label: 'type-caption', cls: 'type-caption', size: '12 / 16', weight: 'Medium', track: '−2.5%' },
-  { label: 'type-overline', cls: 'type-overline', size: '12 / 1 · code', weight: 'Medium', track: '+8% · uppercase' },
+  { label: 'type-display', cls: 'type-display', size: 'fluid / 0.95 (67px at 1440)', weight: '500', track: '−1% · hero only' },
+  { label: 'type-title', cls: 'type-title', size: '48 / 48 (32 on phones)', weight: '500', track: '−2% · section titles' },
+  { label: 'type-heading', cls: 'type-heading', size: '32 / 35.2', weight: '500', track: '−1%' },
+  { label: 'type-body-lg', cls: 'type-body-lg', size: '18 / 25.2', weight: '450', track: '−1%' },
+  { label: 'type-body', cls: 'type-body', size: '16 / 22.4', weight: '400', track: '−1%' },
+  { label: 'type-body-sm', cls: 'type-body-sm', size: '14 / 19.6', weight: '450', track: '−1%' },
+  { label: 'type-ui-14', cls: 'type-ui-14', size: '14 / 14', weight: '450', track: '−1% · controls' },
+  { label: 'type-overline', cls: 'type-overline', size: '14 / 14', weight: '450', track: '+7% · uppercase' },
 ]
 
 const surfaces = [
@@ -44,10 +41,13 @@ const surfaces = [
   { title: 'Surface · Tertiary', token: '--surface-color-tertiary', light: '#E5E5E5', dark: '#2D2D2D', cls: 'bg-surface-color-tertiary' },
 ]
 
+// Greys are the ink at lower opacity; the hex shown is that opacity over the
+// card surface, so the contrast pill measures what you actually see.
 const texts = [
   { title: 'Text · Primary', token: '--text-color-primary', light: '#000000', dark: '#FFFFFF', cls: 'text-color-primary' },
-  { title: 'Text · Secondary', token: '--text-color-secondary', light: '#525252', dark: '#A3A3A3', cls: 'text-color-secondary' },
-  { title: 'Text · Tertiary', token: '--text-color-tertiary', light: '#737373', dark: '#D4D4D4', cls: 'text-color-tertiary' },
+  { title: 'Text · Secondary · ink 80%', token: '--text-color-secondary', light: '#313131', dark: '#D1D1D1', cls: 'text-color-secondary' },
+  { title: 'Text · Tertiary · ink 60%', token: '--text-color-tertiary', light: '#626262', dark: '#A3A3A3', cls: 'text-color-tertiary' },
+  { title: 'Text · Quaternary · ink 40%', token: '--text-color-quaternary', light: '#939393', dark: '#767676', cls: 'text-color-quaternary' },
 ]
 
 const borders = [
@@ -64,7 +64,7 @@ const neutrals = [
   ['1000', '#000000'],
 ]
 
-// Full character set (BDO Grotesk)
+// Full character set (SK Sans)
 const GLYPHS = [
   ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   ...'abcdefghijklmnopqrstuvwxyz',
@@ -171,8 +171,8 @@ const elevation = [
 // that's only ever in one. The dark tokens live on `html.dark`, so a nested
 // subtree can't flip them — these constants are the honest stand-in.
 const THEME_VALUES = {
-  light: { surface: '#FFFFFF', surface2: '#F5F5F5', textP: '#000000', textS: '#525252', accent: '#000000', onAccent: '#FFFFFF' },
-  dark: { surface: '#000000', surface2: '#1A1A1A', textP: '#FFFFFF', textS: '#A3A3A3', accent: '#FFFFFF', onAccent: '#000000' },
+  light: { surface: '#FFFFFF', surface2: '#F5F5F5', textP: '#000000', textS: '#313131', accent: '#000000', onAccent: '#FFFFFF' },
+  dark: { surface: '#000000', surface2: '#1A1A1A', textP: '#FFFFFF', textS: '#D1D1D1', accent: '#FFFFFF', onAccent: '#000000' },
 }
 
 // WCAG contrast — computed, never guessed (rule #8). sRGB relative luminance →
@@ -581,7 +581,7 @@ function StyleGuide() {
               ))}
             </ol>
             <div className={styles.coverTags}>
-              {['BDO Grotesk', 'Light / Dark', 'Frosted glass', 'Design tokens'].map((t) => (
+              {['SK Sans', 'Light / Dark', 'Frosted glass', 'Design tokens'].map((t) => (
                 <span
                   key={t}
                   className={`glass font-mono text-color-secondary ${styles.coverTag}`}
@@ -661,8 +661,9 @@ function StyleGuide() {
           <section>
             <ScrollAnimation>
               <SectionHeading id="typography" overline="Foundations" title="Typography">
-                One typeface, two weights. Type is set with semantic roles — display, heading,
-                body, label — each bundling size, weight and line-height (sizes 10–48).
+                SK Sans, Simon's own typeface. Three weights (400 body, 450 UI, 500 headings),
+                six sizes with big jumps (14 · 16 · 18 · 32 · 48 · fluid hero), −1% tracking, and
+                grey text made from the ink at 0.8 / 0.6 / 0.4 opacity.
               </SectionHeading>
             </ScrollAnimation>
 
@@ -673,7 +674,7 @@ function StyleGuide() {
                     Aa
                   </span>
                   <div className={styles.typeAaRow}>
-                    <span className={`text-color-primary ${styles.typeInterLabel}`}>BDO Grotesk</span>
+                    <span className={`text-color-primary ${styles.typeInterLabel}`}>SK Sans</span>
                     <MonoMeta>Aa–Zz · 0–9</MonoMeta>
                   </div>
                 </div>
@@ -683,6 +684,13 @@ function StyleGuide() {
                     <div className={styles.typeWeightText}>
                       <p className={`text-color-primary ${styles.typeWeightName}`}>Regular</p>
                       <MonoMeta>weight 400</MonoMeta>
+                    </div>
+                  </div>
+                  <div className={`glass-panel ${styles.typeWeightCard}`}>
+                    <span className={`text-color-primary ${styles.typeAg}`} style={{ fontWeight: 'var(--weight-book)' }}>Ag</span>
+                    <div className={styles.typeWeightText}>
+                      <p className={`text-color-primary ${styles.typeWeightName}`}>Book</p>
+                      <MonoMeta>weight 450</MonoMeta>
                     </div>
                   </div>
                   <div className={`glass-panel ${styles.typeWeightCard}`}>
@@ -725,17 +733,17 @@ function StyleGuide() {
               <div className={styles.group}>
                 <Overline>In running text · type-body</Overline>
                 <p className={`type-body text-color-secondary ${styles.runningText}`}>
-                  Type is the hero. Set in BDO Grotesk across two weights, every role pairs a
+                  Type is the hero. Set in SK Sans across three weights, every role pairs a
                   size with its line-height and tracking so paragraphs hold a calm, even rhythm
-                  at any length — the negative tracking tightens display sizes without ever
-                  pinching body copy, which keeps long reading comfortable and unhurried.
+                  at any length. A light −1% tracking at every size keeps body copy open and
+                  headlines dense, which keeps long reading comfortable and unhurried.
                 </p>
               </div>
             </ScrollAnimation>
 
             <ScrollAnimation>
               <div className={styles.group}>
-                <Overline>Character set · BDO Grotesk</Overline>
+                <Overline>Character set · SK Sans</Overline>
                 <div className={styles.charGrid}>
                   {GLYPHS.map((g, i) => (
                     <div key={i} className={`glass-item ${styles.charCell}`}>

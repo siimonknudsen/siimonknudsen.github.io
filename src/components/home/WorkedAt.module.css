@@ -244,8 +244,8 @@
 .ttName {
   margin: 0 0 var(--space-8);
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-16-snug);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-16);
   color: var(--text-color-primary);
 }
 
@@ -267,16 +267,18 @@
 
 .ttRow dt {
   font-size: var(--text-sm);
-  line-height: 18px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
   color: var(--text-color-secondary);
 }
 
 .ttRow dd {
   margin: 0;
   font-size: var(--text-sm);
-  line-height: 18px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
   color: var(--text-color-primary);
 }
 

@@ -46,19 +46,19 @@
 .title {
   margin: 0;
   color: var(--text-on-media);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-20-snug);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-18);
+  letter-spacing: var(--tracking-18);
 }
 
 .description {
   margin: 0;
   color: var(--neutral-300);
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-16-snug);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
   text-wrap: pretty;
   /* No reserved height. It used to hold the longest description's box on every
      card so the TITLES landed on one line across the row; Simon's call is that
@@ -106,16 +106,17 @@
 
   .title {
     font-size: var(--text-base);
-    line-height: 20px;
+    line-height: var(--leading-16);
     /* Tracking is calibrated per size, so a size change has to bring its own
        (the base rule's is tuned for 20px). */
-    letter-spacing: var(--tracking-16-snug);
+    letter-spacing: var(--tracking-16);
   }
 
   .description {
     font-size: var(--text-sm);
-    line-height: 20px;
-    letter-spacing: var(--tracking-14-base);
+    font-weight: var(--weight-book);
+    line-height: var(--leading-14);
+    letter-spacing: var(--tracking-14);
     /* No reserve here either — at one card per row there are no neighbouring
        titles to line up with, so it only ever added empty space. The clamp
        stays at 3: the copy runs to two or three lines at this measure. */

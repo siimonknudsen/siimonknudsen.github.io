@@ -17,7 +17,8 @@
 
 .menuLabel {
   padding: var(--space-4) var(--space-12) 10px;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -40,8 +41,8 @@
 
 .workTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 20px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -49,8 +50,9 @@
 }
 
 .workSubtitle {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 /* Chevron revealed on hover, centred on the row's right edge. */
@@ -174,13 +176,14 @@
 
 .aboutNameTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .aboutNameSub {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .aboutList {
@@ -212,8 +215,8 @@
 
 .contactTitle {
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 22px;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-16);
 }
 
 .contactList {
@@ -262,13 +265,14 @@
 
 .contactMetaTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .contactMetaSub {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -282,7 +286,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
 }
 
 .statusDot {
@@ -404,15 +409,16 @@
 
 .brandName {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
-  letter-spacing: var(--tracking-14-tight);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 .brandRole {
-  font-size: var(--text-xs);
-  line-height: 16px;
-  letter-spacing: var(--tracking-12-tight);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 /* Center — nav triggers */
@@ -434,7 +440,7 @@
 
 .trigger {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
   padding: var(--space-8) var(--space-16);
   white-space: nowrap;
   /* Text-only trigger — no background pill or border; the label colour shifts
@@ -463,7 +469,7 @@
   display: block;
   /* Control type (see `.type-ui-14`); the leading is also the roll's travel. */
   line-height: 14px;
-  letter-spacing: var(--tracking-14-snug);
+  letter-spacing: var(--tracking-14);
   transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
@@ -796,6 +802,7 @@
   border-radius: var(--radius-xl);
   padding: var(--space-12) var(--space-16);
   font-size: var(--text-base);
+  font-weight: var(--weight-book);
 }
 
 /* ── Mobile accordion (reveals each page's dropdown cards) ───────── */
@@ -811,6 +818,7 @@
   width: 100%;
   font: inherit;
   font-size: var(--text-base);
+  font-weight: var(--weight-book);
   background: transparent;
   border: none;
   cursor: pointer;

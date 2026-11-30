@@ -7,6 +7,14 @@ detail). Format is lightweight ADR (Architecture Decision Record).
 
 ---
 
+## 2026-11 — Back to Inter (self-hosted)
+
+Simon tried Inter across the site and kept it. Self-hosted via
+`@fontsource-variable/inter` (opsz + wght axes) so there is no Google request.
+Inter's native metrics are already balanced, so the BDO metric overrides and the
+re-baked binary below no longer apply; the BDO font files and `@font-face` were
+removed (recoverable from git). Supersedes the 2026-06 entries on BDO metrics.
+
 ## 2026-06 — Font vertical metrics baked into the binary (iPhone fix)
 
 The `@font-face` `ascent/descent/line-gap-override` centring fix (2026-06-07) is

@@ -56,9 +56,7 @@ probably wrong.
 Confident, minimal, **editorial** — atmospheric, not decorative. Big statement type is the
 hero; one clear focal point; lots of negative space. **Depth from light** (shaders, glass,
 glow, soft tinted shadows) — **never hard borders/boxes** (he actively dislikes them). Restrained
-black / white / grey — no brand hue, **Medium (500) is the minimum weight**
-(nothing at 400), and the type scale is **seven sizes: 12 · 14 · 16 · 18 · 20 ·
-24 · 32** (no 10/40/48 — see DESIGN_SYSTEM). **Motion is calm, slow, relaxing** — never
+black / white / grey — no brand hue. **Type follows the Sana Labs model (2026-11-30)** in **SK Sans** (his own font): sizes **14 · 16 · 18 · 32 · 48 + fluid hero**, weights **400 body / 450 UI / 500 headings**, −1% tracking, 1.4 text leading, greys = ink at 0.8/0.6/0.4 opacity, 48px section titles (see DESIGN_SYSTEM §3). **Motion is calm, slow, relaxing** — never
 bouncy/attention-grabbing. Must never read **templated / AI-generated** (no numbered eyebrows,
 no redundant labels, no clutter). **Priority of effort: typography + spacing ≈ 80% → imagery →
 motion (last 20%).** He consistently wants **more breathing room** — when unsure, give whitespace

@@ -23,9 +23,9 @@
 }
 
 .word {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-20-tight);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-18);
 }
 
 /* Thin progress line that fills left → right */

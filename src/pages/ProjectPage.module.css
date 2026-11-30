@@ -49,8 +49,8 @@
   color: var(--text-color-primary);
   font-size: var(--text-3xl);
   font-weight: var(--weight-medium);
-  line-height: 36px;
-  letter-spacing: var(--tracking-32-tight);
+  line-height: var(--leading-32);
+  letter-spacing: var(--tracking-32);
   text-wrap: balance;
 }
 
@@ -58,9 +58,9 @@
   margin: 0;
   color: var(--text-color-secondary);
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-16-snug);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
   text-wrap: pretty;
 }
 
@@ -108,16 +108,18 @@
   margin: 0;
   color: var(--text-color-secondary);
   font-size: var(--text-sm);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 .detailValue {
   margin: 0;
   color: var(--text-color-primary);
   font-size: var(--text-sm);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 /* ── Prose blocks ───────────────────────────────────────────────────────── */
@@ -132,18 +134,18 @@
   margin: 0;
   color: var(--text-color-secondary);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 .blockBody {
   margin: 0;
   color: var(--text-color-primary);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
   text-wrap: pretty;
 }
 
@@ -163,9 +165,9 @@
   margin: 0;
   color: var(--text-color-primary);
   font-size: var(--text-lg);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-18-snug);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-18);
+  letter-spacing: var(--tracking-18);
 }
 
 .relatedGrid {

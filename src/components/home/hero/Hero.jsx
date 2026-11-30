@@ -2,24 +2,18 @@ import Button from '../../buttons/Button'
 import WordReveal from '../WordReveal'
 import WorkedAt from '../WorkedAt'
 import Atmosphere from './Atmosphere'
+import LogoTile from '../../LogoTile'
+import { LenusMark, BeefitLogo, ZliideLogo } from '../WorkedAtLogos'
+import { AVATAR_SRC, onAvatarError } from '../../../lib/avatar'
 import { Reveal } from '../../motion'
 import styles from './Hero.module.css'
 
 /**
- * Hero — the front page's opening. Statement type, a short lead and the two
- * CTAs, left-aligned in the page's content column, over the halo light-field.
- *
- * The type sizes are the design system's (32/36 headline · 14/20 lead · 14
- * button labels); the craft is in the relationships:
- *
- *  - Tonal emphasis INSIDE the headline: the connective phrase drops to the
- *    secondary ink so "Product designer" and the industries read first —
- *    hierarchy without a single extra element.
- *  - Spacing by grouping (Gestalt proximity): headline→lead is 20px (one line
- *    of the lead's own leading — same thought), lead→CTAs is 32px (a clear
- *    group boundary between message and action, without the drift 40 had).
- *  - Two measures, not one: the headline keeps its 513/1256 statement box,
- *    the lead caps at a true reading measure (~62ch).
+ * Hero — the front page's opening: one centred 56/60 statement headline with
+ * inline tiles (Simon's photo + company logos) and the two CTAs, over the halo
+ * light-field. The connective phrase drops to the secondary ink so the name
+ * and "fast-paced SaaS startups" read first. (The lead paragraph was removed,
+ * Simon 2026-11-25.)
  *
  * `backdrop` overrides the light-field — used ONLY by the dev-time
  * HeroExplorer to preview other atmospheres (pass `null` for a flat ground).
@@ -38,9 +32,21 @@ function Hero({ backdrop }) {
           <WordReveal
             as="h1"
             segments={[
-              { text: 'Product designer' },
-              { text: 'with five years of experience across', className: styles.dim },
-              { text: 'health tech, retail and adtech.' },
+              { text: 'Simon Knudsen' },
+              {
+                node: (
+                  <LogoTile
+                    src={AVATAR_SRC}
+                    onError={onAvatarError}
+                    className={styles.photoTile}
+                  />
+                ),
+              },
+              { text: 'is a product designer with five years at', className: styles.dim },
+              { text: 'fast-paced SaaS startups like' },
+              { node: <LogoTile Logo={LenusMark} scale={0.5} label="Lenus" className={styles.logoTile} /> },
+              { node: <LogoTile Logo={BeefitLogo} scale={1.15} label="Beefit" className={styles.logoTile} /> },
+              { node: <LogoTile Logo={ZliideLogo} scale={1.05} label="Zliide" className={styles.logoTile} /> },
             ]}
             delayMs={300}
             stepMs={90}
@@ -48,11 +54,6 @@ function Hero({ backdrop }) {
             className={styles.headline}
           />
 
-          <Reveal as="p" preset="fade-up" immediate delay={900} className={styles.lead}>
-            I take products from user research through UI, prototyping and testing to
-            shipped front-end code — and build the design systems that keep them
-            consistent, so ideas reach users faster and arrive intact.
-          </Reveal>
 
           {/* `immediate` plays on MOUNT (a timed entrance) instead of on scroll —
               the CTAs sit below the scroll-observer's trigger line, so a scroll

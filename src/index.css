@@ -1,33 +1,9 @@
 /* ============================================================
    WEBFONTS
    ============================================================ */
-/* BDO Grotesk — LCTipografi, SIL OFL 1.1 (self-hosted). Variable
-   weight axis 300–900. The site's primary typeface. */
-@font-face {
-  font-family: 'BDO Grotesk';
-  src: url('/fonts/BDOGrotesk-VF-balanced.woff2') format('woff2');
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-  /* ── Balanced vertical metrics (the global "font looks centred" fix) ──────
-     BDO Grotesk ships a top-heavy box: native ascent 800 / descent 177 / cap
-     729 (per 1000 em), so its letters sit ~5.5% high in any box — visible in
-     every centred UI label AND as uneven space above text everywhere. We
-     rewrite the metrics at the source so caps are optically centred for ALL
-     uses: the box is balanced when `ascent − descent = cap-height (729)`, so
-     ascent 906 / descent 177. line-gap 294 keeps `line-height: normal` at its
-     original ~1.38 (most text uses explicit line-heights, unaffected). This
-     supersedes per-component `text-box-trim`. Descent is held at the 177
-     descender ink so g/j/p/y never clip. See DESIGN_LOG / DESIGN_SYSTEM.
-     ⚠ WebKit (ALL iPhone browsers + desktop Safari) ignores these override
-     descriptors — so the SAME metrics are baked into the font binary itself
-     (hhea + OS/2 typo tables, "-balanced" file). The overrides below are kept
-     as matching duplicates for Chrome/Firefox; if the metrics ever change,
-     re-bake the binary too (fontTools — see DECISIONS.md). */
-  ascent-override: 90.6%;
-  descent-override: 17.7%;
-  line-gap-override: 29.4%;
-}
+/* SK Sans (Simon's own, BDO Grotesk based, SIL OFL 1.1): self-hosted variable
+   font, weight 300-900, declared with @font-face below the tokens and
+   preloaded in index.html. Replaced Inter 2026-11-30. */
 
 /* ============================================================
    DESIGN TOKENS — PRIMITIVES
@@ -89,42 +65,40 @@
   --text-on-media: #fff;
   --accent-on-media: #fff;
 
-  /* — Typography — */
-  --font-sans: 'BDO Grotesk', system-ui, -apple-system, sans-serif;
+  /* — Typography (Sana Labs model, Simon 2026-11-30) — */
+  /* SK Sans: Simon's own variable font (BDO Grotesk based, weight 300-900).
+     It has no optical-size axis, so per-role optical sizing is done with
+     per-role tracking and leading instead. */
+  --font-sans: 'SK Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
-  --text-xs: 12px;
+  /* Few sizes, big jumps: 14 · 16 · 18 · 32 · 48 · fluid hero. 14 is the floor. */
   --text-sm: 14px;
   --text-base: 16px;
   --text-lg: 18px;
-  --text-xl: 20px;
-  --text-2xl: 24px;
   --text-3xl: 32px;
-  /* Medium is the floor and the only weight the system uses; `regular` stays
-     only for the design-system page's own specimen. */
+  --text-4xl: 48px; /* section titles */
+  --text-display: clamp(36px, 4.65vw, 80px); /* hero only: grows with the screen (67px at 1440) */
+  /* 400 body · 450 UI, nav and links · 500 headings. Never above 500. */
   --weight-regular: 400;
+  --weight-book: 450;
   --weight-medium: 500;
-  /* Negative tracking scale. Modern, tight feel; graduated because tight
-     tracking aids large display but HURTS legibility at small sizes (see
-     DECISIONS). Applied across all .type-* roles; overline stays positive. */
-  /* Deliberately tight ramp (Simon's preference): everything sits in roughly
-     the −2% to −5% band, tightest on display. Overrides the usual "body ≈ 0"
-     best practice on purpose — see DESIGN_KNOWLEDGE §6.8. */
-  /* Tracking, in pixels per size — mirrors the Figma `Tracking/*` variables.
-     (Figma resolves a bound letter-spacing variable as PIXELS, so percentages
-     can't be tokenised there; these are size x percent, precomputed.) */
-  --tracking-32-tight: -1.28px;
-  --tracking-24-tight: -0.96px;
-  --tracking-20-snug: -0.6px;
-  --tracking-18-snug: -0.54px;
-  --tracking-16-snug: -0.48px;
-  --tracking-14-snug: -0.42px;
-  --tracking-14-base: -0.35px;
-  --tracking-12-base: -0.3px;
-  --tracking-20-tight: -0.8px;
-  --tracking-14-tight: -0.56px;
-  --tracking-12-tight: -0.48px;
-  --tracking-12-wide: 0.24px;
-  --tracking-12-label: 0.96px;
+  /* Leading: 1.4 for text, 1.1 at 32, 1.0 at 48, 0.95 for the hero. */
+  --leading-14: 19.6px;
+  --leading-16: 22.4px;
+  --leading-18: 25.2px;
+  --leading-32: 35.2px;
+  --leading-48: 48px;
+  --leading-display: 0.95;
+  /* Tracking: -1% at every size, -2% on 48px section titles. */
+  --tracking-14: -0.14px;
+  --tracking-16: -0.16px;
+  --tracking-18: -0.18px;
+  --tracking-32: -0.32px;
+  --tracking-48: -0.96px;
+  --tracking-display: -0.01em;
+  /* Positive tracking stays only for the few uppercase labels. */
+  --tracking-caps: 0.28px;
+  --tracking-overline: 0.98px;
 
   /* — Spacing (4px base; curated scale) — */
   --space-0: 0px;
@@ -300,9 +274,12 @@ html.dark {
   --surface-2: var(--neutral-900); /* #1a1a1a */
   --surface-3: var(--neutral-850); /* #1e1e1e */
   --surface-4: var(--neutral-800); /* #2d2d2d — highest emphasis */
+  /* Grey text = the ink at lower opacity (Sana model, 2026-11-30):
+     1 primary · 0.8 lead (secondary) · 0.6 meta (tertiary) · 0.4 eyebrows and dates (quaternary). */
   --text-color-primary: var(--neutral-0);
-  --text-color-secondary: var(--neutral-400);
-  --text-color-tertiary: var(--neutral-300);
+  --text-color-secondary: var(--transparent-light-80);
+  --text-color-tertiary: var(--transparent-light-60);
+  --text-color-quaternary: var(--transparent-light-40);
   --border-color-primary: var(--neutral-850);
   --border-color-secondary: var(--neutral-700);
   --border-color-on-primary: var(--neutral-850);
@@ -311,8 +288,8 @@ html.dark {
   --surface-color-contrast-secondary: var(--neutral-100);
   --surface-color-contrast-tertiary: var(--neutral-200);
   --text-color-contrast-primary: var(--neutral-1000);
-  --text-color-contrast-secondary: var(--neutral-600);
-  --text-color-contrast-tertiary: var(--neutral-500);
+  --text-color-contrast-secondary: var(--transparent-dark-80);
+  --text-color-contrast-tertiary: var(--transparent-dark-60);
   /* Frosted glass (dark). Darkened for the flat black ground: the old values
      (58,58,62/.58 + 48,48,52/.66) were lifted to frost the warm mesh, but on the
      flat near-black canvas they composited to a too-bright grey (Simon). These
@@ -425,10 +402,11 @@ html:not(.dark) {
   --surface-3: var(--neutral-100); /* #f5f5f5 */
   --surface-4: var(--neutral-200); /* #e5e5e5 — highest emphasis */
   --text-color-primary: var(--neutral-1000);
-  --text-color-secondary: var(--neutral-600);
-  /* 550, not 500: on the tonal card surface (#f5f5f5) neutral-500 is 4.35:1 —
-     under AA. 550 clears it on both grounds (4.89 card / 5.33 page). */
-  --text-color-tertiary: var(--neutral-550);
+  --text-color-secondary: var(--transparent-dark-80);
+  /* 0.6 clears AA on page and card. 0.4 (quaternary) does NOT: about 2.8:1,
+     used only for eyebrows and dates, on Simon's call (2026-11-30). */
+  --text-color-tertiary: var(--transparent-dark-60);
+  --text-color-quaternary: var(--transparent-dark-40);
   /* Soft editorial hairline — was neutral-850 (#1e1e1e), a near-black line on
      white that read as a hard border (against the "depth from light" DNA).
      neutral-200 keeps primary subtler than secondary, mirroring dark mode. */
@@ -440,8 +418,8 @@ html:not(.dark) {
   --surface-color-contrast-secondary: var(--neutral-900);
   --surface-color-contrast-tertiary: var(--neutral-800);
   --text-color-contrast-primary: var(--neutral-0);
-  --text-color-contrast-secondary: var(--neutral-400);
-  --text-color-contrast-tertiary: var(--neutral-300);
+  --text-color-contrast-secondary: var(--transparent-light-80);
+  --text-color-contrast-tertiary: var(--transparent-light-60);
   /* Frosted glass (light). Chrome (`--glass-bg`) = pure white @ 60% (Simon) —
      clear glass that mostly reveals frosted content on scroll (also drives the
      About skill chips / StatBand+StatCard tiles / badges, same `.glass` material).
@@ -522,6 +500,14 @@ html:not(.dark) {
   --overlay-scrim: var(--transparent-dark-60);
 }
 
+@font-face {
+  font-family: 'SK Sans';
+  src: url('/fonts/SKSans-VF.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   /* Reset (replaces Tailwind Preflight — we no longer use Tailwind) */
   *,
@@ -552,18 +538,13 @@ html:not(.dark) {
 
   body {
     font-family: var(--font-sans);
-    /* Medium is the floor for the whole site — nothing renders at 400 unless a
-       component has a specific reason to. */
-    font-weight: var(--weight-medium);
+    /* Body text is regular 400; UI roles step to 450, headings to 500. */
+    font-weight: var(--weight-regular);
     background-color: var(--surface-color-primary);
     color: var(--text-color-primary);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* Automatic optical sizing — honoured if the active font exposes an opsz
-       axis. BDO Grotesk is weight-only (no opsz), so this is a harmless no-op
-       today; kept so any future opsz-capable font is mapped per size. */
-    font-optical-sizing: auto;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -612,80 +593,76 @@ html:not(.dark) {
    can still be fine-tuned with leading-* / tracking-* utilities.
    ============================================================ */
 @layer components {
-  .type-heading {
+  /* Display: the front-page hero headline only. Fluid, 0.95 leading, -1%. */
+  .type-display {
+    font-size: var(--text-display);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+  /* Section title: 48/48, -2% (32/35.2 on phones). */
+  .type-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-48);
+    letter-spacing: var(--tracking-48);
+    text-wrap: balance;
+  }
+  @media (max-width: 640px) {
+    .type-title {
+      font-size: var(--text-3xl);
+      line-height: var(--leading-32);
+      letter-spacing: var(--tracking-32);
+    }
+  }
+  .type-heading,
+  .type-heading-sm {
     font-size: var(--text-3xl);
     font-weight: var(--weight-medium);
-    line-height: 36px;
-    letter-spacing: var(--tracking-32-tight);
+    line-height: var(--leading-32);
+    letter-spacing: var(--tracking-32);
     text-wrap: balance;
   }
-  .type-heading-sm {
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-medium);
-    line-height: 26px;
-    letter-spacing: var(--tracking-24-tight);
-    text-wrap: balance;
-  }
-  /* 20/24 regular — the largest body role (Figma `type-body-xl`). */
+  .type-body-lg,
   .type-body-xl {
-    font-size: var(--text-xl);
-    font-weight: var(--weight-medium);
-    line-height: 24px;
-    letter-spacing: var(--tracking-20-snug);
-    text-wrap: pretty;
-  }
-  .type-body-lg {
     font-size: var(--text-lg);
-    font-weight: var(--weight-medium);
-    line-height: 24px;
-    letter-spacing: var(--tracking-18-snug);
+    font-weight: var(--weight-book);
+    line-height: var(--leading-18);
+    letter-spacing: var(--tracking-18);
     text-wrap: pretty;
   }
   .type-body {
     font-size: var(--text-base);
-    font-weight: var(--weight-medium);
-    line-height: 24px;
-    letter-spacing: var(--tracking-16-snug);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
     text-wrap: pretty;
   }
-  .type-body-sm {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: 20px;
-    letter-spacing: var(--tracking-14-base);
-    text-wrap: pretty;
-  }
-  /* Control roles — buttons, chips, badges, nav items. 100% leading: the
-     component's height and padding own the box, never the line box. */
-  .type-ui-14 {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: 14px;
-    letter-spacing: var(--tracking-14-snug);
-  }
-  .type-ui-12 {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    line-height: 12px;
-    letter-spacing: var(--tracking-12-base);
-  }
-  .type-label {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: 18px;
-    letter-spacing: var(--tracking-14-snug);
-  }
+  .type-body-sm,
+  .type-label,
   .type-caption {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    line-height: 16px;
-    letter-spacing: var(--tracking-12-base);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-book);
+    line-height: var(--leading-14);
+    letter-spacing: var(--tracking-14);
+    text-wrap: pretty;
+  }
+  /* Old role names (heading-sm, body-xl, label, caption, ui-12) are aliases
+     of the nearest step on the new scale, so components need no edits. */
+  /* Control role: buttons, chips, badges, nav items. 100% leading: the
+     component's height and padding own the box, never the line box. */
+  .type-ui-14,
+  .type-ui-12 {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-book);
+    line-height: 14px;
+    letter-spacing: var(--tracking-14);
   }
   .type-overline {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    line-height: 12px;
-    letter-spacing: var(--tracking-12-label);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-book);
+    line-height: 14px;
+    letter-spacing: var(--tracking-overline);
     text-transform: uppercase;
   }
 }
@@ -732,6 +709,9 @@ html:not(.dark) {
 
   .text-color-tertiary {
     color: var(--text-color-tertiary) !important;
+  }
+  .text-color-quaternary {
+    color: var(--text-color-quaternary) !important;
   }
 
   .border-color-primary {
@@ -970,10 +950,9 @@ html:not(.dark) {
 .border-error { border-color: var(--feedback-error) !important; }
 
 /* Monospace helper (tabular data, code, specimen labels) */
-/* Retired the monospace accent — Simon wants BDO Grotesk everywhere for one
+/* Retired the monospace accent — Simon wants one typeface (Inter) everywhere for one
    consistent typeface. The `.font-mono` class is kept (48 call-sites) but now
-   renders the sans; it just carries the small "meta/label" sizing+tracking, in
-   BDO. (`--font-mono` token left defined for any genuine future code/`<pre>`;
+   renders the sans; it just carries the small "meta/label" sizing+tracking. (`--font-mono` token left defined for any genuine future code/`<pre>`;
    nothing references it since the Playground code block went.) */
 .font-mono { font-family: var(--font-sans); }
 
@@ -1007,9 +986,9 @@ html:not(.dark) {
   background-color: var(--accent);
   color: var(--accent-contrast);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
   line-height: 14px;
-  letter-spacing: var(--tracking-14-snug);
+  letter-spacing: var(--tracking-14);
   transform: translateY(-150%);
   transition: transform var(--dur-fast) var(--ease-decelerate);
 }

@@ -100,7 +100,7 @@
   padding-top: var(--space-8);
   padding-bottom: var(--space-8);
   border-radius: 6px;
-  line-height: 18px;
+  line-height: var(--leading-14);
   transition: color var(--dur-fast) var(--ease-standard),
     transform var(--dur-quick) var(--ease-standard);
 }
@@ -170,7 +170,7 @@
 
 .copyright {
   text-align: center;
-  line-height: 16px;
+  line-height: var(--leading-14);
 }
 
 @media (max-width: 640px) {

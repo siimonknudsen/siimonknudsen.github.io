@@ -12,16 +12,17 @@
   margin-right: auto;
 }
 
-/* Every section opens with the same quiet 16/24 label, 12px above its content.
+/* Every section opens with the same 48px title (32 on phones), 32px above its content (Sana model, 2026-11-30).
    Home's `.sectionHeading` and Archive's `.title` match this exactly — one
    section-heading role across the site. */
 .label {
-  margin: 0 0 var(--space-12);
+  margin: 0 0 var(--space-32);
   color: var(--text-color-primary);
-  font-size: var(--text-base);
+  font-size: var(--text-4xl);
   font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-16-snug);
+  line-height: var(--leading-48);
+  letter-spacing: var(--tracking-48);
+  text-wrap: balance;
 }
 
 /* ── Intro ──────────────────────────────────────────────────────────────────
@@ -68,80 +69,185 @@
   margin: 0;
   color: var(--text-color-secondary);
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-16-snug);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
   text-wrap: pretty;
 }
 
 /* ── Experience ─────────────────────────────────────────────────────────────
-   The label sits on the first two of seven columns; the table fills 4–7. */
-.experience {
+   Label on top, list at full content width (Simon, 2026-11-25) — the same
+   label-over-content layout Skills uses, 12px from label to list. */
+
+/* Experience as an accordion (Simon's blankit.supply "Awards" reference,
+   2026-11-25). Each job is a row: logo tile · company · dates · +/-.
+   Rows are split by a quiet hairline (the reference's device), the only lines
+   on the page. The whole header row is the button. */
+.roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.role {
+  border-bottom: 1px solid var(--border-color-primary);
+}
+
+.roleHeader {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  align-items: start;
+  grid-template-columns: 96px minmax(0, 1fr) auto 32px;
+  align-items: center;
+  column-gap: var(--space-16);
+  /* The hover wash bleeds 16px past the content edges (negative margin +
+     matching padding), so the logo and dates never move. */
+  width: calc(100% + 2 * var(--space-16));
+  margin: 0 calc(-1 * var(--space-16));
+  padding: var(--space-20) var(--space-16);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* Calm fade: in at the base duration, background only, nothing moves. */
+  transition: background-color var(--dur-base) var(--ease-standard);
 }
 
-.experienceLabel {
-  grid-column: 1 / span 2;
+/* Soft tonal wash on hover (pointer devices only, so a tap doesn't leave it
+   stuck on phones). The logo and +/- tiles step up one tone so they stay
+   visible on the wash. */
+@media (hover: hover) {
+  .roleHeader:hover {
+    background-color: var(--surface-color-secondary);
+  }
+  .roleHeader:hover .roleMark {
+    background-color: var(--surface-color-tertiary);
+  }
 }
 
-.experienceLabel .label {
-  margin-bottom: 0;
+.roleHeader:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
 
-.table {
-  grid-column: 4 / span 4;
+/* Fixed 96x56 so every company name starts on the same line, whatever the
+   logo's proportions (sized up with the 32px names, Simon 2026-11-25). The
+   logo itself comes from LogoTile. */
+.roleMark {
+  width: 96px;
+  height: 56px;
+  transition: background-color var(--dur-base) var(--ease-standard);
 }
 
-/* The ledger (experience-lab round 1, Simon's pick): the same quiet table
-   with the craft turned up — the company carries the primary ink, dates set
-   in tabular figures, columns proportioned to their content, and rows take
-   a quiet tonal wash on hover (background only, nothing moves). */
-.tableGrid {
+.roleCompany {
+  color: var(--text-color-primary);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-32);
+  letter-spacing: var(--tracking-32);
+}
+
+.roleTime {
+  color: var(--text-color-quaternary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The +/- tile: two 12px bars; the vertical one turns flat to make the minus. */
+.roleToggle {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-color-secondary);
+  transition: background-color var(--motion-ui-dur) var(--motion-ui-ease);
+}
+
+@media (hover: hover) {
+  .roleHeader:hover .roleToggle {
+    background-color: var(--surface-color-tertiary);
+  }
+}
+
+.roleToggle::before,
+.roleToggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  border-radius: 1px;
+  background-color: var(--text-color-primary);
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+.roleToggle::after {
+  transform: rotate(90deg);
+}
+
+.role[data-open] .roleToggle::after {
+  transform: rotate(0deg);
+}
+
+/* Height animates via grid rows (0fr -> 1fr), so no measuring in JS. */
+.rolePanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-standard);
+}
+
+.role[data-open] .rolePanel {
+  grid-template-rows: 1fr;
+}
+
+.rolePanelInner {
+  overflow: hidden;
+  min-height: 0;
+  /* No indent: all panel text starts on the list's left edge, under the logo
+     tile (Simon, 2026-11-25). */
+}
+
+.roleMeta,
+.roleStory dd {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--text-color-secondary);
+  /* 20/28 (Simon, 2026-11-25): the open row reads as content, not a caption. */
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-18);
+  letter-spacing: var(--tracking-18);
+  text-wrap: pretty;
+}
+
+.roleMeta {
+  color: var(--text-color-primary);
+}
+
+/* The three-part story: a quiet 14px label over each 20px answer, so the
+   eye can jump straight to "what I did" or "the result". */
+.roleStory {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-20);
+  margin: var(--space-24) 0 var(--space-32);
 }
 
-.tableHead,
-.tableRow {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr 0.9fr 1.1fr;
-  column-gap: var(--space-16);
-  padding: var(--space-8) var(--space-12);
-  margin: 0 calc(-1 * var(--space-12));
-  border-radius: var(--radius-sm);
-  color: var(--text-color-secondary);
+.roleStory dt {
+  margin-bottom: var(--space-4);
+  color: var(--text-color-quaternary);
   font-size: var(--text-sm);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
-}
-
-/* The head sits at the same 14/20 as the rows it labels — only the ink
-   separates it (Simon's call, 2026-09-14). It was 12/16 with the 12px
-   tracking; the size step was doing work the colour already does, and 12px is
-   below the floor the rest of the page holds to. */
-.tableHead {
-  padding-bottom: var(--space-4);
-  color: var(--text-color-tertiary);
-}
-
-.tableRow {
-  transition: background-color var(--dur-quick) var(--ease-standard);
-}
-
-.tableRow:hover {
-  background-color: var(--surface-color-secondary);
-}
-
-/* Dates align as a true column; the company is what you scan for. */
-.tableRow > :nth-child(1) {
-  font-variant-numeric: tabular-nums;
-}
-
-.tableRow > :nth-child(2) {
-  color: var(--text-color-primary);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 /* ── Skills ─────────────────────────────────────────────────────────────── */
@@ -162,16 +268,13 @@
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 1023px) {
-  .intro,
-  .experience {
+  .intro {
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: var(--space-32);
   }
   .introLabel,
   .portrait,
-  .bio,
-  .experienceLabel,
-  .table {
+  .bio {
     grid-column: 1 / -1;
   }
   .portrait {
@@ -193,30 +296,42 @@
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: var(--space-8);
   }
-  .tableHead,
-  .tableRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4) var(--space-12);
+  /* Phones: the dates drop under the company so the name keeps the width;
+     the panel loses its tile indent and uses the full measure. */
+  .roleMark {
+    width: 72px;
+    height: 40px;
   }
-  .tableHead {
-    display: none;
+  .roleHeader {
+    width: calc(100% + 2 * var(--space-12));
+    margin: 0 calc(-1 * var(--space-12));
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+    grid-template-columns: 72px minmax(0, 1fr) 32px;
+    grid-template-areas:
+      'mark company toggle'
+      'mark time toggle';
+    column-gap: var(--space-12);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
   }
-  /* Left column is the date alone; the right column is the job — company
-     first, then role, then industry:
-
-       Mar 2025 — Present     Lenus
-                              Product Designer
-                              Health & fitness software
-
-     The date is the index you scan down; the company is what you're actually
-     looking for, so it leads its own column rather than being paired off with
-     the date. Placement only — the DOM order (time, company, role, industry)
-     is untouched, so screen-reader order and the desktop four-column table
-     both stay as they were. */
-  .tableRow > *:nth-child(1) { grid-area: 1 / 1; } /* time */
-  .tableRow > *:nth-child(2) { grid-area: 1 / 2; } /* company */
-  .tableRow > *:nth-child(3) { grid-area: 2 / 2; } /* role */
-  .tableRow > *:nth-child(4) { grid-area: 3 / 2; } /* industry */
+  .roleMark { grid-area: mark; }
+  .roleCompany {
+    grid-area: company;
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-32);
+    letter-spacing: var(--tracking-32);
+  }
+  .roleTime { grid-area: time; }
+  .roleMeta,
+  .roleStory dd {
+    font-size: var(--text-base);
+    font-weight: var(--weight-book);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
+  }
+  .roleToggle { grid-area: toggle; }
 }
 
 /* Phones: all three About grids drop to 4px together. At 3-up the tiles are
@@ -226,5 +341,14 @@
 @media (max-width: 767px) {
   .skillsGrid {
     gap: var(--space-4);
+  }
+}
+
+/* Phones: section titles step down to 32/35.2. */
+@media (max-width: 640px) {
+  .label {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-32);
+    letter-spacing: var(--tracking-32);
   }
 }

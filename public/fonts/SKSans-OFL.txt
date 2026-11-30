@@ -1,3 +1,6 @@
+SK Sans is a modified version of BDO Grotesk, made by Simon Knudsen (2026).
+It is released under the same SIL Open Font License 1.1 as the original.
+
 Copyright 2020 The BDO Grotesk Project Authors (https://github.com/LCTipografi/BDO-Grotesk)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

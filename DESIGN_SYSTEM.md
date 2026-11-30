@@ -136,71 +136,68 @@ by Material 3, Apple HIG and Polaris (they name type by *role*, never by px, so 
 value can evolve without renaming). Apply colour separately (`text-color-*`);
 fine-tune with `leading-*` only when needed.
 
-The Figma file is the source of truth for the roles it defines — those carry
-its exact px line-heights (2026-09 audit). Roles marked *code-only* have no
-Figma variable yet. **Medium (500) is the weight floor**: `body` defaults to it
-and no role sits at 400 — the `--weight-regular` token stays only for a
-deliberate exception.
+**The Sana Labs model (Simon, 2026-11-30).** Type was rebuilt to match
+sanalabs.com's system, measured at 1440px (see
+`research/sanalabs-typography-vs-ours.md`), set in **SK Sans**, Simon's own font.
+Few sizes with big jumps, a light −1% tracking everywhere, 1.4 leading for text
+and tight leading for headlines, three weights, and greys made from the ink at
+lower opacity.
 
-| Role class | Size/Leading · Weight | Use |
+| Role class | Size / leading · weight · tracking | Use |
 |---|---|---|
-| `.type-heading` | 32/36 · Medium | page headings |
-| `.type-heading-sm` | 24/26 · Medium | section headings |
-| `.type-body-xl` | 20/24 · Medium | largest body, card titles |
-| `.type-body-lg` | 18/24 · Medium | lead paragraphs |
-| `.type-body` | 16/24 · Medium | body |
-| `.type-body-sm` | 14/20 · Medium | secondary body, links, UI |
-| `.type-ui-14` | 14/**14** · Medium | control labels — buttons, nav |
-| `.type-ui-12` | 12/**12** · Medium | control labels — chips, badges |
-| `.type-label` | 14/18 · Medium | legacy label role |
-| `.type-caption` | 12/16 · Medium | meta, captions |
-| `.type-overline` | 12 · Medium · uppercase *(code-only)* | eyebrows / kickers |
+| `.type-display` | fluid `clamp(36px, 4.65vw, 80px)` / 0.95 · 500 · −1% | front-page hero only (67px at 1440) |
+| `.type-title` | 48/48 · 500 · −2% (32/35.2 on phones) | section titles (About, Home, Archive) |
+| `.type-heading` | 32/35.2 · 500 · −1% | page headings, card titles, company names |
+| `.type-body-lg` | 18/25.2 · 450 · −1% | large UI, menu items, open accordion text |
+| `.type-body` | 16/22.4 · 400 · −1% | body |
+| `.type-body-sm` | 14/19.6 · 450 · −1% | small UI, nav, footer, meta |
+| `.type-ui-14` | 14/**14** · 450 · −1% | control labels: buttons, chips, badges |
+| `.type-overline` | 14/14 · 450 · +7% uppercase | rare eyebrows |
 
-**Every role is Medium (500), every line height and letter spacing is a pixel
-token.** Tracking tokens are named `--tracking-<size>-<step>` (size × percent,
-precomputed) and mirror the Figma `Tracking/*` variables one-for-one — Figma
-resolves a bound letter-spacing variable as PIXELS, so a percentage can't be
-tokenised there and both sides use px. Fluid `clamp()` type on this page is the
-one exception and keeps an em value.
+Old role names stay as aliases of the nearest step, so components need no edits:
+`type-heading-sm` → heading, `type-body-xl` → body-lg, `type-label` and
+`type-caption` → body-sm, `type-ui-12` → ui-14.
 
-**Seven sizes, no more: 12 · 14 · 16 · 18 · 20 · 24 · 32.** That's exactly what
-the Figma pages use — 12/14/16 for body and UI, 18/20 for larger content, 24/32
-for headings. The 10px, 40px and 48px steps were retired in the 2026-09 audit
-(nothing in the designs used them), along with `type-title` and `type-subtitle`,
-which duplicated `body-xl` and `body-lg`.
+**Sizes: 14 · 16 · 18 · 32 · 48, plus the fluid hero.** 14 is the floor (the
+12, 20 and 24 steps are gone: 12 → 14, 20 → 18, 24 → 32).
 
-**Every line height is an explicit pixel value on a 2px grid** — no ratios
-anywhere, so leading never drifts with the font size.
+**Weights: 400 body · 450 (`--weight-book`) UI, nav and links · 500 headings.**
+Never above 500. `body` defaults to 400.
+
+**Leading:** `--leading-14/16/18` = 1.4 (19.6 / 22.4 / 25.2px), `--leading-32` =
+1.1 (35.2px), `--leading-48` = 1.0, `--leading-display` = 0.95. Controls keep 100%
+leading so their padding owns the box.
+
+**Tracking:** −1% at every size (`--tracking-14/16/18/32` in px,
+`--tracking-display: -0.01em` for the fluid hero), −2% on 48px titles
+(`--tracking-48`). Only uppercase labels keep positive tracking
+(`--tracking-caps`, `--tracking-overline`).
+
+**Grey text = the ink at lower opacity:** `--text-color-secondary` 0.8 (lead and
+body copy), `--text-color-tertiary` 0.6 (meta), `--text-color-quaternary` 0.4
+(eyebrows, dates). Built on the `--transparent-dark-*` / `--transparent-light-*`
+primitives, so the grey follows whatever surface it sits on. **0.4 fails WCAG AA
+(about 2.8:1 on white)**; it is used only for dates and eyebrows, on Simon's call.
+
+**Optical size:** Sana sets an `opsz` axis by hand per role (14 body, 18 for
+18-48px, 24 hero). SK Sans has no optical-size axis yet (weight 300-900 only), so
+the per-role leading and tracking do that job for now. Adding an opsz axis is
+Font Lab work.
 
 **Focus keeps its own hue.** `--focus-ring` (blue-600 light / blue-400 dark) is
 an accessibility affordance, not brand: the monochrome accent would be nearly
 invisible as a ring against black or white ink.
 
-**Controls have their own two roles.** Buttons, chips, badges and nav items use
-`type-ui-14` / `type-ui-12` — same sizes as the body roles but at **100%
-leading**, so the control's height and padding own its box and the line box
-never fights them. When switching a control to these, compensate the padding to
-keep the drawn height (a 24px chip is 6 + 12 + 6, not 4 + 16 + 4).
+**Typeface: SK Sans (since 2026-11-30).** Simon's own variable font, built in the
+Font Lab (`siimonknudsen-own-font` worktree) from BDO Grotesk and tuned toward
+Neue Montreal's proportions. Self-hosted at `public/fonts/SKSans-VF.woff2`
+(weight 300-900, Latin subset, about 102 KB) with a preload in `index.html`.
+Licence: SIL OFL 1.1, shipped as `public/fonts/SKSans-OFL.txt` (BDO declares no
+reserved font name, so the rename is allowed). *History:* Inter → BDO Grotesk
+(2026-06) → Inter (2026-11-25) → SK Sans (2026-11-30).
 
-**Vertical metrics are overridden on the `@font-face`** (the global "type looks centred" fix). BDO Grotesk ships a top-heavy box (native ascent 800 / descent 177 / cap 729 per 1000 em) so its letters sit ~5.5% high in any box — visible in every centred UI label and as uneven space above text. We rebalance at the source: **`ascent-override: 90.6%` / `descent-override: 17.7%` / `line-gap-override: 29.4%`**, chosen so `ascent − descent = cap-height` (caps centre in any line-box) while `line-height: normal` stays ~1.38 and descenders never clip. Consequence: the balanced content-box is **1.083em**, so **multi-line display type must not go below `line-height: 1.1`** (the display roles are floored there). See DESIGN_LOG → Global.
-
-**⚠ The same metrics are ALSO baked into the font binary** (`BDOGrotesk-VF-balanced.woff2`, hhea + OS/2 typo tables via fontTools) because **WebKit — every iPhone browser + desktop Safari — ignores the CSS override descriptors**; without the baked binary, phones render the native top-heavy box. The CSS overrides and the binary carry identical values; **if the metrics are ever re-tuned, change both** (re-bake with fontTools and rename the file to bust caches — see DECISIONS.md 2026-06).
-
-**The monospace accent was retired (2026-06-09)** — Simon wants one typeface, so **BDO Grotesk is now used everywhere on the public site**. The **`.font-mono` utility renders the sans** (it keeps only the small meta sizing/tracking, not a different family), converting all ~48 prior mono usages (overlines, stat labels, design-system metadata) to BDO. The **`--font-mono` token is reserved only for genuine code**; it has no call sites since the Playground page was retired (2026-09-03). See DESIGN_LOG → Global.
-
-**Underlying primitives:** families BDO Grotesk (`--font-sans`, self-hosted variable, wght 300–900, SIL OFL 1.1) + a monospace stack
-(`--font-mono`, **now reserved for genuine code only** — see above);
-weights regular 400 / medium 500 / semibold 600 / bold 700 (`--weight-*`, Tailwind
-`font-regular/medium/semibold/bold`); the size scale **10 → 48**
-(`--text-2xs … --text-5xl`, also Tailwind `text-2xs … text-5xl` for rare one-offs);
-line-heights `--leading-none/tight/snug/normal`.
-
-**Letter-spacing (tracking)** is negative across the scale for a modern, tight feel —
-**graduated** because tight tracking helps large display but hurts legibility at small
-sizes: display `--tracking-tighter -4%` → headings `-3%` → titles/body `--tracking-snug
--2%` → small text `--tracking-base -1%`. The uppercase **overline keeps positive
-tracking** (`--tracking-label +0.08em`) since all-caps needs it. (See DECISIONS for the
-flat-vs-graduated rationale.)
+**One typeface everywhere.** The `.font-mono` utility renders the sans; the
+`--font-mono` token is reserved for genuine code only.
 
 > Components consume the role classes; the raw `text-*` scale remains as a primitive
 > for exceptions. The `Heading` / `BodyText` React components are thin wrappers over
