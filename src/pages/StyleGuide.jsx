@@ -25,7 +25,7 @@ const SAMPLE = 'Human-centered by design'
 // weight + tracking. The roles Figma defines carry its exact px leading; the
 // ones marked "code" have no Figma variable yet.
 const typeScale = [
-  { label: 'type-display', cls: 'type-display', size: 'fluid / 0.95 (67px at 1440)', weight: '500', track: '−1% · hero only' },
+  { label: 'type-display', cls: 'type-display', size: 'fluid / 0.95 (67px at 1440)', weight: '500', track: '−1% · reserved, not in use' },
   { label: 'type-title', cls: 'type-title', size: '48 / 48 (32 on phones)', weight: '500', track: '−2% · section titles' },
   { label: 'type-heading', cls: 'type-heading', size: '32 / 35.2', weight: '500', track: '−1%' },
   { label: 'type-body-lg', cls: 'type-body-lg', size: '18 / 25.2', weight: '450', track: '−1%' },

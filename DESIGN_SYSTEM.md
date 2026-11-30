@@ -145,7 +145,7 @@ lower opacity.
 
 | Role class | Size / leading · weight · tracking | Use |
 |---|---|---|
-| `.type-display` | fluid `clamp(36px, 4.65vw, 80px)` / 0.95 · 500 · −1% | front-page hero only (67px at 1440) |
+| `.type-display` | fluid `clamp(36px, 4.65vw, 80px)` / 0.95 · 500 · −1% | reserved for a fluid hero (67px at 1440); not in use since the hero went back to 32px |
 | `.type-title` | 48/48 · 500 · −2% (32/35.2 on phones) | section titles (About, Home, Archive) |
 | `.type-heading` | 32/35.2 · 500 · −1% | page headings, card titles, company names |
 | `.type-body-lg` | 18/25.2 · 450 · −1% | large UI, menu items, open accordion text |
@@ -191,8 +191,11 @@ invisible as a ring against black or white ink.
 
 **Typeface: SK Sans (since 2026-11-30).** Simon's own variable font, built in the
 Font Lab (`siimonknudsen-own-font` worktree) from BDO Grotesk and tuned toward
-Neue Montreal's proportions. Self-hosted at `public/fonts/SKSans-VF.woff2`
-(weight 300-900, Latin subset, about 102 KB) with a preload in `index.html`.
+Neue Montreal's proportions, then (2026-11-30) re-tuned to **Sana Sans's proportions**:
+heights, average widths, word space and stems within 1% of Sana at weights 400, 450,
+500, 600 and 700 (Font Lab preset `sana-sans-match.json`). Only summary measurements
+were taken from Sana's live site; no outlines or font files. Self-hosted at
+`public/fonts/SKSans-VF.woff2` (weight 300-900, Latin subset, about 129 KB) with a preload in `index.html`.
 Licence: SIL OFL 1.1, shipped as `public/fonts/SKSans-OFL.txt` (BDO declares no
 reserved font name, so the rename is allowed). *History:* Inter → BDO Grotesk
 (2026-06) → Inter (2026-11-25) → SK Sans (2026-11-30).
