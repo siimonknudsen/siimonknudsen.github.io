@@ -140,7 +140,7 @@ fine-tune with `leading-*` only when needed.
 sanalabs.com's system, measured at 1440px (see
 `research/sanalabs-typography-vs-ours.md`), set in **SK Sans**, Simon's own font.
 Few sizes with big jumps, a light −1% tracking everywhere, 1.4 leading for text
-and tight leading for headlines, three weights, and greys made from the ink at
+and tight leading for headlines, two weights (450 / 500), and greys made from the ink at
 lower opacity.
 
 | Role class | Size / leading · weight · tracking | Use |
@@ -149,7 +149,7 @@ lower opacity.
 | `.type-title` | 48/48 · 500 · −2% (32/35.2 on phones) | section titles (About, Home, Archive) |
 | `.type-heading` | 32/35.2 · 500 · −1% | page headings, card titles, company names |
 | `.type-body-lg` | 18/25.2 · 450 · −1% | large UI, menu items, open accordion text |
-| `.type-body` | 16/22.4 · 400 · −1% | body |
+| `.type-body` | 16/22.4 · 450 · −1% | body |
 | `.type-body-sm` | 14/19.6 · 450 · −1% | small UI, nav, footer, meta |
 | `.type-ui-14` | 14/**14** · 450 · −1% | control labels: buttons, chips, badges |
 | `.type-overline` | 14/14 · 450 · +7% uppercase | rare eyebrows |
@@ -161,8 +161,9 @@ Old role names stay as aliases of the nearest step, so components need no edits:
 **Sizes: 14 · 16 · 18 · 32 · 48, plus the fluid hero.** 14 is the floor (the
 12, 20 and 24 steps are gone: 12 → 14, 20 → 18, 24 → 32).
 
-**Weights: 400 body · 450 (`--weight-book`) UI, nav and links · 500 headings.**
-Never above 500. `body` defaults to 400.
+**Weights: 450 (`--weight-book`) for body and UI · 500 headings.** Never below
+450 and never above 500; `body` defaults to 450. Sana uses 400 for body, but 400
+read too thin in SK Sans (Simon, 2026-11-30), so 450 is the floor.
 
 **Leading:** `--leading-14/16/18` = 1.4 (19.6 / 22.4 / 25.2px), `--leading-32` =
 1.1 (35.2px), `--leading-48` = 1.0, `--leading-display` = 0.95. Controls keep 100%

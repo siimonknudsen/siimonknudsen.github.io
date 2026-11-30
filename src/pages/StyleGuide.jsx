@@ -29,7 +29,7 @@ const typeScale = [
   { label: 'type-title', cls: 'type-title', size: '48 / 48 (32 on phones)', weight: '500', track: '−2% · section titles' },
   { label: 'type-heading', cls: 'type-heading', size: '32 / 35.2', weight: '500', track: '−1%' },
   { label: 'type-body-lg', cls: 'type-body-lg', size: '18 / 25.2', weight: '450', track: '−1%' },
-  { label: 'type-body', cls: 'type-body', size: '16 / 22.4', weight: '400', track: '−1%' },
+  { label: 'type-body', cls: 'type-body', size: '16 / 22.4', weight: '450', track: '−1%' },
   { label: 'type-body-sm', cls: 'type-body-sm', size: '14 / 19.6', weight: '450', track: '−1%' },
   { label: 'type-ui-14', cls: 'type-ui-14', size: '14 / 14', weight: '450', track: '−1% · controls' },
   { label: 'type-overline', cls: 'type-overline', size: '14 / 14', weight: '450', track: '+7% · uppercase' },
@@ -661,7 +661,7 @@ function StyleGuide() {
           <section>
             <ScrollAnimation>
               <SectionHeading id="typography" overline="Foundations" title="Typography">
-                SK Sans, Simon's own typeface. Three weights (400 body, 450 UI, 500 headings),
+                SK Sans, Simon's own typeface. Two weights (450 body and UI, 500 headings),
                 six sizes with big jumps (14 · 16 · 18 · 32 · 48 · fluid hero), −1% tracking, and
                 grey text made from the ink at 0.8 / 0.6 / 0.4 opacity.
               </SectionHeading>
@@ -679,13 +679,6 @@ function StyleGuide() {
                   </div>
                 </div>
                 <div className={styles.typeWeightCol}>
-                  <div className={`glass-panel ${styles.typeWeightCard}`}>
-                    <span className={`text-color-primary ${styles.typeAg}`} style={{ fontWeight: 'var(--weight-regular)' }}>Ag</span>
-                    <div className={styles.typeWeightText}>
-                      <p className={`text-color-primary ${styles.typeWeightName}`}>Regular</p>
-                      <MonoMeta>weight 400</MonoMeta>
-                    </div>
-                  </div>
                   <div className={`glass-panel ${styles.typeWeightCard}`}>
                     <span className={`text-color-primary ${styles.typeAg}`} style={{ fontWeight: 'var(--weight-book)' }}>Ag</span>
                     <div className={styles.typeWeightText}>
@@ -733,7 +726,7 @@ function StyleGuide() {
               <div className={styles.group}>
                 <Overline>In running text · type-body</Overline>
                 <p className={`type-body text-color-secondary ${styles.runningText}`}>
-                  Type is the hero. Set in SK Sans across three weights, every role pairs a
+                  Type is the hero. Set in SK Sans across two weights, every role pairs a
                   size with its line-height and tracking so paragraphs hold a calm, even rhythm
                   at any length. A light −1% tracking at every size keeps body copy open and
                   headlines dense, which keeps long reading comfortable and unhurried.

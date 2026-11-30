@@ -78,7 +78,8 @@
   --text-3xl: 32px;
   --text-4xl: 48px; /* section titles */
   --text-display: clamp(36px, 4.65vw, 80px); /* hero only: grows with the screen (67px at 1440) */
-  /* 400 body · 450 UI, nav and links · 500 headings. Never above 500. */
+  /* 450 body and UI · 500 headings. Never below 450 (400 read too thin in
+     SK Sans, Simon 2026-11-30), never above 500. */
   --weight-regular: 400;
   --weight-book: 450;
   --weight-medium: 500;
@@ -538,8 +539,9 @@ html:not(.dark) {
 
   body {
     font-family: var(--font-sans);
-    /* Body text is regular 400; UI roles step to 450, headings to 500. */
-    font-weight: var(--weight-regular);
+    /* 450 is the lightest weight on the site (Simon, 2026-11-30: 400 read too
+       thin in SK Sans). Headings step to 500. */
+    font-weight: var(--weight-book);
     background-color: var(--surface-color-primary);
     color: var(--text-color-primary);
     min-height: 100vh;
@@ -633,7 +635,7 @@ html:not(.dark) {
   }
   .type-body {
     font-size: var(--text-base);
-    font-weight: var(--weight-regular);
+    font-weight: var(--weight-book);
     line-height: var(--leading-16);
     letter-spacing: var(--tracking-16);
     text-wrap: pretty;

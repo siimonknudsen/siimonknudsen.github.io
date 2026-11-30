@@ -215,7 +215,7 @@
 
 .contactTitle {
   font-size: var(--text-base);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-book);
   line-height: var(--leading-16);
 }
 
