@@ -220,11 +220,12 @@
   max-width: 62ch;
   margin: 0;
   color: var(--text-color-secondary);
-  /* 20/28 (Simon, 2026-11-25): the open row reads as content, not a caption. */
-  font-size: var(--text-lg);
+  /* 16 like its label (Simon, 2026-11-30): one size across the open panel,
+     hierarchy from grey alone. */
+  font-size: var(--text-base);
   font-weight: var(--weight-book);
-  line-height: var(--leading-18);
-  letter-spacing: var(--tracking-18);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
   text-wrap: pretty;
 }
 
@@ -232,7 +233,7 @@
   color: var(--text-color-primary);
 }
 
-/* The three-part story: a quiet 14px label over each 20px answer, so the
+/* The three-part story: a quiet grey label over each answer, both 16px, so the
    eye can jump straight to "what I did" or "the result". */
 .roleStory {
   display: flex;
@@ -244,10 +245,10 @@
 .roleStory dt {
   margin-bottom: var(--space-4);
   color: var(--text-color-quaternary);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--weight-book);
-  line-height: var(--leading-14);
-  letter-spacing: var(--tracking-14);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
 }
 
 /* ── Skills ─────────────────────────────────────────────────────────────── */
@@ -324,13 +325,6 @@
     letter-spacing: var(--tracking-32);
   }
   .roleTime { grid-area: time; }
-  .roleMeta,
-  .roleStory dd {
-    font-size: var(--text-base);
-    font-weight: var(--weight-book);
-    line-height: var(--leading-16);
-    letter-spacing: var(--tracking-16);
-  }
   .roleToggle { grid-area: toggle; }
 }
 

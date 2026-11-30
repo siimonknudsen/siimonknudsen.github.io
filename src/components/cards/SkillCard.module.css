@@ -60,11 +60,10 @@
   line-height: var(--leading-16);
   letter-spacing: var(--tracking-16);
   text-wrap: pretty;
-  /* No reserved height. It used to hold the longest description's box on every
-     card so the TITLES landed on one line across the row; Simon's call is that
-     the empty space that buys costs more than the alignment. The copy stays
-     bottom-flush against the card's padding edge (the card is a bottom-anchored
-     flex column), so what varies now is where each title sits. */
+  /* Every description takes the same 3 lines (Simon, 2026-11-30), so the
+     titles line up across the row. Copy is bottom-flush inside that space, so a
+     2-line description leaves its spare line above the text, not below. */
+  min-height: calc(3 * var(--leading-16));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -80,6 +79,15 @@
   -webkit-line-clamp: 4;
   line-clamp: 4;
   overflow: hidden;
+}
+
+/* Narrower 4-up rows (laptops like 1280): the columns get tight enough that
+   some descriptions wrap to 4 lines, so every card reserves 4 there to keep
+   the titles in line. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .description {
+    min-height: calc(4 * var(--leading-16));
+  }
 }
 
 /* ── Phones: two cards per row ─────────────────────────────────────────────
@@ -117,9 +125,9 @@
     font-weight: var(--weight-book);
     line-height: var(--leading-14);
     letter-spacing: var(--tracking-14);
-    /* No reserve here either — at one card per row there are no neighbouring
-       titles to line up with, so it only ever added empty space. The clamp
-       stays at 3: the copy runs to two or three lines at this measure. */
+    /* No reserve on phones: at one card per row there are no neighbouring
+       titles to line up with. The clamp stays at 3. */
+    min-height: 0;
   }
 
   .descriptionText {
