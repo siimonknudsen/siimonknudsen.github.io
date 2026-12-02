@@ -2,7 +2,8 @@
   position: relative;
   z-index: 1; /* above the global fixed shader */
   width: 100%;
-  padding: var(--space-128) var(--page-gutter) var(--space-24);
+  padding: var(--space-128) var(--page-gutter) 0;
+  overflow: hidden; /* crops the wordmark's lower half at the bottom edge */
   /* Soft 8px lift on the top corners so the footer reads as a panel rising over
      the page (the page background/mesh shows through the rounded notch). */
   border-top-left-radius: var(--radius-md);
@@ -145,23 +146,26 @@
   }
 }
 
-/* ── Wordmark — the name at identity scale, closing the page ────────────────
-   Fluid vw sizing fills the content column edge to edge (same tuning as the
-   hero name exploration). Set in CAPS, which measure ~5.6% wider than the
-   mixed case they replaced at the same size, so every step of the fluid scale
-   is divided by that factor (12.2 → 10.5vw, 176 → 166px, 48 → 45px). The name
-   therefore fills the column to exactly the width it did before — same bleed
-   behaviour at every viewport, just in caps. Primary ink, weight 500 — scale
-   does the work, not weight. */
+/* ── Wordmark — the name at full-bleed scale, closing the page ──────────────
+   After cronicle.me: one line spanning the whole footer edge to edge, in pale
+   ink, fading to nothing toward the bottom where the footer crops it. Sized in
+   vw so the letters just bleed off both edges at every width. */
 .wordmark {
-  margin: 0 0 var(--space-24);
-  color: var(--text-color-primary);
+  margin: var(--space-64) calc(var(--page-gutter) * -1) -0.2em;
+  color: color-mix(in srgb, var(--text-color-primary) 10%, transparent);
+  text-align: center;
   text-transform: uppercase;
-  font-size: clamp(45px, 10.5vw, 166px);
-  font-weight: var(--weight-medium);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: 13.4vw;
+  font-weight: var(--weight-display);
   line-height: 1;
   letter-spacing: -0.045em;
   white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
 }
 
 .bottom {
@@ -179,11 +183,5 @@
   }
   .columns {
     margin-bottom: var(--space-64);
-  }
-  /* Two stacked words read bigger than one shrunken line on a phone. */
-  .wordmark {
-    font-size: clamp(40px, 12.9vw, 60px);
-    white-space: normal;
-    line-height: 0.98;
   }
 }

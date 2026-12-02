@@ -29,10 +29,14 @@
 }
 
 .headline {
+  /* Inter Display space (0.25em) minus the -2.5% tracking at 32px. */
+  --word-gap: 0.225em;
   margin: 0;
   color: var(--text-color-primary);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   line-height: var(--leading-32);
   letter-spacing: var(--tracking-32);
 }

@@ -19,7 +19,7 @@ const MotionLink = m.create(Link)
  * system cursor stays visible on purpose — hiding it (the other common take on
  * this effect) costs more in orientation than it buys in polish.
  */
-function ProjectCard({ id, title, description, tags = [], delay, noMedia = false }) {
+function ProjectCard({ id, title, description, tags = [], delay, noMedia = false, compact = false }) {
   // Shared with the picture gallery — see hooks/useCursorLabel.
   const { frame: frameRef, label: labelRef, handlers } = useCursorLabel()
 
@@ -29,7 +29,7 @@ function ProjectCard({ id, title, description, tags = [], delay, noMedia = false
       to={`/project/${id}`}
       preset="fade-up"
       delay={delay}
-      className={styles.card}
+      className={`${styles.card}${compact ? ` ${styles.compact}` : ''}`}
     >
       {/* Image frame — clips the image to the card's rounded corners */}
       <div

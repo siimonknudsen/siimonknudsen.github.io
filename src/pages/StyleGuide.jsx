@@ -8,6 +8,8 @@ import Badge from '../components/Badge'
 import Input from '../components/forms/Input'
 import { Reveal, Stagger, useReducedMotion } from '../components/motion'
 import TestimonialCard from '../components/cards/TestimonialCard'
+import TestimonialSpotlight from '../components/home/TestimonialSpotlight'
+import { TESTIMONIALS } from '../data/testimonials'
 import SkillCard from '../components/cards/SkillCard'
 import { StatCard, StatGrid, Sparkline, TrendChart } from '../components/charts'
 import Avatar from '../components/Avatar'
@@ -25,14 +27,21 @@ const SAMPLE = 'Human-centered by design'
 // weight + tracking. The roles Figma defines carry its exact px leading; the
 // ones marked "code" have no Figma variable yet.
 const typeScale = [
-  { label: 'type-display', cls: 'type-display', size: 'fluid / 0.95 (67px at 1440)', weight: '500', track: '−1% · reserved, not in use' },
-  { label: 'type-title', cls: 'type-title', size: '48 / 48 (32 on phones)', weight: '500', track: '−2% · section titles' },
-  { label: 'type-heading', cls: 'type-heading', size: '32 / 35.2', weight: '500', track: '−1%' },
-  { label: 'type-body-lg', cls: 'type-body-lg', size: '18 / 25.2', weight: '450', track: '−1%' },
-  { label: 'type-body', cls: 'type-body', size: '16 / 22.4', weight: '450', track: '−1%' },
-  { label: 'type-body-sm', cls: 'type-body-sm', size: '14 / 19.6', weight: '450', track: '−1%' },
-  { label: 'type-ui-14', cls: 'type-ui-14', size: '14 / 14', weight: '450', track: '−1% · controls' },
-  { label: 'type-overline', cls: 'type-overline', size: '14 / 14', weight: '450', track: '+7% · uppercase' },
+  { label: 'type-display', cls: 'type-display', size: 'fluid / 0.95 (67px at 1440) · opsz 32', weight: '400 (Display)', track: '−4% · reserved, not in use' },
+  { label: 'type-title', cls: 'type-title', size: '48 / 48 (32 on phones) · opsz 32', weight: '400 (Display)', track: '−3.5% · section titles' },
+  { label: 'type-heading', cls: 'type-heading', size: '32 / 35.2 · opsz 32', weight: '400 (Display)', track: '−2.5%' },
+  { label: 'type-lead', cls: 'type-lead', size: '24 / 33.6 · opsz 24', weight: '400', track: '−2.2% · lead text under a page title, max 2/3 page width' },
+  { label: 'type-body-lg', cls: 'type-body-lg', size: '18 / 25.2 · opsz 18', weight: '400', track: '−2%' },
+  { label: 'type-body-lg-strong', cls: 'type-body-lg-strong', size: '18 / 25.2 · opsz 18', weight: '500 (bold)', track: '−2%' },
+  { label: 'type-body', cls: 'type-body', size: '16 / 22.4 · opsz 14', weight: '400', track: '−2%' },
+  { label: 'type-body-strong', cls: 'type-body-strong', size: '16 / 22.4 · opsz 14', weight: '500 (bold)', track: '−2%' },
+  { label: 'type-body-sm', cls: 'type-body-sm', size: '14 / 19.6 · opsz 14', weight: '400', track: '−1.6%' },
+  { label: 'type-body-sm-strong', cls: 'type-body-sm-strong', size: '14 / 19.6 · opsz 14', weight: '500 (bold)', track: '−1.6%' },
+  { label: 'type-meta', cls: 'type-meta', size: '12 / 16.8 · opsz 14', weight: '400', track: '−0.3% · small places: meta, labels' },
+  { label: 'type-meta-strong', cls: 'type-meta-strong', size: '12 / 16.8 · opsz 14', weight: '500 (bold)', track: '−0.3%' },
+  { label: 'type-ui-14', cls: 'type-ui-14', size: '14 / 14 · opsz 14', weight: '400', track: '−1.6% · controls' },
+  { label: 'type-ui-14-strong', cls: 'type-ui-14-strong', size: '14 / 14 · opsz 14', weight: '500 (bold)', track: '−1.6% · controls' },
+  { label: 'type-overline', cls: 'type-overline', size: '14 / 14 · opsz 14', weight: '400', track: '+7% · uppercase' },
 ]
 
 const surfaces = [
@@ -45,9 +54,9 @@ const surfaces = [
 // card surface, so the contrast pill measures what you actually see.
 const texts = [
   { title: 'Text · Primary', token: '--text-color-primary', light: '#000000', dark: '#FFFFFF', cls: 'text-color-primary' },
-  { title: 'Text · Secondary · ink 80%', token: '--text-color-secondary', light: '#313131', dark: '#D1D1D1', cls: 'text-color-secondary' },
-  { title: 'Text · Tertiary · ink 60%', token: '--text-color-tertiary', light: '#626262', dark: '#A3A3A3', cls: 'text-color-tertiary' },
-  { title: 'Text · Quaternary · ink 40%', token: '--text-color-quaternary', light: '#939393', dark: '#767676', cls: 'text-color-quaternary' },
+  { title: 'Text · Secondary · ink 72% light / 64% dark (kept, not used: the site pairs primary + tertiary)', token: '--text-color-secondary', light: '#454545', dark: '#ABABAB', cls: 'text-color-secondary' },
+  { title: 'Text · Tertiary · ink 56% light / 48% dark', token: '--text-color-tertiary', light: '#6C6C6C', dark: '#868686', cls: 'text-color-tertiary' },
+  { title: 'Text · Quaternary · ink 40% light / 32% dark', token: '--text-color-quaternary', light: '#939393', dark: '#616161', cls: 'text-color-quaternary' },
 ]
 
 const borders = [
@@ -64,7 +73,7 @@ const neutrals = [
   ['1000', '#000000'],
 ]
 
-// Full character set (SK Sans)
+// Full character set (Inter)
 const GLYPHS = [
   ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   ...'abcdefghijklmnopqrstuvwxyz',
@@ -122,7 +131,7 @@ const radiusScale = [
 ]
 
 // Transparent alpha ramps (light = white α, dark = black α)
-const transparentSteps = ['2', '4', '8', '12', '16', '24', '40', '60', '80']
+const transparentSteps = ['2', '4', '8', '12', '16', '24', '32', '40', '48', '56', '60', '64', '72', '80']
 
 // Status primitive ramps (50→950) — feed the success/warning/error/info roles.
 const statusSteps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
@@ -209,7 +218,7 @@ function SectionHeading({ id, overline, title, children }) {
     <div id={id} className={styles.sectionHeading}>
       <Overline>{overline}</Overline>
       <h2 className={`text-color-primary ${styles.sectionTitle}`}>{title}</h2>
-      {children && <p className={`text-color-secondary ${styles.sectionLead}`}>{children}</p>}
+      {children && <p className={`text-color-tertiary ${styles.sectionLead}`}>{children}</p>}
     </div>
   )
 }
@@ -323,7 +332,7 @@ function Tile({ label, children, className = '' }) {
   return (
     <div onMouseMove={onMouseMove} className={`glass-panel group ${styles.tile} ${className}`}>
       <span aria-hidden="true" className="fx-spotlight" />
-      <span className={`font-mono text-color-secondary ${styles.tileLabel}`}>{label}</span>
+      <span className={`font-mono text-color-tertiary ${styles.tileLabel}`}>{label}</span>
       <div className={styles.tileBody}>{children}</div>
     </div>
   )
@@ -346,7 +355,7 @@ function ColorLabel({ title, token, light, dark }) {
     <div className={styles.colorLabel}>
       <span className={`text-color-primary ${styles.colorTitle}`}>{title}</span>
       <MonoMeta>{token}</MonoMeta>
-      <MonoMeta className="text-color-secondary">L {light} · D {dark}</MonoMeta>
+      <MonoMeta className="text-color-tertiary">L {light} · D {dark}</MonoMeta>
     </div>
   )
 }
@@ -479,7 +488,7 @@ function ComponentSection({ id, name, purpose, guidelines, children }) {
       <ScrollAnimation>
         <div className={styles.componentHead}>
           <h3 className={`text-color-primary ${styles.componentName}`}>{name}</h3>
-          <p className={`text-color-secondary ${styles.componentPurpose}`}>{purpose}</p>
+          <p className={`text-color-tertiary ${styles.componentPurpose}`}>{purpose}</p>
         </div>
       </ScrollAnimation>
       <ScrollAnimation>
@@ -491,7 +500,7 @@ function ComponentSection({ id, name, purpose, guidelines, children }) {
             <p className={`font-mono text-color-tertiary ${styles.guidelinesLabel}`}>Guidelines</p>
             <ul className={styles.guidelinesList}>
               {guidelines.map((g, i) => (
-                <li key={i} className={`text-color-secondary ${styles.guideline}`}>{g}</li>
+                <li key={i} className={`text-color-tertiary ${styles.guideline}`}>{g}</li>
               ))}
             </ul>
           </div>
@@ -558,7 +567,7 @@ function StyleGuide() {
             <h1 className={`text-color-primary ${styles.coverTitle}`}>
               Design System
             </h1>
-            <p className={`text-color-secondary ${styles.coverLead}`}>
+            <p className={`text-color-tertiary ${styles.coverLead}`}>
               The system behind the work — every token, material and component,
               consistent across light and dark.
             </p>
@@ -581,10 +590,10 @@ function StyleGuide() {
               ))}
             </ol>
             <div className={styles.coverTags}>
-              {['SK Sans', 'Light / Dark', 'Frosted glass', 'Design tokens'].map((t) => (
+              {['Inter', 'Light / Dark', 'Frosted glass', 'Design tokens'].map((t) => (
                 <span
                   key={t}
-                  className={`glass font-mono text-color-secondary ${styles.coverTag}`}
+                  className={`glass font-mono text-color-tertiary ${styles.coverTag}`}
                 >
                   {t}
                 </span>
@@ -615,7 +624,7 @@ function StyleGuide() {
                     <li key={id}>
                       <a
                         href={`#${id}`}
-                        className={`text-color-secondary ${styles.tocLink}`}
+                        className={`text-color-tertiary ${styles.tocLink}`}
                         onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
                       >
                         {label}
@@ -644,7 +653,7 @@ function StyleGuide() {
                       <a
                         href={`#${id}`}
                         aria-current={isActive ? 'true' : undefined}
-                        className={`${isActive ? 'text-color-primary' : 'text-color-secondary'} ${styles.tocLink} ${isActive ? styles.tocLinkActive : ''}`}
+                        className={`${isActive ? 'text-color-primary' : 'text-color-tertiary'} ${styles.tocLink} ${isActive ? styles.tocLinkActive : ''}`}
                       >
                         {label}
                       </a>
@@ -661,9 +670,10 @@ function StyleGuide() {
           <section>
             <ScrollAnimation>
               <SectionHeading id="typography" overline="Foundations" title="Typography">
-                SK Sans, Simon's own typeface. Two weights (450 body and UI, 500 headings),
-                six sizes with big jumps (14 · 16 · 18 · 32 · 48 · fluid hero), −1% tracking, and
-                grey text made from the ink at 0.8 / 0.6 / 0.4 opacity.
+                Inter, one variable font. Each token sets its own optical size, size, weight, leading and
+                tracking: optical size 14 (text design) for 12-16px, 18 for 18px, 32 (Inter Display) for 32px and up. Weights: 400 for all text, large and small, plus a 500 bold version of each 12-18px style,
+                seven sizes with big jumps (12 · 14 · 16 · 18 · 32 · 48 · fluid hero; 12 for small places only), tracking set per token (tighter than Inter's own curve: −0.3% at 12 to −4% on the hero), and
+                grey text made from the ink at lower opacity (light 72 / 56 / 40%, dark 64 / 48 / 32%).
               </SectionHeading>
             </ScrollAnimation>
 
@@ -674,7 +684,7 @@ function StyleGuide() {
                     Aa
                   </span>
                   <div className={styles.typeAaRow}>
-                    <span className={`text-color-primary ${styles.typeInterLabel}`}>SK Sans</span>
+                    <span className={`text-color-primary ${styles.typeInterLabel}`}>Inter</span>
                     <MonoMeta>Aa–Zz · 0–9</MonoMeta>
                   </div>
                 </div>
@@ -682,8 +692,8 @@ function StyleGuide() {
                   <div className={`glass-panel ${styles.typeWeightCard}`}>
                     <span className={`text-color-primary ${styles.typeAg}`} style={{ fontWeight: 'var(--weight-book)' }}>Ag</span>
                     <div className={styles.typeWeightText}>
-                      <p className={`text-color-primary ${styles.typeWeightName}`}>Book</p>
-                      <MonoMeta>weight 450</MonoMeta>
+                      <p className={`text-color-primary ${styles.typeWeightName}`}>Regular</p>
+                      <MonoMeta>weight 400</MonoMeta>
                     </div>
                   </div>
                   <div className={`glass-panel ${styles.typeWeightCard}`}>
@@ -711,7 +721,7 @@ function StyleGuide() {
                         {SAMPLE}
                       </span>
                       <span className={styles.typeLadderSpec}>
-                        <span className="font-mono text-color-secondary">{t.label}</span>
+                        <span className="font-mono text-color-tertiary">{t.label}</span>
                         <span className="font-mono text-color-tertiary">
                           {t.size} · {t.weight} · {t.track}
                         </span>
@@ -725,10 +735,10 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>In running text · type-body</Overline>
-                <p className={`type-body text-color-secondary ${styles.runningText}`}>
-                  Type is the hero. Set in SK Sans across two weights, every role pairs a
+                <p className={`type-body text-color-tertiary ${styles.runningText}`}>
+                  Type is the hero. Set in Inter across two weights, every role pairs a
                   size with its line-height and tracking so paragraphs hold a calm, even rhythm
-                  at any length. A light −1% tracking at every size keeps body copy open and
+                  at any length. Tracking set per token keeps body copy open and
                   headlines dense, which keeps long reading comfortable and unhurried.
                 </p>
               </div>
@@ -736,7 +746,7 @@ function StyleGuide() {
 
             <ScrollAnimation>
               <div className={styles.group}>
-                <Overline>Character set · SK Sans</Overline>
+                <Overline>Character set · Inter</Overline>
                 <div className={styles.charGrid}>
                   {GLYPHS.map((g, i) => (
                     <div key={i} className={`glass-item ${styles.charCell}`}>
@@ -761,7 +771,7 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>Light ⇄ Dark mapping</Overline>
-                <p className={`text-color-secondary ${styles.sectionLead}`}>
+                <p className={`text-color-tertiary ${styles.sectionLead}`}>
                   One role, two values — components reference the role, never a raw colour, so the
                   whole UI inverts cleanly. Light value, then dark.
                 </p>
@@ -788,7 +798,7 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>Light ⇄ Dark · in context</Overline>
-                <p className={`text-color-secondary ${styles.sectionLead}`}>
+                <p className={`text-color-tertiary ${styles.sectionLead}`}>
                   The same composition in both themes — surface, text hierarchy and the one accent,
                   each pulled from its semantic role. The contrast pill is computed, not guessed.
                 </p>
@@ -913,7 +923,7 @@ function StyleGuide() {
                     <span className={`bg-accent ${styles.accentBlock}`} />
                     <div className={styles.accentInfo}>
                       <span className={`text-color-primary ${styles.colorTitle}`}>Accent · Ink</span>
-                      <p className={`text-color-secondary ${styles.accentBlurb}`}>
+                      <p className={`text-color-tertiary ${styles.accentBlurb}`}>
                         The accent is the highest-contrast ink for its ground — white on dark,
                         black on light. All colour comes from project imagery; the chrome stays
                         monochrome throughout.
@@ -999,7 +1009,7 @@ function StyleGuide() {
                         <div className={styles.colorLabel}>
                           <span className={`text-color-primary ${styles.colorTitle}`}>{f.title}</span>
                           <MonoMeta>{f.token}</MonoMeta>
-                          <MonoMeta className="text-color-secondary">L {f.light} · D {f.dark}</MonoMeta>
+                          <MonoMeta className="text-color-tertiary">L {f.light} · D {f.dark}</MonoMeta>
                         </div>
                       </div>
                     ))}
@@ -1030,24 +1040,44 @@ function StyleGuide() {
                 <div className={styles.materialsGrid}>
                   <div className={`glass ${styles.materialCard}`}>
                     <p className={`text-color-primary ${styles.materialName}`}>.glass</p>
-                    <p className={`text-color-secondary ${styles.materialDesc}`}>
+                    <p className={`text-color-tertiary ${styles.materialDesc}`}>
                       Bars &amp; chrome. Lighter tint, 16px blur.
                     </p>
                   </div>
                   <div className={`glass-panel ${styles.materialCard}`}>
                     <p className={`text-color-primary ${styles.materialName}`}>.glass-panel</p>
-                    <p className={`text-color-secondary ${styles.materialDesc}`}>
+                    <p className={`text-color-tertiary ${styles.materialDesc}`}>
                       Menus &amp; overlays. Stronger scrim, 24px blur.
                     </p>
                   </div>
+                  {/* Nav glass tokens (2026-12-02): the header bar's three tints. */}
+                  {[
+                    ['--glass-nav-hero', 'Nav over the hero photo, both modes. 20% near-black.'],
+                    ['--glass-nav', 'Nav in light mode away from the hero. 30% near-black.'],
+                    ['--glass-nav-dark', 'Nav in dark mode away from the hero. 38% dark grey, lifts gently off black.'],
+                  ].map(([token, desc]) => (
+                    <div
+                      key={token}
+                      className={styles.materialCard}
+                      style={{
+                        background: `var(${token})`,
+                        backdropFilter: 'blur(20px)',
+                        WebkitBackdropFilter: 'blur(20px)',
+                        color: 'var(--text-on-media)',
+                      }}
+                    >
+                      <p className={styles.materialName}>{token}</p>
+                      <p className={styles.materialDesc} style={{ color: 'var(--transparent-light-64)' }}>{desc}</p>
+                    </div>
+                  ))}
                   <div className={`glass-panel ${styles.materialItemCard}`}>
-                    <p className={`font-mono text-color-secondary ${styles.materialItemLabel}`}>
+                    <p className={`font-mono text-color-tertiary ${styles.materialItemLabel}`}>
                       .glass-item
                     </p>
                     <div className={`glass-item glass-item-active text-color-primary ${styles.materialItemRow}`}>
                       Active row
                     </div>
-                    <div className={`glass-item text-color-secondary ${styles.materialItemRow}`}>
+                    <div className={`glass-item text-color-tertiary ${styles.materialItemRow}`}>
                       Hover row
                     </div>
                   </div>
@@ -1065,11 +1095,11 @@ function StyleGuide() {
                 <div className={styles.glassLabChips}>
                   <div className={`glass ${styles.glassLabChip}`}>
                     <span className={`text-color-primary ${styles.glassLabChipName}`}>.glass</span>
-                    <span className={`font-mono text-color-secondary ${styles.glassLabChipMeta}`}>16px blur · lighter tint</span>
+                    <span className={`font-mono text-color-tertiary ${styles.glassLabChipMeta}`}>16px blur · lighter tint</span>
                   </div>
                   <div className={`glass-panel ${styles.glassLabChip}`}>
                     <span className={`text-color-primary ${styles.glassLabChipName}`}>.glass-panel</span>
-                    <span className={`font-mono text-color-secondary ${styles.glassLabChipMeta}`}>24px blur · stronger scrim</span>
+                    <span className={`font-mono text-color-tertiary ${styles.glassLabChipMeta}`}>24px blur · stronger scrim</span>
                   </div>
                 </div>
                 <span className={`font-mono text-color-tertiary ${styles.glassLabCaption}`}>
@@ -1081,7 +1111,7 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>Blur &amp; saturation tokens</Overline>
-                <p className={`text-color-secondary ${styles.sectionLead}`}>
+                <p className={`text-color-tertiary ${styles.sectionLead}`}>
                   Shown frosting a busy backdrop so each step actually reads — sm is a whisper,
                   lg a heavy frost; saturate keeps colour alive through the blur.
                 </p>
@@ -1109,7 +1139,7 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>Elevation · shadow scale</Overline>
-                <p className={`text-color-secondary ${styles.elevationLead}`}>
+                <p className={`text-color-tertiary ${styles.elevationLead}`}>
                   For solid (non-glass) surfaces. Theme-aware — tight and subtle in light, deeper
                   and softer in dark.
                 </p>
@@ -1136,7 +1166,7 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>Atmosphere · hero light-field</Overline>
-                <p className={`text-color-secondary ${styles.sectionLead}`}>
+                <p className={`text-color-tertiary ${styles.sectionLead}`}>
                   A WebGL light-field behind the front-page hero — colour as light, never paint.
                   Dark theme only: one soft bloom entering from the top edge, breathing almost
                   imperceptibly, fading to nothing over its lower third so it melts into the flat
@@ -1168,7 +1198,7 @@ function StyleGuide() {
                   {spacingScale.filter((s) => s.px < 128).map((s) => (
                     <div key={s.name} className={styles.spacingRow}>
                       <div className={`bg-accent ${styles.spacingBar}`} style={{ width: `${s.px}px` }} />
-                      <MonoMeta className="text-color-secondary">{s.name}</MonoMeta>
+                      <MonoMeta className="text-color-tertiary">{s.name}</MonoMeta>
                       <MonoMeta>{s.px}px</MonoMeta>
                       {SPACING_USE[s.px] && (
                         <MonoMeta className={`text-color-tertiary ${styles.spacingUse}`}>
@@ -1188,7 +1218,7 @@ function StyleGuide() {
                   {spacingScale.filter((s) => s.px >= 128).map((s) => (
                     <div key={s.name} className={styles.spacingRow}>
                       <div className={`bg-accent ${styles.spacingBar}`} style={{ width: `${s.px}px` }} />
-                      <MonoMeta className="text-color-secondary">{s.name}</MonoMeta>
+                      <MonoMeta className="text-color-tertiary">{s.name}</MonoMeta>
                       <MonoMeta>{s.px}px</MonoMeta>
                       {SPACING_USE[s.px] && (
                         <MonoMeta className={`text-color-tertiary ${styles.spacingUse}`}>
@@ -1218,10 +1248,10 @@ function StyleGuide() {
                     <div key={r.name} className={styles.radiusItem}>
                       <div
                         className={`surface-3 ${styles.radiusSwatch}`}
-                        style={{ borderRadius: r.css, ...(r.name === '--radius-pill' && { cornerShape: 'round' }) }}
+                        style={{ borderRadius: r.css }}
                       />
                       <div className={styles.radiusMetaRow}>
-                        <MonoMeta className="text-color-secondary">{r.name}</MonoMeta>
+                        <MonoMeta className="text-color-tertiary">{r.name}</MonoMeta>
                         <MonoMeta>{r.val}</MonoMeta>
                       </div>
                     </div>
@@ -1229,8 +1259,8 @@ function StyleGuide() {
                 </div>
                 <p className={`font-mono text-color-tertiary ${styles.radiusNote}`}>
                   --radius-lg / xl / 2xl all clamp to 8px (the 2026 tight cap). Cards, panels,
-                  bars and images cap at 8; the pill is reserved for circular elements + chips. Cards, images and
-                  buttons draw squircle corners (corner-shape: squircle); pills and circles stay round.
+                  bars and images cap at 8; the pill is reserved for circular elements + chips. Every corner,
+                  pills and circles included, is a plain round corner (no squircles).
                 </p>
               </div>
             </ScrollAnimation>
@@ -1238,7 +1268,7 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.group}>
                 <Overline>Everything clamps to 8px</Overline>
-                <p className={`text-color-secondary ${styles.sectionLead}`}>
+                <p className={`text-color-tertiary ${styles.sectionLead}`}>
                   Three differently-named tokens, one corner. The larger steps resolve to the
                   same 8px cap — so nothing on the site rounds harder than this.
                 </p>
@@ -1254,7 +1284,7 @@ function StyleGuide() {
                         style={{ borderRadius: `var(${token})` }}
                       />
                       <div className={styles.radiusMetaRow}>
-                        <MonoMeta className="text-color-secondary">{token}</MonoMeta>
+                        <MonoMeta className="text-color-tertiary">{token}</MonoMeta>
                         <MonoMeta>{label}</MonoMeta>
                       </div>
                     </div>
@@ -1280,7 +1310,7 @@ function StyleGuide() {
                   <div className={`surface-2 ${styles.motionTokenList}`}>
                     {durations.map((d) => (
                       <div key={d.name} className={styles.motionTokenRow}>
-                        <MonoMeta className="text-color-secondary">{d.name}</MonoMeta>
+                        <MonoMeta className="text-color-tertiary">{d.name}</MonoMeta>
                         <MonoMeta>{d.ms}</MonoMeta>
                       </div>
                     ))}
@@ -1291,7 +1321,7 @@ function StyleGuide() {
                   <div className={`surface-2 ${styles.motionTokenList}`}>
                     {easings.map((e) => (
                       <div key={e.name} className={styles.motionTokenRow}>
-                        <MonoMeta className="text-color-secondary">{e.name}</MonoMeta>
+                        <MonoMeta className="text-color-tertiary">{e.name}</MonoMeta>
                         <MonoMeta>cubic-bezier({e.curve})</MonoMeta>
                       </div>
                     ))}
@@ -1306,7 +1336,7 @@ function StyleGuide() {
                 {/* Easing — same distance & duration, different curve */}
                 <div className={`glass-panel ${styles.motionPanel}`}>
                   <div className={styles.motionPanelHead}>
-                    <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>
+                    <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>
                       Easing · same distance & duration
                     </span>
                     <button
@@ -1320,7 +1350,7 @@ function StyleGuide() {
                     {easings.map((e) => (
                       <div key={e.name} className={styles.trackRow}>
                         <EasingCurve curve={e.curve} />
-                        <span className={`font-mono text-color-secondary ${styles.trackName}`}>{e.name}</span>
+                        <span className={`font-mono text-color-tertiary ${styles.trackName}`}>{e.name}</span>
                         <div className={styles.track}>
                           <span
                             className={`bg-accent ${styles.trackDot}`}
@@ -1340,13 +1370,13 @@ function StyleGuide() {
 
                 {/* Duration — same easing, different speed */}
                 <div className={`glass-panel ${styles.motionPanel}`}>
-                  <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>
+                  <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>
                     Duration · same easing (ease-standard)
                   </span>
                   <div className={`${styles.trackList} ${styles.panelLabelMt}`}>
                     {durations.map((d) => (
                       <div key={d.name} className={styles.trackRow}>
-                        <span className={`font-mono text-color-secondary ${styles.trackName}`}>{d.name}</span>
+                        <span className={`font-mono text-color-tertiary ${styles.trackName}`}>{d.name}</span>
                         <div className={styles.track}>
                           <span
                             className={`bg-surface-color-contrast-primary ${styles.trackDot}`}
@@ -1364,23 +1394,23 @@ function StyleGuide() {
                 {/* Interaction patterns */}
                 <div className={styles.interactionGrid}>
                   <div className={`glass-panel ${styles.interactionCard}`}>
-                    <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>Hover · lift</span>
+                    <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>Hover · lift</span>
                     <div className={styles.interactionStage}>
                       <div className={`bg-surface-color-tertiary ${styles.liftTile}`} />
                     </div>
-                    <span className="type-caption text-color-secondary">Hover the tile</span>
+                    <span className="type-caption text-color-tertiary">Hover the tile</span>
                   </div>
 
                   <div className={`glass-panel ${styles.interactionCard}`}>
-                    <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>Press · scale</span>
+                    <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>Press · scale</span>
                     <div className={styles.interactionStage}>
                       <button className={`bg-surface-color-contrast-primary ${styles.pressTile}`} />
                     </div>
-                    <span className="type-caption text-color-secondary">Click &amp; hold</span>
+                    <span className="type-caption text-color-tertiary">Click &amp; hold</span>
                   </div>
 
                   <div className={`glass-panel ${styles.interactionCard}`}>
-                    <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>Reveal · fade + rise</span>
+                    <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>Reveal · fade + rise</span>
                     <div className={styles.interactionStage}>
                       <div
                         className={`bg-accent ${styles.revealTile}`}
@@ -1391,13 +1421,13 @@ function StyleGuide() {
                         }}
                       />
                     </div>
-                    <span className="type-caption text-color-secondary">Tap Play above</span>
+                    <span className="type-caption text-color-tertiary">Tap Play above</span>
                   </div>
                 </div>
 
                 {/* Owned motion layer — live staggered reveal */}
                 <div className={styles.motionSubBlock}>
-                  <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>
+                  <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>
                     Presets · the owned motion layer (&lt;Reveal&gt; + &lt;Stagger&gt;)
                   </span>
                   <Stagger key={play ? 'on' : 'off'} className={styles.revealRow}>
@@ -1405,14 +1435,14 @@ function StyleGuide() {
                       <Reveal key={i} preset="fade-up" className={`bg-accent-soft ${styles.revealChip}`} />
                     ))}
                   </Stagger>
-                  <span className={`type-caption text-color-secondary ${styles.motionCaption}`}>
+                  <span className={`type-caption text-color-tertiary ${styles.motionCaption}`}>
                     fade · fade-up · scale-in · stagger · hover-lift · press · scroll-reveal · page-transition — tap Play to replay
                   </span>
                 </div>
 
                 {/* The eight .fx-* presets — discoverable specimens */}
                 <div className={styles.motionSubBlock}>
-                  <span className={`font-mono text-color-secondary ${styles.motionLabel}`}>
+                  <span className={`font-mono text-color-tertiary ${styles.motionLabel}`}>
                     Presets · the eight .fx-* utility classes
                   </span>
                   <div key={play ? 'fx-on' : 'fx-off'} className={styles.fxGrid}>
@@ -1461,7 +1491,7 @@ function StyleGuide() {
                       )
                     })}
                   </div>
-                  <span className={`type-caption text-color-secondary ${styles.motionCaption}`}>
+                  <span className={`type-caption text-color-tertiary ${styles.motionCaption}`}>
                     Entrance presets replay on Play · hover-lift &amp; press respond to pointer / focus
                   </span>
                 </div>
@@ -1495,7 +1525,7 @@ function StyleGuide() {
                   ].map(([t, d]) => (
                     <div key={t} className={`surface-2 ${styles.a11yCard}`}>
                       <span className={`text-color-primary ${styles.a11yCardTitle}`}>{t}</span>
-                      <span className={`text-color-secondary ${styles.a11yCardDesc}`}>{d}</span>
+                      <span className={`text-color-tertiary ${styles.a11yCardDesc}`}>{d}</span>
                     </div>
                   ))}
                 </div>
@@ -1520,7 +1550,7 @@ function StyleGuide() {
                     <div key={i} className={`${styles.a11yRow} ${!ctx ? styles.a11yRowCont : ''}`}>
                       <span className={`text-color-primary ${styles.a11yCtx}`}>{ctx}</span>
                       <kbd className={`font-mono ${styles.a11yKey}`}>{key}</kbd>
-                      <span className={`text-color-secondary ${styles.a11yAction}`}>{action}</span>
+                      <span className={`text-color-tertiary ${styles.a11yAction}`}>{action}</span>
                     </div>
                   ))}
                 </div>
@@ -1621,7 +1651,7 @@ function StyleGuide() {
                       <Button variant="primary">Save</Button>
                       <Button variant="ghost">Cancel</Button>
                     </div>
-                    <p className={`text-color-secondary ${styles.ddCaption}`}>
+                    <p className={`text-color-tertiary ${styles.ddCaption}`}>
                       One primary action per view — it marks the single most important step.
                     </p>
                   </div>
@@ -1637,7 +1667,7 @@ function StyleGuide() {
                       <Button variant="primary">Send</Button>
                       <Button variant="primary">Share</Button>
                     </div>
-                    <p className={`text-color-secondary ${styles.ddCaption}`}>
+                    <p className={`text-color-tertiary ${styles.ddCaption}`}>
                       Competing primaries — nothing reads as the one main action.
                     </p>
                   </div>
@@ -1661,8 +1691,7 @@ function StyleGuide() {
                 <Tile label="Accent tone"><Badge tone="accent">New</Badge></Tile>
                 <Tile label="Tags · medium">
                   <div className={styles.tagRow}>
-                    <Badge size="md">UX Design</Badge>
-                    <Badge size="md">UI Design</Badge>
+                    <Badge size="md">Product Design</Badge>
                   </div>
                 </Tile>
               </div>
@@ -1756,19 +1785,19 @@ function StyleGuide() {
               purpose="Content surfaces on the frosted glass — project, testimonial, and skill cards."
             >
               <div className={styles.cardBlock}>
-                <p className={`font-mono text-color-secondary ${styles.cardLabel}`}>Project card</p>
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Project card</p>
                 <div className={styles.projectCardWrap}>
                   <ProjectCard
                     id="zliide-app"
                     title="Zliide In-Store Ordering App"
                     description="Redesigned an in-store ordering app increasing physical fashion stores monthly store revenue."
-                    tags={['UX Design', 'UI Design', 'Design System']}
+                    tags={['Product Design', 'Design System']}
                   />
                 </div>
               </div>
               <div className={styles.cardsPair}>
                 <div>
-                  <p className={`font-mono text-color-secondary ${styles.cardLabel}`}>Testimonial card</p>
+                  <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Testimonial card</p>
                   <TestimonialCard
                     logo={null}
                     recommender="Morten Møgelmose"
@@ -1778,12 +1807,16 @@ function StyleGuide() {
                   />
                 </div>
                 <div>
-                  <p className={`font-mono text-color-secondary ${styles.cardLabel}`}>Skill card</p>
+                  <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Skill card</p>
                   <SkillCard
                     title="Design Systems"
                     description="Establishing a consistent design language and guidelines to ensure cohesive brand experiences, streamlining development, and scaling across products."
                   />
                 </div>
+              </div>
+              <div>
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Testimonial spotlight · front page (after savee.com)</p>
+                <TestimonialSpotlight items={TESTIMONIALS} />
               </div>
             </ComponentSection>
 
@@ -1861,10 +1894,10 @@ function StyleGuide() {
             <ScrollAnimation>
               <div className={styles.patternGrid}>
                 <div className={styles.patternBlock}>
-                  <p className={`font-mono text-color-secondary ${styles.cardLabel}`}>Glass card · cursor spotlight</p>
+                  <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Glass card · cursor spotlight</p>
                   <SpotlightCard>
                     <h3 className={`text-color-primary ${styles.patternCardTitle}`}>Frosted glass</h3>
-                    <p className={`text-color-secondary ${styles.patternCardBody}`}>
+                    <p className={`text-color-tertiary ${styles.patternCardBody}`}>
                       Move your cursor across this panel — a soft glow follows the pointer
                       (the useSpotlight hook + the global fx-spotlight, theme-aware). Depth from
                       light; never a hover lift.
@@ -1877,7 +1910,7 @@ function StyleGuide() {
                 </div>
 
                 <div className={styles.patternBlock}>
-                  <p className={`font-mono text-color-secondary ${styles.cardLabel}`}>On-media chrome</p>
+                  <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>On-media chrome</p>
                   <div className={styles.onMedia}>
                     <Media src="/projects/apple-home-app/images/hero" alt="" aspect="aspect-video" rounded="rounded-xl" />
                     <span className={styles.onMediaScrim} aria-hidden="true" />

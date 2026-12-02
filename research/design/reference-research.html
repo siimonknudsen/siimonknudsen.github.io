@@ -1,0 +1,457 @@
+<title>Portfolio Reference Research</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a sticky index of the eight sites on the left, one long reading column on the right.
+   Type follows the Sana model the research recommends: one family, two weights, 14/16/18/32/48. */
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --fg-2: rgba(10,10,10,.62);
+  --fg-3: rgba(10,10,10,.42);
+  --rule: rgba(10,10,10,.08);
+  --panel: #f4f4f3;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0a0a0a; --fg: #f2f2f2; --fg-2: rgba(242,242,242,.64); --fg-3: rgba(242,242,242,.42);
+  --rule: rgba(242,242,242,.10); --panel: #161616; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0a0a0a; --fg: #f2f2f2; --fg-2: rgba(242,242,242,.64); --fg-3: rgba(242,242,242,.42);
+  --rule: rgba(242,242,242,.10); --panel: #161616; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  font-variation-settings: "opsz" 14; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 72px; padding-block: 64px 120px; }
+.intro { grid-column: 1 / -1; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 72px; padding-bottom: 56px; border-bottom: 1px solid var(--rule); }
+.intro .meta { font-size: 14px; color: var(--fg-3); }
+.intro h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 500; font-variation-settings: "opsz" 32; letter-spacing: -0.025em; line-height: 1.0; margin: 0 0 24px; text-wrap: balance; }
+.intro h1 span { color: var(--fg-3); }
+.intro p { font-size: 18px; color: var(--fg-2); max-width: 62ch; margin: 0 0 12px; font-variation-settings: "opsz" 18; }
+.priorities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+.priorities li { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--panel); }
+nav.index { position: sticky; top: max(32px, env(safe-area-inset-top, 0px)); align-self: start; display: flex; flex-direction: column; gap: 2px; }
+nav.index a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 0; display: flex; flex-direction: column; color: var(--fg-2); transition: color .4s cubic-bezier(.16,1,.3,1); }
+nav.index a span { font-weight: 400; color: var(--fg-3); font-size: 13px; }
+nav.index a:hover, nav.index a.on { color: var(--fg); }
+main { min-width: 0; }
+.site { padding-top: 72px; scroll-margin-top: 24px; }
+.site + .site { border-top: 1px solid var(--rule); margin-top: 72px; }
+.site-head .kind { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); margin: 0 0 8px; }
+.site-head h2 { font-size: 48px; font-weight: 500; font-variation-settings: "opsz" 32; letter-spacing: -0.025em; line-height: 1; margin: 0 0 32px; }
+.prose { max-width: 760px; }
+.prose > p:first-child { font-size: 18px; color: var(--fg-2); }
+.prose h3 { font-size: 32px; font-weight: 500; font-variation-settings: "opsz" 28; letter-spacing: -0.02em; line-height: 1.1; margin: 56px 0 16px; text-wrap: balance; }
+.prose h4 { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; margin: 32px 0 8px; }
+.prose h5 { font-size: 16px; font-weight: 500; margin: 24px 0 6px; }
+.prose p, .prose li { color: var(--fg); }
+.prose p { margin: 0 0 14px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 16px; display: grid; gap: 8px; }
+.prose li::marker { color: var(--fg-3); }
+.prose strong { font-weight: 500; }
+.prose em { font-style: normal; color: var(--fg-2); }
+.prose code { font-family: var(--mono); font-size: 13px; background: var(--panel); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.note { background: var(--panel); border-radius: 8px; padding: 14px 16px; font-size: 14px; color: var(--fg-2); margin: 0 0 20px; }
+.tablewrap { overflow-x: auto; margin: 8px 0 24px; }
+.combined-table .tablewrap { margin-right: 0; }
+table { border-collapse: collapse; font-size: 14px; min-width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; color: var(--fg-3); padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#combined .prose { max-width: none; }
+#combined .prose > *:not(.tablewrap) { max-width: 760px; }
+@media (max-width: 860px) {
+  .wrap, .intro { grid-template-columns: 1fr; gap: 24px; }
+  nav.index { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+  nav.index a span { display: none; }
+  .site-head h2 { font-size: 36px; }
+  .prose h3 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+<div class="wrap">
+  <div class="intro">
+    <div class="meta">Measured live at 1440px<br>1 December 2026<br>8 sites</div>
+    <div>
+      <h1>How the best references handle type, images, space and motion, <span>and what to take for ours.</span></h1>
+      <p>Every value here was read from the live sites' computed styles: sizes, weights, tracking, line heights, gutters, radii, transitions and easing. Sana Labs is the north star; the portfolios show how to apply it to a personal site.</p>
+      <p>Start with <a href="#combined">Combined</a> for the shared patterns and the proposals. Each site has its own full breakdown below. Nothing on the portfolio has been changed yet.</p>
+      <ul class="priorities"><li>1 Typography</li><li>2 Imagery + its motion</li><li>3 Spacing and layout</li><li>4 Animation and micro-interactions</li></ul>
+    </div>
+  </div>
+  <nav class="index" aria-label="Sites"><a href="#combined">Combined<span>What they share, where they differ, and what it means for us</span></a><a href="#sana">Sana Labs<span>North star</span></a><a href="#elevenlabs">ElevenLabs<span>Product site</span></a><a href="#seed">Seed<span>Glass and light</span></a><a href="#volander">Volander<span>Favourite portfolio</span></a><a href="#fairchild">Chris Fairchild<span>Favourite portfolio</span></a><a href="#solvstrom">Solvstrom<span>Portfolio</span></a><a href="#soren">Søren Schrøder<span>Portfolio</span></a><a href="#rehtrew">Rehtrew<span>Portfolio</span></a></nav>
+  <main><section id="combined" class="site"><header class="site-head"><p class="kind">What they share, where they differ, and what it means for us</p><h2>Combined</h2></header><div class="prose"><p>Sites: <strong>Sana Labs</strong> (north star), ElevenLabs, Seed, Volander, Chris Fairchild, Solvstrom, Søren Schrøder, Rehtrew. Each has its own file in this folder (01-08) with every measured value. Everything below is measured at 1440px wide unless marked "read" (my interpretation).</p>
+<p>Your priority order is kept: <strong>1 typography · 2 imagery + its motion · 3 spacing and layout · 4 animations and micro-interactions.</strong></p>
+<h3>The comparison at a glance</h3>
+<div class="tablewrap"><table><thead><tr><th></th><th>Font</th><th>Weights used</th><th>Sizes used</th><th>Display size</th><th>Body</th><th>Display tracking</th><th>Small-text tracking</th><th>Gutter</th><th>Media radius</th></tr></thead><tbody><tr><td><strong>Sana Labs</strong></td><td>Sana Sans (custom, variable + opsz)</td><td>400-500</td><td>14·16·18·22·32·48 + hero</td><td>48 (hero 67-83)</td><td>16 / 14 UI</td><td>-1 to -2%</td><td>-1%</td><td>~32px</td><td>12-16px panels</td></tr><tr><td>ElevenLabs</td><td>Waldenburg Light + Inter</td><td>300 / 400</td><td>14-20, 32, 44</td><td>44</td><td>15-16</td><td>-2%</td><td><strong>+1%</strong></td><td>~16px + hairline frame</td><td>16px</td></tr><tr><td>Seed</td><td>Seed Sans (custom)</td><td><strong>350</strong>, 300, 500</td><td>14-24, 32-48, 64</td><td>40-48</td><td>16</td><td>-1 to -3%</td><td>-1%</td><td>~32px</td><td>16-32px</td></tr><tr><td><strong>Volander</strong></td><td>Aeonik</td><td><strong>400 only</strong></td><td><strong>52.8 · 16</strong></td><td>52.8</td><td>16</td><td>0</td><td>+0.6%</td><td><strong>16px</strong></td><td>4px</td></tr><tr><td><strong>Chris Fairchild</strong></td><td>Neue Montreal*</td><td><strong>500 only</strong></td><td>10·14·26·42·55·84·408</td><td>42-55 (name 408)</td><td>14</td><td>-2 to -5%</td><td><strong>+1.4%</strong> (caps +4-5%)</td><td>~30px</td><td>0</td></tr><tr><td>Solvstrom</td><td>Neue Montreal</td><td>400</td><td>18·20·24·34·48·68·148</td><td>48</td><td><strong>20</strong></td><td>0</td><td>0</td><td><strong>10px</strong></td><td>0</td></tr><tr><td>Søren Schrøder</td><td>Neue Montreal</td><td>400 + Medium</td><td><strong>14 · 16 · 40</strong></td><td>none (40)</td><td>14-16</td><td>0</td><td>0</td><td>16px</td><td>0</td></tr><tr><td>Rehtrew</td><td>General Sans</td><td><strong>500</strong></td><td>13·14·20·24·40·44</td><td>44</td><td>14</td><td>0</td><td>-1%</td><td>15px</td><td>10px</td></tr><tr><td><em>Our site today</em></td><td>SK Sans / SK Sans Display (BDO)</td><td>450 / 400</td><td>14·16·18·32·48 + hero</td><td>48</td><td>16</td><td>-1%</td><td>-1%</td><td><strong>80px</strong></td><td>8px</td></tr></tbody></table></div>
+<p>\* Logged as Neue Montreal in DESIGN_KNOWLEDGE; the Cargo file has no public name, so not confirmed from the page.</p>
+<h3>1. Typography: what they all do</h3>
+<ol><li><strong>One family, almost always.</strong> 7 of 8 use a single sans family; only ElevenLabs pairs a display face with Inter. <strong>Four use Neue Montreal or something very close</strong> (Solvstrom, Søren, Chris Fairchild, and Volander's Aeonik is in the same family of neo-grotesks).</li><li><strong>One or two weights. No bold.</strong> Volander uses only 400, Chris Fairchild only 500, Rehtrew almost only 500, Sana 400-500. Nobody uses 600-700 for headings.</li><li><strong>Very few sizes.</strong> Volander: 2. Søren: 3. Sana: 5 plus the hero. Even the most "expressive" (Chris) has 7. Hierarchy comes from size jumps and grey, not from many in-between sizes.</li><li><strong>Headlines are smaller than you'd expect: 44-55px</strong> (ElevenLabs 44, Rehtrew 44, Seed 48, Sana 48 section titles, Volander 52.8, Chris 55). Each site allows <strong>one</strong> extreme moment: Sana's 83px hero, Solvstrom's 148px "Say hello.", Chris's 408px name.</li><li><strong>Display line height 0.9-1.1.</strong> Body 1.3-1.5.</li><li><strong>Greys are the ink at lower opacity</strong> (30-50%), not separate grey colours. Labels and metadata are grey; content is ink.</li><li><strong>Two-tone sentences:</strong> first phrase in ink, the rest in grey (Chris Fairchild, Solvstrom, ElevenLabs). Hierarchy inside a single sentence, no extra size or weight needed.</li><li><strong>Tracking follows the font, not a rule.</strong> Fonts drawn wide (Sana Sans, Seed Sans, Neue Montreal at display size on Chris's site) get negative tracking at large sizes. Fonts drawn tight (Aeonik, General Sans, Neue Montreal on Solvstrom) stay at 0. <strong>Small text splits:</strong> Inter-like faces go <em>positive</em> (+0.6 to +1.4%, Volander, ElevenLabs, Chris), Sana and Rehtrew go -1%.</li><li><strong>Tiny structural labels:</strong> 10px uppercase with +4-5% tracking (Chris), mono eyebrows (Seed), brackets "( Scroll )" / "[ See work ]" (Chris, Solvstrom), arrows "→ ↓ ←" in text.</li></ol>
+<p><strong>Where they differ</strong></p>
+<ul><li><strong>Optical size:</strong> only Sana (and Inter at ElevenLabs) uses a font with an optical-size axis. Sana</li></ul>
+<p>sets <code>opsz 24</code> for the hero, <code>18</code> for titles, <code>14</code> for body. This is the single biggest reason Sana's type looks right at every size. (Read: this is also the case for Inter / Inter Display, which we'll compare against BDO later.)</p>
+<ul><li><strong>Body size:</strong> 14px (Chris, Rehtrew, Søren) vs 16px (Sana, Volander, Seed) vs 20px (Solvstrom).</li></ul>
+<h3>2. Visual imagery + motion of imagery</h3>
+<p><strong>Shared</strong></p>
+<ol><li><strong>The UI is black, white and grey; all colour lives in the images.</strong> True for all eight.</li><li><strong>Work is shown in the world, not flat.</strong> Laptops on café tables and walnut desks, phones on an upholstered chair, billboards in subway tiles (Volander, Chris, Solvstrom, Sana's laptop on a stack of books). Or graded film footage (Rehtrew, Seed).</li><li><strong>Images are big:</strong> full content width or two-up. Volander 696px tiles; Solvstrom 1420px; Rehtrew 1410px; Chris full-bleed 1440px.</li><li><strong>Warm, soft, shallow-depth-of-field light.</strong> No hard flash, no stock-photo look.</li><li><strong>People appear:</strong> portraits (Solvstrom's B&amp;W self-portrait, Chris's B&amp;W About photo, Sana's team carousel), customers (Sana's Spotify story, Seed members).</li></ol>
+<p><strong>Where they differ</strong></p>
+<ul><li><strong>Stills vs video:</strong> Rehtrew and Seed lean on autoplaying video; Volander and Solvstrom are stills.</li><li><strong>Abstract vs literal:</strong> ElevenLabs uses blurred, abstract imagery and thin line drawings; Volander</li></ul>
+<p>and Søren show the literal product.</p>
+<ul><li><strong>One colour world per project</strong> (Søren: yellow tile, navy tile, sky-blue tile) vs one photographic</li></ul>
+<p>grade for everything (Chris, Solvstrom).</p>
+<p><strong>Motion of imagery</strong></p>
+<ul><li>Chris: full-screen project scenes <strong>cross-fade on scroll</strong>; Work list shows an <strong>image on hover</strong>.</li><li>Volander: hover runs a <strong>3-frame flip-book</strong> (hard cuts, 1.8s loop).</li><li>Rehtrew: <strong>slow 0.9s ease-out zoom</strong> on media.</li><li>Søren: each project tile is a <strong>sideways carousel</strong>.</li><li>Sana / Seed: video and floating product fragments.</li></ul>
+<h3>3. Spacing and layout</h3>
+<p><strong>Shared</strong></p>
+<ol><li><strong>Small outer gutters for media: 10-32px.</strong> Volander 16, Solvstrom 10, Rehtrew 15, Søren 16, Chris ~30, Sana ~32. Images feel huge because they almost touch the edge. <strong>Ours is 80px.</strong></li><li><strong>Grids of 6 or 12 columns with text in narrow columns</strong> (Volander's nav starts at column 4; Rehtrew and Solvstrom put intros in the right half).</li><li><strong>Label-left / content-right ledgers with hairlines</strong> for About-type content: Volander /information, Solvstrom /info experience, Chris /about services, Rehtrew /about, Sana /about offices, Søren's resume. <em>(Note: you've said you dislike hard borders. These are 1px very light hairlines <code>#ebebef</code>-ish used only inside lists. Every one of your favourites uses them; worth a conscious decision.)</em></li><li><strong>Case-study template = meta + statement + images.</strong> Volander: sticky accordion (Project · Challenge · Outcome · Credits) beside a column of images. Solvstrom: meta left in grey, 48px statement right. Chris: index · title · TYPE/INDUSTRY · VIEW SITE in one row, then a full-width image, then big metrics. Rehtrew: About left, Client / Category / Year right.</li><li><strong>Every page ends with a contact moment</strong> (Solvstrom's 148px "Say hello.", Chris's "So, what's next?", Rehtrew's black footer CTA) and often a <strong>"Next project"</strong> link.</li></ol>
+<p><strong>Where they differ</strong></p>
+<ul><li><strong>Space between sections:</strong> Sana and ElevenLabs use modest padding (40px) and let big panels/images</li></ul>
+<p>create the breathing room; Volander and Solvstrom have almost no "sections" at all, just a stream of images. Nobody uses 200px empty gaps the way we do; the <em>images</em> are the breathing room.</p>
+<ul><li><strong>Panels vs no panels:</strong> Sana, ElevenLabs and Seed put content in rounded panels; the portfolios</li></ul>
+<p>don't (images sit straight on white).</p>
+<ul><li><strong>Centred (Sana, Seed, Chris CTAs) vs left-aligned (Volander, Solvstrom, Rehtrew).</strong></li></ul>
+<h3>4. Animations and micro-interactions</h3>
+<p><strong>Shared</strong></p>
+<ol><li><strong>Very little UI motion.</strong> Hovers are colour/opacity changes in 0.15-0.3s.</li><li><strong>One house easing per site:</strong> Sana <code>cubic-bezier(0.16, 1, 0.3, 1)</code> at 0.4s (expo-out); ElevenLabs and Rehtrew the standard <code>(0.4, 0, 0.2, 1)</code>; Seed <code>(0.75, 0, 0.25, 1)</code> at 0.6s for big moves.</li><li><strong>Scroll reveals are small:</strong> Volander moves 12px over 0.6s; Rehtrew fades up; Solvstrom blurs in. Nothing flies across the screen.</li><li><strong>The interesting motion is in the content:</strong> cross-fading scenes, hover image previews, flip-books, carousels, video.</li><li><strong>Reduced motion is respected</strong> (Volander turns off reveals and the flip-book).</li></ol>
+<p><strong>Where they differ</strong></p>
+<ul><li><strong>Springs:</strong> only Sana uses a real spring (CSS <code>linear()</code> with ~26% overshoot) and only on small</li></ul>
+<p>floating cards.</p>
+<ul><li><strong>Smooth-scroll / page loaders:</strong> Chris uses a custom scroll container and a page loader; the others</li></ul>
+<p>use native scroll.</p>
+<ul><li><strong>Glass:</strong> Seed (big 37.5px blur panels over photos), Rehtrew (12px blur on the fixed header).</li></ul>
+<p>The rest have no glass at all.</p>
+<h3>What this means for our portfolio (proposals, nothing changed yet)</h3>
+<p>Ranked by your priorities. Sana Labs is the north star; the portfolios show how to apply it to a personal site.</p>
+<h4>Typography</h4>
+<ol><li><strong>Keep the Sana scale we already have (14 · 16 · 18 · 32 · 48 + one hero).</strong> It's confirmed: Sana uses exactly this, plus one 22px size on product pages.</li><li><strong>Cut to one or two weights.</strong> Every reference does. Today we use 450 body + 400 display; that's fine. Don't add more.</li><li><strong>Optical sizing is the real gap.</strong> Sana's secret is <code>opsz</code> 14 / 18 / 24 per role. BDO has no optical-size axis; Inter does (14-32). This is the key question for the later Inter vs BDO test.</li><li><strong>Tracking curve, set per size and per font:</strong> about -2% at 48px and up, -1% at 32px, 0 to -1% at 16-18px, and test <strong>0 vs +0.5%</strong> at 14px (Inter-style fonts read better with a little air at small sizes).</li><li><strong>Adopt two-tone sentences</strong> (ink + grey) for statements, and <strong>greys as ink opacity</strong> (we already do 0.8 / 0.6 / 0.4).</li><li><strong>Allow one extreme type moment per page</strong> (we have the fading footer name already; Solvstrom's 148px "Say hello." is the same idea).</li></ol>
+<h4>Imagery + motion of imagery</h4>
+<ol><li><strong>Biggest gap vs all eight: our project images.</strong> They all show work staged in real-world, warm-lit scenes (devices on tables, chairs, walls) or graded video. This matters more than any CSS.</li><li><strong>Make images bigger: full content width or two-up,</strong> with a smaller gutter for media (16-32px) while text keeps a wider inset.</li><li><strong>One image motion idea, not five:</strong> pick one of hover image preview in a project list (Chris), flip-book hover (Volander) or slow zoom (Rehtrew).</li></ol>
+<h4>Spacing and layout</h4>
+<ol><li><strong>Rethink the 80px gutter for media</strong> (references: 10-32px).</li><li><strong>Rethink the 200px section gaps:</strong> the references get their air from big images, not empty space. Test 120-160px with bigger media before deciding.</li><li><strong>Case-study template:</strong> Volander's sticky accordion (Project · Challenge · Outcome · Credits) next to a column of large images is the cleanest match for "images first, words on demand". Add Chris's big metric row for outcomes.</li><li><strong>About:</strong> a label-left / content-right ledger (Solvstrom, Rehtrew, Volander) for experience, services and clients.</li></ol>
+<h4>Animations and micro-interactions</h4>
+<ol><li><strong>One house easing:</strong> Sana's <code>cubic-bezier(0.16, 1, 0.3, 1)</code> at 0.4s for hovers and state changes.</li><li><strong>Reveals: 12px travel, 0.6s, opacity + transform</strong> (Volander). Optionally a soft blur-in for headlines (Solvstrom).</li><li><strong>Keep glass for floating chrome only</strong> (header, menus), as Seed and Rehtrew do. Matches our rule.</li></ol>
+<h4>Fonts (for the later Inter vs BDO decision)</h4>
+<ul><li>4 of 8 favourites use Neue Montreal or a close neo-grotesk. The two product sites you rank highest</li></ul>
+<p>(Sana, ElevenLabs) use a font with optical sizes (Sana Sans, Inter).</p>
+<ul><li>Test plan when we get there: set the same 5 type roles in <strong>BDO</strong> and in **Inter (opsz 14) + Inter</li></ul>
+<p>Display (opsz 32)**, with the tracking curve above, on 1x and 2x screens, and compare side by side.</p></div></section><section id="sana" class="site"><header class="site-head"><p class="kind">North star</p><h2>Sana Labs</h2></header><div class="prose"><p>Sites studied: sanalabs.com (home) and sanalabs.com/about, measured live at 1440×900 on 2026-12-01. "Measured" = read from the page's computed styles. "Read" = my interpretation.</p>
+<p><strong>In one line:</strong> a white, quiet, product-company site where one variable typeface does everything, from an 83px headline down to 14px nav, and big warm photography carries the emotion.</p>
+<h3>1. Typography</h3>
+<p><strong>The font.</strong> One custom variable font, <em>Sana Sans</em> (<code>SanaSans-Variable.woff2</code>, weight axis 400-700, plus an <strong>optical-size axis <code>opsz</code></strong>). Supporting fonts: <em>SanaSerif</em> (regular + italic, used sparingly) and <em>JetBrains Mono</em>. Rendering: <code>-webkit-font-smoothing: antialiased</code>, <code>text-rendering: optimizeLegibility</code>, <code>font-feature-settings: "kern"</code>.</p>
+<p><strong>Optical size is set per role (measured).</strong> This is the single most important detail for us:</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Size</th><th>Weight (axis)</th><th>opsz</th><th>Line height</th><th>Tracking</th></tr></thead><tbody><tr><td>Hero h1 (home)</td><td>83.2px (fluid; 66.9px on /about)</td><td>500</td><td>24</td><td>0.95</td><td>-1%</td></tr><tr><td>Section title</td><td>48px</td><td>500</td><td>n/a</td><td>1.00</td><td>-2%</td></tr><tr><td>Quote / statement</td><td>32px</td><td>500</td><td>18</td><td>1.10</td><td>-1%</td></tr><tr><td>Large body / product name</td><td>18px</td><td>450</td><td>18</td><td>1.40 (1.24 for one-liners)</td><td>-0.9 to -1%</td></tr><tr><td>Body</td><td>16px</td><td>400-450</td><td>14</td><td>1.40</td><td>-1%</td></tr><tr><td>UI / nav / links / footer</td><td>14px</td><td>450 (labels 500)</td><td>14</td><td>1.40</td><td>-1 to -1.1%</td></tr><tr><td>Button</td><td>14-16px</td><td>450</td><td>14</td><td>1.0-1.4</td><td>-1%</td></tr></tbody></table></div>
+<ul><li><strong>Only five sizes carry the whole site:</strong> 14 · 16 · 18 · 32 · 48, plus one fluid hero. (We already copied this scale.)</li><li><strong>Weights stay in a tight band, 400-500.</strong> No bold anywhere. Hierarchy comes from size, not weight.</li><li><strong>Tracking is negative everywhere,</strong> even at 14px (-1%). Display goes to -2% at 48px, but the 83px hero</li></ul>
+<p>uses only -1% because the <code>opsz 24</code> cut is already drawn tighter. Read: the font's optical size does part of the tightening, so the CSS doesn't over-squeeze.</p>
+<ul><li><strong>Display line height is below 1</strong> (0.95 at 83px, 1.00 at 48px). Body sits at 1.40.</li><li><strong>Text colour is near-black <code>rgb(9,9,9)</code></strong>, not pure black. Secondary text in the nav/footer is the</li></ul>
+<p>same ink, smaller, not greyed out.</p>
+<ul><li><strong>Centred hero, left-aligned everything else.</strong> The headline sits on one line at 1376px wide.</li></ul>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Imagery is the colour.</strong> The UI is black/white/grey; colour arrives only through photos and product</li></ul>
+<p>shots (yellow product screen, red sweater, green summit graphic, warm skin tones).</p>
+<ul><li><strong>Big, edge-to-edge photography:</strong> hero images 1440×1215 and 1376×953 (full or near-full width).</li></ul>
+<p>A product laptop sits on a stack of real books: product UI shown inside a <em>physical, photographed scene</em>, not a flat mock-up.</p>
+<ul><li><strong>Portrait storytelling:</strong> a customer quote set in white 32px type directly on a warm, cinematic</li></ul>
+<p>close-up portrait (Spotify story). Text left, face right, no card behind the text.</p>
+<ul><li><strong>Floating UI fragments:</strong> small product cards and avatars float around the product shot (and a sticky</li></ul>
+<p>"See what's new" widget) like stickers. Read: playful, but small and few.</p>
+<ul><li><strong>Event block as a scattered collage:</strong> "Sana AI Summit" uses loose photos of different sizes scattered</li></ul>
+<p>across a white panel, with big type on the left. Editorial, magazine-like.</p>
+<ul><li><strong>/about: hand-drawn line characters</strong> (a cloud character running, a blob) in thin black line.</li></ul>
+<p>Same idea as ElevenLabs' line icons: drawings in ink, never colourful illustration.</p>
+<ul><li><strong>/about: a photo carousel</strong> of black-and-white and colour team photos with a pill-shaped progress bar</li></ul>
+<p>and a pause button.</p>
+<ul><li><strong>Logo strip</strong> of customers in a single row that fades out at the edges.</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Max content width 1496px</strong> (8 elements), page gutter about 32px at 1440. Narrow text columns at</li></ul>
+<p>480px, 685px and 912px.</p>
+<ul><li><strong>Tight top:</strong> the hero h1 starts 116px from the top (56px header + 60px). Read: Sana does <em>not</em> use</li></ul>
+<p>giant top padding; the headline is the first thing you see.</p>
+<ul><li><strong>Sections sit in big rounded panels</strong> (radius 12-16px) on a white page, some panels light grey</li></ul>
+<p>(<code>#f0f0ee</code>-ish) and some photographic. Panels are inset from the edge by the gutter.</p>
+<ul><li><strong>Section padding is modest (32-40px inside panels);</strong> the breathing room comes from the panels</li></ul>
+<p>themselves and from huge images, not from empty space between sections.</p>
+<ul><li><strong>/about uses a 12-column feel:</strong> big statement left (32px), details right in a two-column list</li></ul>
+<p>(city / address), separated by <strong>thin full-width hairlines.</strong></p>
+<ul><li><strong>Footer:</strong> logo top-left, three link columns pushed right, newsletter and copyright along the bottom,</li></ul>
+<p>all 14px.</p>
+<h3>4. Animations and micro-interactions</h3>
+<p>Measured transitions on the page:</p>
+<div class="tablewrap"><table><thead><tr><th>Count</th><th>Transition</th></tr></thead><tbody><tr><td>58</td><td><code>all 0.4s cubic-bezier(0.16, 1, 0.3, 1)</code> (expo-out: fast start, long soft landing)</td></tr><tr><td>10</td><td><code>all 0.6s cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr><tr><td>7</td><td><code>opacity 1s ease</code> (reveals)</td></tr><tr><td>6</td><td><code>transform 1s linear(...)</code> (a real <strong>spring</strong> with a ~26% overshoot, written as a CSS <code>linear()</code> curve)</td></tr><tr><td>5</td><td><code>all 0.6s cubic-bezier(0.83, 0, 0.17, 1)</code> (strong ease-in-out, for things that move across the screen)</td></tr><tr><td>3</td><td><code>transform 0.2s cubic-bezier(0.83, 0, 0.17, 1)</code> (quick press feedback)</td></tr></tbody></table></div>
+<ul><li><strong>One house easing:</strong> expo-out <code>cubic-bezier(0.16, 1, 0.3, 1)</code> at 0.4s for almost every hover and state.</li><li><strong>Springs only on transforms</strong> (floating cards), via CSS <code>linear()</code>, no JS library.</li><li><strong>A 4s linear gradient animation</strong> on a link (a shimmer on "See what's new").</li><li><strong>Buttons:</strong> pill (radius 32px), 38px tall, 14-16px text, black / white / one product colour</li></ul>
+<p>(Sana blue <code>#0055ff</code>, Workday orange <code>#ff6400</code>).</p>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>One typeface, optical sizes, tiny weight range → calm and expensive.</li><li>All colour lives in the photos → the type and UI never compete with the imagery.</li><li>Real-world, warm photography of people and objects → human, not "AI-tech".</li><li>Few, soft, fast animations with one easing → feels responsive, never showy.</li></ol>
+<h3>Page: /products/sana-learn (product page, 11,465px tall)</h3>
+<ul><li><strong>Type adds one size, 22px</strong> (opsz 18, weight 500, lh 1.20, -1%) for a mission paragraph, and a</li></ul>
+<p><strong>secondary body grey <code>rgb(70,70,70)</code></strong>. Otherwise the same 14 · 16 · 18 · 32 · 48 + hero scale.</p>
+<ul><li><strong>Hero headline (66.9px) animates in word by word;</strong> the page is empty for a moment before the words arrive.</li><li><strong>13 sections, almost all with 40px top/bottom padding</strong> (two "big" ones at 70px). The rhythm comes</li></ul>
+<p>from the <em>content</em> inside each section (huge images, panels), not from big gaps.</p>
+<ul><li><strong>Product UI shown at a slight 3D tilt</strong> inside a light-grey rounded panel ("Meet Sana Learn"),</li></ul>
+<p>so a flat screenshot looks like an object.</p>
+<ul><li><strong>Card carousel captions use a bold lead-in + grey sentence</strong> on one line:</li></ul>
+<p>"<strong>1:1 learning experience.</strong> A personal tutor at every learner's fingertips." A pattern worth copying for project captions.</p>
+<ul><li><strong>Carousel controls are tiny:</strong> a pill progress bar + a pause button, centred under the row.</li><li><strong>Centred section titles (48px) with a two-line centred intro below in 16px,</strong> then the panel.</li><li><strong>"Security you can stand by":</strong> small line icons in a row with 14px labels inside a grey panel.</li></ul></div></section><section id="elevenlabs" class="site"><header class="site-head"><p class="kind">Product site</p><h2>ElevenLabs</h2></header><div class="prose"><p>Pages studied: elevenlabs.io (home), /about, /financial-services. Measured live at 1440 wide on 2026-12-01.</p>
+<p><strong>In one line:</strong> a warm off-white, hairline-framed product site that pairs a light-weight display font with Inter for everything else, and uses soft, blurry, abstract imagery plus thin line icons.</p>
+<h3>1. Typography</h3>
+<p><strong>Two families, clear split.</strong></p>
+<ul><li>**Display: <em>Waldenburg</em> at weight 300 (Light)** for every h1 and h2. A light grotesk at large sizes</li></ul>
+<p>is what gives the site its calm, "expensive" feel.</p>
+<ul><li><strong>Everything else: Inter</strong> (variable 100-900). Plus <em>Geist Mono</em> for code bits.</li><li>Rendering: <code>antialiased</code>.</li></ul>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Font</th><th>Size</th><th>Weight</th><th>Line height</th><th>Tracking</th></tr></thead><tbody><tr><td>h1</td><td>Waldenburg</td><td>44px</td><td>300</td><td>1.09 (48px)</td><td>-2%</td></tr><tr><td>h2 section title</td><td>Waldenburg</td><td>32px</td><td>300</td><td>1.13 (36px)</td><td>0</td></tr><tr><td>Article / card title</td><td>Inter</td><td>20px</td><td>400</td><td>1.35</td><td>-1%</td></tr><tr><td>h3 feature title</td><td>Inter</td><td>18px</td><td>400</td><td>1.44 (26px)</td><td>+1%</td></tr><tr><td>Long-form body (/about)</td><td>Inter</td><td>17px</td><td>400 (links 600)</td><td><strong>1.76</strong></td><td>+1%</td></tr><tr><td>Body / buttons</td><td>Inter</td><td>16px</td><td>400</td><td>1.50</td><td>0 to +1%</td></tr><tr><td>Nav, small body</td><td>Inter</td><td>15px</td><td>400</td><td>1.47</td><td>+1%</td></tr><tr><td>Descriptions, meta</td><td>Inter</td><td>14px</td><td>400</td><td>1.29-1.50</td><td>+1%</td></tr></tbody></table></div>
+<p>Observations:</p>
+<ul><li><strong>The headline is small: 44px at 1440.</strong> Hierarchy comes from the font change (light display vs</li></ul>
+<p>regular Inter) and from white space, not from size. Very different from Sana's 83px.</p>
+<ul><li><strong>Positive tracking on small Inter (+1%)</strong> and negative only on the h1 (-2%). That's the opposite</li></ul>
+<p>of Sana (negative everywhere). Read: Inter at 14-15px reads cleaner with a little air; Sana Sans is drawn wider so it can go tight.</p>
+<ul><li><strong>Weight 400 almost everywhere,</strong> 500-600 only for a few labels and bold links. No bold headings.</li><li><strong>Long text gets a very open line height (1.76)</strong> and a narrow column (~600px).</li><li><strong>Warm greys, not neutral:</strong> secondary text <code>rgb(119,113,105)</code>, tertiary <code>rgb(165,159,151)</code>,</li></ul>
+<p>darker grey <code>rgb(68,64,59)</code>. Background is warm off-white <code>rgb(253,252,252)</code>.</p>
+<ul><li>A grey word inside a black headline ("…annual plans" in <code>rgb(165,159,151)</code>) is used for emphasis</li></ul>
+<p>by <em>contrast</em>, not by weight.</p>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Abstract, soft, out-of-focus imagery:</strong> big gradient orbs (voice "characters" as glowing spheres</li></ul>
+<p>in a carousel), blurred photos behind news cards, motion-blurred people walking (finance hero). Read: imagery suggests <em>sound and feeling</em> rather than showing things.</p>
+<ul><li><strong>Photography is soft-focus and warm-graded,</strong> never sharp product shots on the home page.</li><li><strong>Product UI is shown in real panels</strong> (light-grey rounded panels, radius 16px) with the actual UI</li></ul>
+<p>inside, not as glossy 3D mock-ups.</p>
+<ul><li><strong>Thin line illustrations (finance page):</strong> 80×80px SVG drawings in thin grey line, isometric</li></ul>
+<p>cylinders, cubes, orbits, a head with arrows. One per feature, 32px above the title. No fill, no colour.</p>
+<ul><li><strong>Small square line icons</strong> (about 16px, in a 32px rounded-square outline) for feature cards.</li><li><strong>Logo walls in a hairline grid</strong> (cells with 1px borders) instead of a floating strip.</li><li><strong>The hero headline types itself</strong> ("ElevenLabs for …" cycles words) on the finance page.</li><li>The voice-orb carousel moves sideways with arrows; the centre orb is bigger with a play button.</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>A framed page:</strong> the content column (max 1408px, with an inner 896px for text) has **1px vertical</li></ul>
+<p>hairlines on both sides running the full page height,<strong> and </strong>full-width horizontal hairlines between sections.** It reads like a printed grid or a blueprint.</p>
+<ul><li><strong>Section headers split left/right:</strong> title on the left (32px light), a short paragraph on the right.</li><li><strong>Feature grids in 2-4 columns</strong> with lots of empty space; cells are light-grey rounded panels or</li></ul>
+<p>just text with an icon.</p>
+<ul><li><strong>Radii:</strong> pills 9999px (130 uses), 4px small things (119), 16px panels (77), 12px, 24px.</li><li><strong>Buttons:</strong> pill, 32-44px tall, black filled or white with a hairline. 14-16px, weight 400.</li><li><strong>Generous gap above section titles</strong> (about 120-160px between sections), tight gaps inside.</li><li><strong>Long-form page (/about):</strong> single centred text column ~600px wide, 17px / 1.76.</li></ul>
+<h3>4. Animations and micro-interactions</h3>
+<p>Measured transitions (Tailwind defaults):</p>
+<div class="tablewrap"><table><thead><tr><th>Count</th><th>Transition</th></tr></thead><tbody><tr><td>99</td><td>colours / background / border <code>0.15s cubic-bezier(0.4, 0, 0.2, 1)</code></td></tr><tr><td>49</td><td><code>opacity 0.15s</code> same curve</td></tr><tr><td>36</td><td>colours <code>0.3s</code></td></tr><tr><td>33</td><td><code>opacity 0.3s</code></td></tr><tr><td>12</td><td><code>transform 0.3s</code></td></tr></tbody></table></div>
+<ul><li><strong>Everything is quick (150-300ms) on the standard ease-in-out.</strong> Hovers are colour and opacity</li></ul>
+<p>changes, not movement.</p>
+<ul><li>The movement lives in the <em>content</em>: orb carousel, typing headline, audio waveforms, a model timeline</li></ul>
+<p>you scroll sideways.</p>
+<ul><li>Sticky "Voice chat" pill bottom-right with a small animated orb.</li></ul>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>Light-weight display (300) + regular Inter → quiet authority without shouting.</li><li>Hairline grid frame → structured, technical, "research lab".</li><li>Warm greys and off-white → friendlier than pure black and white.</li><li>Abstract, blurred imagery and thin line drawings → premium and calm, never busy.</li></ol></div></section><section id="seed" class="site"><header class="site-head"><p class="kind">Glass and light</p><h2>Seed</h2></header><div class="prose"><p>Pages studied: seed.com (home, 7,691px tall) and seed.com/approach ("Our Science", 12,903px tall). Measured live at 1440×900 on 2026-12-01.</p>
+<p><strong>In one line:</strong> a health brand that feels like a science journal printed on soft paper: a custom light grotesk at weight 300-350, deep forest green instead of black, frosted glass floating over macro photography.</p>
+<h3>1. Typography</h3>
+<p>**One custom family, <em>Seed Sans</em>,<strong> loaded at weights </strong>300, 350, 400, 500**, plus <em>Seed Sans Mono</em> for small labels. The working weight is <strong>350</strong>, between Light and Regular. Read: that in-between weight is a big part of why Seed feels soft and premium. Our own SK Sans sits at 450 for body; Seed goes <em>lighter</em>.</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Size</th><th>Weight</th><th>Line height</th><th>Tracking</th></tr></thead><tbody><tr><td>Home hero h1</td><td>48px</td><td>350</td><td>1.10</td><td>-2.5%</td></tr><tr><td>Section titles</td><td>40-48px</td><td>350</td><td>1.10</td><td>-1 to -2%</td></tr><tr><td>Science page statement</td><td>32px</td><td>300</td><td>1.25</td><td>0</td></tr><tr><td>Science "chapter" word ("Strains")</td><td>64px</td><td>300</td><td>n/a</td><td>-3.1%</td></tr><tr><td>Card / product titles</td><td>24px</td><td>350</td><td>1.17-1.20</td><td>-1.5%</td></tr><tr><td>Benefit titles</td><td>18px</td><td>500</td><td>1.40</td><td>-1%</td></tr><tr><td>Body</td><td>16px</td><td>350</td><td>1.30-1.40</td><td>-1%</td></tr><tr><td>Buttons</td><td>16px</td><td>350</td><td>normal</td><td>-0.3%</td></tr><tr><td>Small labels</td><td>14px</td><td>500</td><td>1.40</td><td>-1%</td></tr><tr><td>Mono eyebrow ("SCIENCE /")</td><td>16px</td><td>400 mono</td><td>1.50</td><td>+1.5%, uppercase</td></tr></tbody></table></div>
+<ul><li><strong>Headlines are not huge: 40-48px on the home page.</strong> The <em>Science</em> page goes to 64px for its</li></ul>
+<p>numbered chapter words, still light (300).</p>
+<ul><li><strong>Tracking is negative on almost everything,</strong> stronger at display sizes (-2 to -3%).</li><li><strong>Ink is forest green <code>rgb(28,58,19)</code></strong> on a cream background (<code>rgb(252,252,247)</code> used as the</li></ul>
+<p>"white" for text on dark). No pure black, no pure white.</p>
+<ul><li><strong>Inline icons and symbols inside headlines:</strong> the footer line "Pioneering ⟳ microbiome science [R+D]</li></ul>
+<p>for human and planetary health 🌐 since 2016" mixes little drawn icons and a boxed "[R+D]" tag into the sentence. Also "Seed【 】" brackets and ® / ° superscripts. Read: typographic play at small scale, always in the same ink.</p>
+<ul><li><strong>Mono for structure:</strong> "SCIENCE / Microbiome 101" breadcrumbs, numbered chapters "01 Strains" on the</li></ul>
+<p>science page (Seed <em>does</em> use numbers, but as real chapter structure on a long scientific page, not as decoration).</p>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Macro nature and science photography</strong> as the backdrop: plants, soil, a microscope view of</li></ul>
+<p>bacteria (pale blue), the product on a dark table with a glass of water. Everything <strong>warm-graded, shallow depth of field, very calm.</strong></p>
+<ul><li><strong>5 videos on the home page.</strong> Product shots and member stories are moving images.</li><li><strong>Frosted glass over photography:</strong> a large panel (1376px wide, radius 32px) with</li></ul>
+<p><code>backdrop-filter: blur(37.5px)</code> and a green-grey tint <code>rgba(87,94,85,0.35)</code> floats over a leafy photo, holding the headline, a capsule render and small annotation labels with thin leader lines. This is the "seed.com glass" you liked: <strong>big blur (37.5px), low-opacity tinted fill, large radius.</strong></p>
+<ul><li><strong>Annotation callouts:</strong> thin lines from the capsule out to small all-caps labels ("PROBIOTIC OUTER</li></ul>
+<p>CAPSULE"), a scientific diagram language.</p>
+<ul><li><strong>Product on plain cream</strong> in a 4-up shop row: jars photographed straight-on, no shadows, no props.</li><li><strong>Stories row</strong> mixes shapes: a circle-cropped photo, tall portrait crops, a selfie video and a</li></ul>
+<p>quote card, side by side. Playful but all in the same warm grade.</p>
+<ul><li><strong>Footer sits on a full-bleed macro photo</strong> (green leaves) under a solid green block.</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Max width 1440px</strong> (9 uses), with inner text columns at 350-450px and 608-750px.</li><li><strong>Floating chrome:</strong> the nav is a <strong>glass pill top-left</strong> (logo + 3 links) and a separate glass</li></ul>
+<p>"Sign in" pill top-right, not a full-width bar.</p>
+<ul><li><strong>Hero is a full-bleed photo card with rounded bottom corners only</strong> (<code>0 0 32px 32px</code>).</li><li><strong>Section rhythm is relaxed</strong> (about 120-160px between sections), with centred titles over centred</li></ul>
+<p>product rows, or a split 50/50 image-text layout.</p>
+<ul><li><strong>Science page is editorial:</strong> a big 32px statement paragraph across ~60% of the page, then</li></ul>
+<p>numbered chapters separated by <strong>a full-width hairline with "01" left and "Strains" mid-page</strong>, then two-column text blocks under wide photography. Long, slow, magazine-like.</p>
+<ul><li><strong>Radii:</strong> pills 1000px everywhere (26 uses), cards 16px, big glass panels 32px.</li><li><strong>Buttons:</strong> pill, 48-52px tall, 16px weight 350, cream on green or green on cream.</li></ul>
+<h3>4. Animations and micro-interactions</h3>
+<div class="tablewrap"><table><thead><tr><th>Count</th><th>Transition</th></tr></thead><tbody><tr><td>9</td><td><code>width 0.6s cubic-bezier(0.75, 0, 0.25, 1)</code> (strong ease-in-out, for expanding things)</td></tr><tr><td>8</td><td><code>all 0.2s ease</code></td></tr><tr><td>7</td><td><code>transform 0.6s cubic-bezier(0.75, 0, 0.25, 1)</code></td></tr><tr><td>6</td><td><code>opacity, background-color 0.2s ease-in-out</code></td></tr><tr><td>2</td><td><code>background-color, color, backdrop-filter 0.3s ease-in-out</code> (glass nav tint change on scroll)</td></tr></tbody></table></div>
+<ul><li><strong>Slow, symmetrical easing (0.6s, 0.75/0/0.25/1)</strong> for anything that grows or slides; quick 0.2s for hovers.</li><li><strong>The glass nav changes tint as you scroll</strong> (backdrop-filter and background transition together).</li><li>Motion is mostly <em>in the media</em> (videos), the UI itself barely moves.</li></ul>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>Weight 350 and negative tracking → soft, confident, never heavy.</li><li>Coloured ink (green) on cream instead of black on white → warm and natural.</li><li>Glass only where it floats over photography, with a big blur → the "light" feeling.</li><li>Science-diagram details (callout lines, mono labels, numbered chapters) → credible, not salesy.</li></ol></div></section><section id="volander" class="site"><header class="site-head"><p class="kind">Favourite portfolio</p><h2>Volander</h2></header><div class="prose"><p>All pages studied: home, /snapshots, /information, and all 6 case studies (/project/peaq, flatpay, januar, aeonian, dimo, ventech). Measured live at 1440×900 on 2026-12-01.</p>
+<p><strong>In one line:</strong> the most reduced site of the eight. One font, one weight, two sizes, a 6-column grid with 16px gaps, and the work does all the talking.</p>
+<aside class="note">Note: the site has been rebuilt since we logged it in DESIGN_KNOWLEDGE §6.1. The colour-block bento, 3D brand collage and type specimens we noted now live <em>inside the case-study images</em>, not as page layouts. The page itself is now pure grid + images.</aside>
+<h3>1. Typography</h3>
+<p>**One font: <em>Aeonik</em> (CoType Foundry), weight 400 only.** <code>antialiased</code>.</p>
+<p>The entire site uses exactly <strong>two text styles</strong> (measured on every page):</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Size</th><th>Line height</th><th>Tracking</th><th>Colour</th></tr></thead><tbody><tr><td>Display (page title, project statement)</td><td><strong>52.8px</strong> (<code>--text-display: 3.3rem</code>; 24px on phones)</td><td><strong>1.00</strong></td><td>0</td><td>ink <code>#0e0d07</code></td></tr><tr><td>Everything else (nav, captions, body, accordion, footer)</td><td><strong>16px</strong></td><td><strong>1.40</strong></td><td><strong>+0.6%</strong></td><td>ink, or muted <code>#75757f</code></td></tr></tbody></table></div>
+<ul><li><strong>Hierarchy comes only from size and colour (ink vs muted grey).</strong> No bold, no small caps, no</li></ul>
+<p>uppercase, no second size for body.</p>
+<ul><li><strong>Display line height is exactly 1.0, tracking 0.</strong> Aeonik is drawn tight enough not to need negative</li></ul>
+<p>tracking. Two-line statements ("Selected case studies and self-initiated projects.") are the hero.</p>
+<ul><li><strong>Body has slight positive tracking (+0.6%)</strong> at 16px.</li><li><strong>Ink is warm near-black <code>#0e0d07</code>;</strong> secondary is a cool grey <code>#75757f</code>; hairlines <code>#ebebef</code>.</li><li><strong>Case-study headlines are full sentences</strong> that say what the client <em>does</em>: "Peaq is building the</li></ul>
+<p>infrastructure for a world run by machines." / "Flatpay. Simple, transparent payments. No hidden fees."</p>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Images are the whole site.</strong> Home = 6 project cards in 2 columns, each 696px wide, alternating</li></ul>
+<p>square (696×696) and landscape (696×497) so the two columns stagger.</p>
+<ul><li><strong>Every image is a staged mock-up in a real environment:</strong> a laptop on a café table, a billboard in</li></ul>
+<p>a subway tile wall, posters on a stand. Product and brand work shown <em>in the world</em>, photographed.</p>
+<ul><li><strong>Radius 4px on all media</strong> (<code>--radius-media: .25rem</code>). Barely rounded.</li><li><strong>Hover = a 3-frame slideshow.</strong> Each card holds 3 stacked images; on hover they cycle with</li></ul>
+<p><code>step-end</code> (hard cuts, no fade) over 1.8s, looping. Off for touch and for reduced motion. Read: a flip-book, not a cross-fade, so it feels like flicking through work.</p>
+<ul><li><strong>Case studies:</strong> 10-17 images per project, mostly full content width (1071px) with some pairs</li></ul>
+<p>(527px + 527px), 16-28px gaps. No text between images.</p>
+<ul><li><strong>/snapshots:</strong> a 4-column masonry of 340px tiles at natural heights, 16px gaps: posters, renders,</li></ul>
+<p>apparel sketches, UI. A visual scrapbook.</p>
+<ul><li><strong>No video on any page.</strong></li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Gutter = 16px</strong> (<code>--gutter: 1rem</code>) for page edges <em>and</em> grid gaps. The grid nearly touches the</li></ul>
+<p>browser edge. Very different from our 64-80px gutters.</p>
+<ul><li><strong>6-column grid</strong> (<code>.grid-site</code>, 221px columns at 1440, 2 columns on phones) for header, footer and</li></ul>
+<p>content.</p>
+<ul><li><strong>Header:</strong> "Volander Studio" far left, nav (Projects · Snapshots · Information) starting at column 4,</li></ul>
+<p>a small dark-mode circle far right. Plain text, no bar, no background.</p>
+<ul><li><strong>Page title starts ~200px from the top,</strong> project grid at 320px.</li><li><strong>Case-study layout:</strong> title across the top; below it a <strong>sticky left column</strong> (<code>top: 16px</code>, columns 1-2)</li></ul>
+<p>holding an <strong>accordion of <code>&lt;summary&gt;</code> rows: Project · Challenge · Outcome · Credits</strong>, separated by hairlines <code>#ebebef</code>; images run in columns 3-6. Every case study uses this same template. The text is <em>hidden by default</em>: you open only what you want to read.</p>
+<ul><li><strong>/information:</strong> a ledger. Label in column 1 (Bio, Capabilities, Recognition, Availability), content</li></ul>
+<p>in columns 3-6, hairline between rows. Then an "Index" of all 20+ projects by year: year · name · one-line description (muted).</p>
+<ul><li><strong>Footer:</strong> email left, LinkedIn · Instagram at column 4. Same 16px.</li></ul>
+<h3>4. Animations and micro-interactions</h3>
+<div class="tablewrap"><table><thead><tr><th>What</th><th>How</th></tr></thead><tbody><tr><td>Scroll reveal</td><td><code>[data-reveal]</code>: opacity 0 → 1 and <code>translateY(0.75rem)</code> → 0, <strong>0.6s ease</strong>. 12px of travel only.</td></tr><tr><td>Hover colours</td><td><code>0.2s cubic-bezier(0.4, 0, 0.2, 1)</code></td></tr><tr><td>Card hover</td><td>3-frame image cycle, 1.8s <code>step-end</code> loop</td></tr><tr><td>Accordion</td><td>native <code>&lt;details&gt;</code>, opens instantly</td></tr><tr><td>Reduced motion</td><td>reveal and cycle both switched off</td></tr></tbody></table></div>
+<ul><li><strong>Almost no motion.</strong> The one "trick" is the flip-book hover, and it's honest (it shows more work).</li></ul>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>Two text styles in one weight → total calm; the work becomes the typography's subject.</li><li>16px gutters and big images → the images feel enormous and confident.</li><li>Work shown in real-world mock-ups → professional, tangible, "this shipped".</li><li>Hidden-by-default case-study text → respects the viewer; images first, words on demand.</li></ol></div></section><section id="fairchild" class="site"><header class="site-head"><p class="kind">Favourite portfolio</p><h2>Chris Fairchild</h2></header><div class="prose"><p>Pages studied: home, /work, /about, /oura-web (case study). The other case studies (/feeld, /quince, /eventbrite) use the same template. Built on Cargo. Measured live at 1440×900 on 2026-12-01.</p>
+<p><strong>In one line:</strong> one grotesk at one weight (500), used at extreme size contrast (408px down to 10px), with full-bleed cinematic project scenes that cross-fade as you scroll.</p>
+<h3>1. Typography</h3>
+<p><strong>One font, uploaded to Cargo as <code>custom_145921</code>, used at weight 500 only</strong> (DESIGN_KNOWLEDGE logs it as Neue Montreal; the file has no public name, so I can't confirm it from the page). The whole site is one weight. Hierarchy is <em>only</em> size, case, tracking and opacity.</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Size</th><th>Line height</th><th>Tracking</th><th>Case / colour</th></tr></thead><tbody><tr><td>Hero name "Fairchild"</td><td><strong>408px</strong> (fills 1376px edge to edge)</td><td>0.71</td><td><strong>-4.9%</strong></td><td>ink, each letter its own element</td></tr><tr><td>Big metric ("+42%")</td><td>84px</td><td>0.95</td><td>-2.5%</td><td>ink</td></tr><tr><td>Home statement</td><td>55px</td><td>0.91</td><td>-1.8%</td><td>first phrase ink, rest grey <code>#989898</code></td></tr><tr><td>Case study statement</td><td>42px</td><td>0.95</td><td>-1.9%</td><td>ink, first line indented with spaces</td></tr><tr><td>Work category words (Product · Web · Brand)</td><td>40px</td><td>0.75</td><td>-4.3%</td><td>ink</td></tr><tr><td>Project name in lists / footer</td><td>26-28px</td><td>0.77-1.07</td><td>-2 to -2.9%</td><td>ink</td></tr><tr><td>Nav, list rows, body</td><td><strong>14px</strong></td><td>1.21-2.14</td><td><strong>+1.4%</strong></td><td>ink; body copy at <strong>40% opacity</strong></td></tr><tr><td>Labels ("CREATIVE DIRECTION &amp; DESIGN", "( SCROLL )", "01")</td><td><strong>10px</strong></td><td>1.00</td><td><strong>+4 to +5%</strong></td><td>UPPERCASE, ink at 100 / 40 / 30%</td></tr></tbody></table></div>
+<p>Observations:</p>
+<ul><li><strong>Negative tracking scales with size:</strong> -4.9% at 408px, about -2% at 40-84px, then <strong>positive</strong></li></ul>
+<p>at small sizes (+1.4% at 14px, +4-5% at 10px caps). A textbook optical tracking curve.</p>
+<ul><li><strong>Display line heights are well below 1 (0.71-0.95).</strong> Lines nearly touch.</li><li><strong>Two-tone statements:</strong> "Director and designer <em>building bespoke digital products and experiences</em>"</li></ul>
+<p>where the first phrase is black, the rest grey. Same trick as ElevenLabs and Sana's grey emphasis.</p>
+<ul><li><strong>Body text is small (14px) and greyed (40% opacity).</strong> The site barely has paragraphs; the</li></ul>
+<p>statements <em>are</em> the copy.</p>
+<ul><li><strong>Brackets as decoration:</strong> "( SCROLL )", "( Featured Projects )", "( Oura )". Tiny uppercase labels</li></ul>
+<p>in parentheses are this site's signature detail.</p>
+<ul><li><strong>Numbers as list index:</strong> 10px "01-12" before each project row and before each service.</li></ul>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Home: full-bleed, edge-to-edge project scenes</strong> (1440×900+) that **cross-fade into each other as</li></ul>
+<p>you scroll** (you can see two images double-exposed mid-transition). Over each scene: the project name huge in the bottom-left (Oura, Quince), and a two-line description + small uppercase category on the right.</p>
+<ul><li><strong>Every image is a styled 3D/photographic scene:</strong> a phone resting on an upholstered chair, a laptop</li></ul>
+<p>on a walnut desk, a phone at a tilt on a red surface. Warm, soft studio light, shallow depth of field. Work is never shown flat.</p>
+<ul><li><strong>A small sticky "Select Work" thumbnail</strong> (276×180) top-right of the home hero, cycling project</li></ul>
+<p>images as you scroll, with a counter "1/6".</p>
+<ul><li><strong>About: large black-and-white portrait photography</strong> (full content width), soft and grainy.</li><li><strong>Case study (Oura):</strong> big product scenes, then a lifestyle close-up (a woman wearing the ring), then</li></ul>
+<p>real UI in frosted cards over photos, then laptop/phone scenes in an asymmetric grid.</p>
+<ul><li><strong>Work index: hover a row → the project image appears</strong> (about 270×180) next to the cursor, and</li></ul>
+<p>the row shows its tagline and category. Text list, image on demand.</p>
+<ul><li><strong>Case-study footer:</strong> "Next" project with its image, so you never hit a dead end.</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Gutter about 30px</strong> at 1440 (letters, labels and images line up at x=30).</li><li><strong>Home hero:</strong> the name fills the full width, three tiny labels sit right under it on one baseline</li></ul>
+<p>(left, centre, right: role · city · "( SCROLL )").</p>
+<ul><li><strong>Lists use thin full-width hairlines</strong> between rows (Work index, About services), 10px index left,</li></ul>
+<p>name at column 2, extra info revealed on hover.</p>
+<ul><li><strong>About:</strong> 42px statement on the left, a grey 14px paragraph on the right, then a full-width photo,</li></ul>
+<p>then "Services" (5 numbered rows), then "Clients" and "Awards" as two plain 14px columns.</p>
+<ul><li><strong>Case study header:</strong> "02" index far left, 55px title, then TYPE / INDUSTRY meta in 10px caps, and</li></ul>
+<p>"VIEW SITE" far right, all on one row above a full-width image.</p>
+<ul><li><strong>Each page ends with a centred one-liner CTA</strong> ("So, what's next?", "Let's break some eggs, together")</li></ul>
+<p>with ABOUT · HELLO links under it, then a footer with Next project · Menu · Contact columns.</p>
+<ul><li><strong>Lots of empty space above content:</strong> About's statement starts ~100px down; the Work list starts</li></ul>
+<p>~230px down.</p>
+<h3>4. Animations and micro-interactions</h3>
+<div class="tablewrap"><table><thead><tr><th>What</th><th>How</th></tr></thead><tbody><tr><td>Page load</td><td>a full-screen loader, then content reveals (the page is blank for ~2s)</td></tr><tr><td>Headlines</td><td><strong>line-by-line mask reveal</strong> (each line slides up from behind a clip)</td></tr><tr><td>Hero name</td><td>split into one element per letter; letters slide away/clip as you scroll</td></tr><tr><td>Home scenes</td><td>full-screen images cross-fade on scroll</td></tr><tr><td>Scrolling</td><td>a custom smooth-scroll container (<code>content-scroll-wrapper</code>), not the window</td></tr><tr><td>Hovers</td><td>mostly <code>opacity 0.2s ease</code> (91 uses); <code>transform 0.3s ease</code></td></tr><tr><td>Work list</td><td>hover row → image preview + row details</td></tr><tr><td>Nav labels</td><td>page name animates letter by letter in brackets "( W O R K )"</td></tr></tbody></table></div>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>One weight, extreme size range, optical tracking → typographic confidence with no effort showing.</li><li>Grey second halves of statements → hierarchy inside a single sentence.</li><li>Cinematic 3D product scenes, edge to edge → every project looks like a campaign.</li><li>Text lists with images on hover → the index stays clean, the images stay special.</li></ol></div></section><section id="solvstrom" class="site"><header class="site-head"><p class="kind">Portfolio</p><h2>Solvstrom</h2></header><div class="prose"><p>All pages studied: home, /work (8 projects), /info, /contact (footer), and a case study (/work/hello-lingo; the other 7 case studies share the template). Built in Framer. Measured live at 1440×900 on 2026-12-01.</p>
+<p><strong>In one line:</strong> Neue Montreal Regular only, no tracking tricks, very large sizes, a 10px gutter and huge, beautifully lit images. Swiss and bold, with almost no decoration.</p>
+<h3>1. Typography</h3>
+<p><strong>One font: PP Neue Montreal, Regular (400).</strong> A Bold cut is loaded but only for the "SOLVSTROM™" wordmark. <strong>Tracking is 0 on every style.</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Size</th><th>Line height</th><th>Colour</th></tr></thead><tbody><tr><td>Footer "Say hello."</td><td><strong>148px</strong></td><td>1.10</td><td>ink</td></tr><tr><td>Case-study title over hero image</td><td>68px</td><td>1.10</td><td>ink</td></tr><tr><td>Contact email</td><td>58px</td><td>1.20</td><td>ink</td></tr><tr><td>Intro statements (Info, case study)</td><td><strong>48px</strong></td><td>1.10</td><td>ink</td></tr><tr><td>Info process numbers ("P.01")</td><td>38px</td><td>1.20</td><td>ink</td></tr><tr><td>Capabilities list / process copy</td><td>34px</td><td>1.20</td><td>ink, or <strong>20% grey</strong> for the secondary half</td></tr><tr><td>Lead paragraphs, contact text</td><td>24px</td><td>1.30</td><td>ink</td></tr><tr><td>Body, captions, project rows, meta</td><td><strong>20px</strong></td><td>1.20</td><td>ink, or <strong>30% grey</strong></td></tr><tr><td>Nav, header, footer meta</td><td>18px</td><td>1.00-1.20</td><td>ink (active page at 30%)</td></tr><tr><td>Cursor label "[ See work ]"</td><td>12px</td><td>1.20</td><td>white</td></tr></tbody></table></div>
+<ul><li><strong>Body copy is big: 20px.</strong> No 14px or 16px text anywhere except the cursor label.</li><li><strong>Greys are pure opacity of black:</strong> 30% for labels and secondary info, 20% for de-emphasised</li></ul>
+<p>sentences. No grey hex values.</p>
+<ul><li><strong>The active nav item goes grey (30%),</strong> the others stay black. Read: "you are here" by fading out.</li><li><strong>Two-tone paragraphs again:</strong> the process copy is black for the first sentence, 20% grey for the rest.</li><li><strong>Square brackets as a motif:</strong> "[ 8 ]" project count, "[ See work ]" cursor label.</li><li><strong>Arrows as text:</strong> "←" back link top-left, "↓" bottom-right of the case-study hero.</li></ul>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Home is a single screen:</strong> a centred image (about 560×670) that <strong>auto-cycles</strong> between a</li></ul>
+<p>black-and-white portrait of Morten and project shots, with "SOLVSTROM™" and "WORK" in white over it. The cursor becomes a small circle with a "[ See work ]" label.</p>
+<ul><li><strong>Work page:</strong> 8 projects, each a <strong>full-width image (1420×788, 10px gutters)</strong>, then one caption row:</li></ul>
+<p>Client · Project · one-liner · (Year), and the discipline ("Website") in 30% grey.</p>
+<ul><li><strong>Image style:</strong> studio portraits on warm grey backdrops (the Lingo man in a beige polo), laptops on</li></ul>
+<p>dark rock (Virgin Galactic). Moody, high-end, art-directed. "Beautiful visuals" is exactly right.</p>
+<ul><li><strong>No rounded corners on images (radius 0).</strong></li><li><strong>Case study:</strong> a full-screen (1440×900) hero photo with the title bottom-left in 68px; then long</li></ul>
+<p><strong>full-page website screenshots</strong> (1228px wide, up to 2082px tall) on a light grey stage; then pairs of square detail images (705×697); then two tall phone screens (400×815) side by side.</p>
+<ul><li><strong>Info:</strong> a full-width black-and-white portrait (1420×927).</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Gutter 10px.</strong> Images run almost edge to edge (same idea as Volander's 16px).</li><li><strong>Fixed frame:</strong> wordmark + "Independent / Creative Director &amp; Designer" top-left, nav top-right,</li></ul>
+<p>"Brooklyn, New York" bottom-left, "© 2024" bottom-right. The four corners hold the identity; the middle holds the work.</p>
+<ul><li><strong>Case-study text:</strong> a 48px intro paragraph in the right half; meta (client, project, year, role,</li></ul>
+<p>credits) in 20px 30% grey in a column on the left; section labels ("Concept", "A Day in the Life of…") in 20% grey above 20px black paragraphs.</p>
+<ul><li><strong>Info:</strong> 48px intro across the full width → 24px "Hands-on. Thoughtful. Story-led." paragraph in the</li></ul>
+<p>right half → an <strong>experience ledger</strong> with hairlines: <code>2017 - 2023 | Hello Monday | Creative Director</code> (years left, company middle, role right in grey). Then capabilities in 34px, a numbered process (P.01-P.04), awards.</p>
+<ul><li><strong>Every page ends with the same contact block:</strong> "Say hello." at 148px, a 24px line, the email at</li></ul>
+<p>58px, LinkedIn / Instagram.</p>
+<h3>4. Animations and micro-interactions</h3>
+<ul><li><strong>Text reveals with a blur:</strong> paragraphs come in from blurred to sharp (caught mid-animation in</li></ul>
+<p>screenshots). Soft, not a slide.</p>
+<ul><li><strong>Home slideshow</strong> cycles images in place.</li><li><strong>Custom cursor:</strong> a small ring that shows a bracketed label ("[ See work ]", "[ See Case ]") over</li></ul>
+<p>clickable media.</p>
+<ul><li><strong>Page transitions</strong> fade the page in after a short white pause.</li></ul>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>One weight, zero tracking, very big sizes → bold Swiss confidence (Neue Montreal does the work).</li><li>20px body and greys by opacity → easy to read, simple system.</li><li>Full-width, art-directed photography with almost no gutter → the "beautiful visuals".</li><li>Corners as fixed identity, middle as content → a calm, gallery-like frame.</li></ol></div></section><section id="soren" class="site"><header class="site-head"><p class="kind">Portfolio</p><h2>Søren Schrøder</h2></header><div class="prose"><p>The whole site is one page (no sub-pages, no case studies). Built in Framer. Measured live at 1440×900 on 2026-12-01.</p>
+<p><strong>In one line:</strong> a product designer's portfolio as a calm two-pane app: a sticky profile on the left, a long stream of big product shots on the right, all in Neue Montreal at small sizes.</p>
+<aside class="note">Note on relevance: this is the closest to <em>your</em> situation of the eight (a UX/UI lead showing app and design-system work, Danish clients). It shows how product-design work can look premium without case-study pages.</aside>
+<h3>1. Typography</h3>
+<p><strong>PP Neue Montreal, two cuts: Regular and Medium.</strong> Tracking 0 everywhere.</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Cut</th><th>Size</th><th>Line height</th><th>Colour</th></tr></thead><tbody><tr><td>Client marquee (Maersk, Novo Nordisk, DR…)</td><td>Medium</td><td>40px</td><td>1.00</td><td>ink</td></tr><tr><td>"Hi, I'm Søren"</td><td>Medium</td><td>16px</td><td>1.20</td><td>ink</td></tr><tr><td>Intro paragraph</td><td>Regular</td><td>16px</td><td>1.30</td><td>ink</td></tr><tr><td>Resume rows, buttons, project titles</td><td>Medium</td><td>14px</td><td>1.20</td><td>ink (or white on dark images)</td></tr><tr><td>Project tags, years, secondary</td><td>Regular / Medium</td><td>14px</td><td>1.20</td><td><strong>ink at 40%</strong> (white at 40% on dark images)</td></tr><tr><td>"Resume" label</td><td>Regular</td><td>14px</td><td>1.20</td><td>grey <code>#808080</code></td></tr></tbody></table></div>
+<ul><li><strong>Only three sizes on the whole site: 14, 16 and 40px.</strong> No big headline at all. The work is the hero.</li><li><strong>Medium for names and labels, Regular for sentences.</strong> Weight carries the hierarchy at small sizes,</li></ul>
+<p>since size barely changes.</p>
+<ul><li><strong>Greys by opacity (40%),</strong> the same rule as Solvstrom and Chris Fairchild.</li><li><strong>Arrows in data:</strong> "2022 →" for a current role.</li></ul>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Each project is a large tile (928×701, ratio about 4:3)</strong> showing the product in a bright, single</li></ul>
+<p>colour world: a yellow phone with a health card (Sundhedskort), a sky-blue scene with three phones (Driver app), a deep navy tile with a tilted banking app (Nightpay), a light-grey tile of design-system components (Dansk Industri). Read: <strong>one flat background colour per project, matched to the brand, with soft-shadowed 3D phones.</strong> Polished and consistent.</p>
+<ul><li><strong>Each tile is a horizontal carousel</strong> (up to ~20 slides side by side, 928px each); the caption sits</li></ul>
+<p>inside the tile: project name bottom-left (14px Medium), tags under it at 40%, year bottom-right.</p>
+<ul><li><strong>Some tiles are videos.</strong></li><li><strong>No rounded corners</strong> on tiles or images.</li><li><strong>A round avatar photo</strong> (48×48) top-left is the only personal image.</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Two panes:</strong> a <strong>sticky left column (480px wide, <code>top: 0</code>)</strong> and a scrolling right column (928px).</li></ul>
+<p>Left: avatar (40px from the top and left), "Hi, I'm Søren", a 16px intro, "All work done through Signifly", a pill "Get in touch" button + LinkedIn / X icons, then a <strong>resume ledger</strong>: <code>2022 → | Head of Design, Signifly</code> with hairlines.</p>
+<ul><li><strong>Right:</strong> project tiles stacked with about 10px gaps, top at 16px. No section titles.</li><li><strong>Ends with a 40px client-name marquee</strong> running across the full width.</li><li><strong>One page, about 9,300px.</strong> You never leave it.</li></ul>
+<h3>4. Animations and micro-interactions</h3>
+<ul><li><strong>No CSS transitions measured.</strong> Motion comes from the carousels inside each tile, the marquee, and</li></ul>
+<p>videos.</p>
+<ul><li><strong>Page load fades in</strong> (the page is white for about a second).</li><li>The left column never moves, so the profile and contact button are always one click away.</li></ul>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>Small type, two weights, one family → quiet, product-like, "this person designs interfaces".</li><li>Colour-blocked project tiles → bold visual rhythm from the work itself.</li><li>Sticky profile + stream of work → no navigation needed; scanning is effortless.</li><li>The client marquee at the end → credibility without a logo wall.</li></ol></div></section><section id="rehtrew" class="site"><header class="site-head"><p class="kind">Portfolio</p><h2>Rehtrew</h2></header><div class="prose"><p>All pages studied: home, /work, /about, /contact (footer) and the case study you logged (/work/alliance-for-biosolutions; the other 5 case studies share the template). Measured live at 1440×900 on 2026-12-01.</p>
+<p><strong>In one line:</strong> General Sans Medium at modest sizes, a frosted white header, and big cinematic video tiles with soft 10px corners. The most "Sana-like" of the portfolios.</p>
+<h3>1. Typography</h3>
+<p><strong>One family: General Sans (Indian Type Foundry, free), weights 400 and 500.</strong> Almost everything is <strong>500 (Medium)</strong>; 400 only for 10px footer lines.</p>
+<div class="tablewrap"><table><thead><tr><th>Role</th><th>Size</th><th>Line height</th><th>Tracking</th><th>Colour</th></tr></thead><tbody><tr><td>Home hero / case-study title</td><td><strong>44px</strong></td><td>1.21</td><td>0</td><td>ink (white over video)</td></tr><tr><td>About statement</td><td>40px</td><td>1.21</td><td>0</td><td>ink</td></tr><tr><td>Testimonial quote</td><td>24-28px</td><td>1.09-1.30</td><td>-1%</td><td>ink</td></tr><tr><td>Services list, CTA heading, "More projects"</td><td>24px</td><td>1.00-1.21</td><td>0</td><td>ink</td></tr><tr><td>Wordmark "Rehtrew™"</td><td>25px</td><td>1.00</td><td>0</td><td>ink</td></tr><tr><td>Client names / project list (About)</td><td>20px</td><td>1.00</td><td>0</td><td>ink, or <strong>35% grey</strong></td></tr><tr><td>Body, meta, labels</td><td><strong>14px</strong></td><td>1.40</td><td><strong>-1%</strong></td><td>ink, or <strong>50% grey</strong></td></tr><tr><td>Nav, buttons, tags</td><td>13px</td><td>1.00</td><td>0</td><td>ink / white</td></tr><tr><td>Footer small print</td><td>10px</td><td>1.00</td><td>0</td><td>40% white</td></tr></tbody></table></div>
+<ul><li><strong>The headline is only 44px</strong>, same as ElevenLabs. Confidence through restraint.</li><li><strong>Body is 14px with -1% tracking,</strong> exactly the Sana Labs body setting.</li><li><strong>Labels are 50% grey</strong> ("What I do", "Availability", "Client", "Category", "Year"), content in ink.</li><li><strong>"™" and "®" set small (9-11px)</strong> next to the wordmark: a small typographic signature.</li><li><strong>Section labels sit in a narrow left column</strong> ("Introduction", "What I do"), content to the right.</li></ul>
+<h3>2. Visual imagery + motion of imagery</h3>
+<ul><li><strong>Video everywhere.</strong> The home grid is 6 autoplaying videos (698×712 pairs and 1410×793 full-width</li></ul>
+<p>tiles); the case-study hero is a full-screen video (1440×900) with the title centred low.</p>
+<ul><li><strong>Image style: cinematic, shallow depth of field, moody light</strong>: a face lit by a screen, a test tube</li></ul>
+<p>with seedlings and a rainbow light leak, a lab scene. Exactly what "great visuals" means here: real footage, graded like film.</p>
+<ul><li><strong>Case study = 24 media blocks</strong> in a rhythm: full width (1410×927) → pair (698×929 + 698×929) →</li></ul>
+<p>full width… Brand work shown as <strong>logo animations on solid colour fields</strong> (dark green vs lime), <strong>construction grids drawn over macro photos</strong>, posters, totes.</p>
+<ul><li><strong>Rounded corners 10px</strong> on every media tile, with 15px gutters and about 15px between tiles.</li><li><strong>Project tiles carry their label inside, centred at the bottom:</strong> small 50% "Brand identity"</li></ul>
+<p>over a 24px white project name.</p>
+<ul><li><strong>A logo strip</strong> of clients (CODAN, Danske Bank, Georg Jensen…) in grey, single row.</li><li><strong>Testimonial</strong> sits next to a product photo (a tote bag on a grey backdrop) with a small dot pager.</li></ul>
+<h3>3. Spacing and layout</h3>
+<ul><li><strong>Gutter 15px</strong> for media; text content starts at about 45px.</li><li><strong>Header: fixed, 59px tall, frosted</strong> (<code>backdrop-filter: blur(12px)</code>, white at 80%). Work / About</li></ul>
+<p>left, "Rehtrew™" centred, a black pill "Contact" right. Active nav item underlined.</p>
+<ul><li><strong>Home:</strong> 44px two-line statement ("Design engineering / for brands that have to work") at ~150px</li></ul>
+<p>from the top, two small 14px columns under it ("What I do", "Availability"), then the video grid.</p>
+<ul><li><strong>About:</strong> a black full-screen hero with the name; then the 40px statement; then a **label-left,</li></ul>
+<p>content-right ledger** (Introduction, What I do, Selected clients, Press, Availability) with hairlines; services as 24px names with a 14px grey description on the right.</p>
+<ul><li><strong>Case study meta:</strong> "About" paragraph left (14px), Client / Category / Year stacked on the right</li></ul>
+<p>with 50% labels.</p>
+<ul><li><strong>Footer is black:</strong> "Let's start a conversation" (24px) + a yellow pill button (the only colour in the</li></ul>
+<p>UI), then Sitemap / Follow columns, "Back to top".</p>
+<h3>4. Animations and micro-interactions</h3>
+<div class="tablewrap"><table><thead><tr><th>Count</th><th>Transition</th></tr></thead><tbody><tr><td>36</td><td><code>opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)</code></td></tr><tr><td>6</td><td><code>transform 0.9s cubic-bezier(0, 0, 0.2, 1)</code> (slow ease-out: tile/image zoom)</td></tr><tr><td>6</td><td><code>transform 0.5s cubic-bezier(0, 0, 0.2, 1)</code></td></tr><tr><td>4</td><td>colours <code>0.3s</code> standard</td></tr></tbody></table></div>
+<ul><li><strong>Text fades up on load</strong> (the Work page headline was caught mid-fade).</li><li><strong>Slow 0.9s ease-out on transforms</strong> for media hovers: a gentle zoom, not a pop.</li><li>Motion mostly comes from the autoplaying videos.</li></ul>
+<h3>What makes it feel the way it does (read)</h3>
+<ol><li>Medium weight at modest sizes, -1% tracking on small text → modern, product-grade, Sana-like.</li><li>Film-graded video tiles with soft 10px corners → premium and alive without UI tricks.</li><li>Frosted fixed header over the media → the "glass" moment, used once.</li><li>Label-left / content-right ledgers → editorial structure that's easy to scan.</li></ol></div></section></main>
+</div>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('nav.index a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { links.forEach(l => l.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); }
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section.site').forEach(s => io.observe(s));
+})();
+</script>

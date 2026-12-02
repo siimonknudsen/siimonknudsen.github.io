@@ -4,9 +4,9 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  /* Inter-word gap: SK Sans's space (0.23em, Sana-matched) minus the -1% tracking, so it
+  /* Inter-word gap: about the font's space, so it
      equals a real space. Overridable per use (see Hero). */
-  margin-right: var(--word-gap, 0.22em);
+  margin-right: var(--word-gap, 0.25em);
   /* Expand the clip box so ascenders/descenders aren't shaved off at rest
      (the overflow:hidden masks the rising inner span). Negative margins keep
      the layout position unchanged. */

@@ -36,7 +36,7 @@
 .delta {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
 }
 .delta[data-dir='up'] {
   color: var(--text-color-primary);

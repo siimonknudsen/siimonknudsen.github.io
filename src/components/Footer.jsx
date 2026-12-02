@@ -23,10 +23,10 @@ function Footer() {
             </div>
 
             <div className={styles.linkList}>
-              <Link to="/archive" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/archive" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 Archive
               </Link>
-              <Link to="/design-system" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/design-system" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 Design system
               </Link>
             </div>
@@ -40,7 +40,7 @@ function Footer() {
                 <Link
                   key={project.id}
                   to={`/project/${project.id}`}
-                  className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}
+                  className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}
                 >
                   {project.title}
                 </Link>
@@ -52,19 +52,19 @@ function Footer() {
           <div className={styles.column}>
             <h3 className={`type-label text-color-primary ${styles.heading}`}>About</h3>
             <div className={styles.linkList}>
-              <Link to="/about#about-me" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/about#about-me" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 About me
               </Link>
-              <Link to="/about#companies" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/about#companies" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 Companies
               </Link>
-              <Link to="/about#skills" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/about#skills" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 Skills
               </Link>
-              <Link to="/#testimonials" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/#testimonials" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 Testimonials
               </Link>
-              <Link to="/about#pictures" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <Link to="/about#pictures" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 Pictures
               </Link>
             </div>
@@ -74,14 +74,14 @@ function Footer() {
           <div className={styles.column}>
             <h3 className={`type-label text-color-primary ${styles.heading}`}>Contact</h3>
             <div className={styles.linkList}>
-              <a href="mailto:simonoverlund@hotmail.com" className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}>
+              <a href="mailto:simonoverlund@hotmail.com" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
                 simonoverlund@hotmail.com
               </a>
               <a
                 href="https://www.linkedin.com/in/simon-knudsen/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`type-body-sm text-color-secondary focus-ring ${styles.link}`}
+                className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}
               >
                 LinkedIn
               </a>
@@ -89,21 +89,21 @@ function Footer() {
           </div>
         </div>
 
-        {/* Wordmark — the name at identity scale, the page's closing note.
-            Sized in vw so it fills the content column edge to edge; reveals
-            on scroll with the standard calm fade-up. aria-hidden: the name
-            is already in the column above and the copyright line. */}
-        <Reveal as="p" preset="fade-up" className={styles.wordmark} aria-hidden="true">
-          Simon Knudsen
-        </Reveal>
-
         {/* Bottom Section */}
         <div className={styles.bottom}>
-          <p className={`type-caption text-color-secondary ${styles.copyright}`}>
+          <p className={`type-caption text-color-tertiary ${styles.copyright}`}>
             © 2021-{new Date().getFullYear()} Simon Knudsen. All rights reserved.
           </p>
         </div>
       </div>
+
+      {/* Wordmark: the name at full-bleed scale, closing the page. Pale ink
+          that fades out toward the bottom edge, where it is cropped (after
+          cronicle.me). aria-hidden: the name is already in the column above
+          and the copyright line. */}
+      <Reveal as="p" preset="fade-up" className={styles.wordmark} aria-hidden="true">
+        Simon Knudsen
+      </Reveal>
     </footer>
   )
 }

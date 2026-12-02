@@ -76,13 +76,18 @@ Sources: [M3 tokens](https://m3.material.io/foundations/design-tokens) ·
 | `surface-color-secondary` | neutral-100 | neutral-900 |
 | `surface-color-tertiary` | neutral-200 | neutral-800 |
 | `text-color-primary` | neutral-1000 | neutral-0 |
-| `text-color-secondary` | neutral-600 | neutral-400 |
-| `text-color-tertiary` | neutral-500 | neutral-300 |
+| `text-color-secondary` | black @ 72% | white @ 64% |
+| `text-color-tertiary` | black @ 56% | white @ 48% |
 | `border-color-on-primary` | neutral-200 | neutral-850 |
 | `border-color-secondary` | neutral-300 | neutral-700 |
 
 Plus a `*-contrast-*` set (opposite-mode surfaces/text) and the glass set (see §6).
-Usage: `bg-surface-color-secondary`, `text-color-secondary`, `border-color-on-primary`.
+Usage: `bg-surface-color-secondary`, `text-color-tertiary`, `border-color-on-primary`.
+
+**Text pairing = primary + tertiary (2026-12-02):** every piece of text on the site is either
+`text-color-primary` or `text-color-tertiary` (labels, supporting lines, descriptions, footer links,
+chips, form labels, resting controls, reading text). `text-color-secondary` stays defined but is not
+used; quaternary is only for disabled or decorative bits.
 
 **Tonal elevation ramp** (`--surface-1..4`, utilities `.surface-1..4`) — depth from a
 lightening/deepening *tone*, **not** a shadow or border (Material 3 / Linear; see
@@ -138,56 +143,83 @@ fine-tune with `leading-*` only when needed.
 
 **The Sana Labs model (Simon, 2026-11-30).** Type was rebuilt to match
 sanalabs.com's system, measured at 1440px (see
-`research/sanalabs-typography-vs-ours.md`), set in **SK Sans**, Simon's own font.
-Few sizes with big jumps, a light −1% tracking everywhere, 1.4 leading for text
-and tight leading for headlines, two weights (450 / 500), and greys made from the ink at
+`research/sanalabs-typography-vs-ours.md`), set in **Inter** (trial since 2026-12-01, Simon): one self-hosted variable file (`public/fonts/Inter-opsz-VF.woff2`, Latin, about 71 KB) with weight 100-900 and optical size 14-32. Optical size is set by hand per token, never automatically (`font-optical-sizing: none`): **14** (Inter's text design) for 12-16px, **18** for 18px, **32** (Inter Display) for 32px and up (`--opsz-text`, `--opsz-18`, `--opsz-display`). Every rule that uses `--font-display` also sets `--opsz-display`. The SK Sans notes further down describe our own BDO-based cuts, which stay in `public/fonts/` unloaded.
+Few sizes with big jumps, light tracking tuned per size (0 to −1.5%), 1.4 leading for text
+and tight leading for headlines, two weights (400 / 500), and greys made from the ink at
 lower opacity.
 
 | Role class | Size / leading · weight · tracking | Use |
 |---|---|---|
-| `.type-display` | fluid `clamp(36px, 4.65vw, 80px)` / 0.95 · 500 · −1% | reserved for a fluid hero (67px at 1440); not in use since the hero went back to 32px |
-| `.type-title` | 48/48 · 500 · −2% (32/35.2 on phones) | section titles (About, Home, Archive) |
-| `.type-heading` | 32/35.2 · 500 · −1% | page headings, card titles, company names |
-| `.type-body-lg` | 18/25.2 · 450 · −1% | large UI, menu items, open accordion text |
-| `.type-body` | 16/22.4 · 450 · −1% | body |
-| `.type-body-sm` | 14/19.6 · 450 · −1% | small UI, nav, footer, meta |
-| `.type-ui-14` | 14/**14** · 450 · −1% | control labels: buttons, chips, badges |
-| `.type-overline` | 14/14 · 450 · +7% uppercase | rare eyebrows |
+| `.type-display` | fluid `clamp(36px, 4.65vw, 80px)` / 0.95 · 400 · −4% | reserved for a fluid hero (67px at 1440); not in use since the hero went back to 32px |
+| `.type-title` | 48/48 · 400 · −3.5% (32/35.2 on phones) | section titles (About, Home, Archive) |
+| `.type-heading` | 32/35.2 · 400 · −2.5% | page headings, card titles, company names |
+| `.type-lead` | 24/33.6 · 400 · −2.2% · opsz 24 | lead text under a page title (project pages), at most 2/3 of the page width, added 2026-12-02 |
+| `.type-body-lg` | 18/25.2 · 400 · −2% · opsz 18 | large UI, menu items, open accordion text |
+| `.type-body` | 16/22.4 · 400 · −2% | body |
+| `.type-body-sm` | 14/19.6 · 400 · −1.6% | small UI, nav, footer, meta |
+| `.type-ui-14` | 14/**14** · 400 · −1.6% | control labels: buttons, chips, badges |
+| `-strong` versions | same as the base role · **500** | bold 12-18px: `.type-body-lg-strong`, `.type-body-strong`, `.type-body-sm-strong`, `.type-meta-strong`, `.type-ui-14-strong` (`--weight-strong`) |
+| `.type-overline` | 14/14 · 400 · +7% uppercase | rare eyebrows |
 
 Old role names stay as aliases of the nearest step, so components need no edits:
 `type-heading-sm` → heading, `type-body-xl` → body-lg, `type-label` and
 `type-caption` → body-sm, `type-ui-12` → ui-14.
 
-**Sizes: 14 · 16 · 18 · 32 · 48, plus the fluid hero.** 14 is the floor (the
-12, 20 and 24 steps are gone: 12 → 14, 20 → 18, 24 → 32).
+**Sizes: 12 · 14 · 16 · 18 · 32 · 48, plus the fluid hero** (Simon, 2026-12-01: 12 is part of the scale, for small places). 14 is the floor for reading text (the
+20 and 24 steps are gone: 20 → 18, 24 → 32). **12px (`--text-xs`, 12/16.8, tracking 0) is back
+for small meta only** (Simon, 2026-11-30): the "Product Designer" line in the header and the
+cursor labels ("View project", "View details", 12/12). **Any weight from 100 to 900 works**
+(e.g. `font-weight: 420`): both fonts are variable.
 
-**Weights: 450 (`--weight-book`) for body and UI · 500 headings.** Never below
-450 and never above 500; `body` defaults to 450. Sana uses 400 for body, but 400
-read too thin in SK Sans (Simon, 2026-11-30), so 450 is the floor.
+**Weights: 400 for all text (Simon, 2026-12-01, with Inter).** Body and small text, 12-18px (`--weight-book`), and larger text, 32px and up: headings, titles, hero (`--weight-display`; 500 and 450 were tried first), are all 400. Every 12-18px role also has a bold version at 500 (`-strong`, `--weight-strong`). `body` defaults to 400, like Sana. (With SK Sans the floor was 450, because 400 read too thin in that font.)
 
 **Leading:** `--leading-14/16/18` = 1.4 (19.6 / 22.4 / 25.2px), `--leading-32` =
 1.1 (35.2px), `--leading-48` = 1.0, `--leading-display` = 0.95. Controls keep 100%
 leading so their padding owns the box.
 
-**Tracking:** −1% at every size (`--tracking-14/16/18/32` in px,
-`--tracking-display: -0.01em` for the fluid hero), −2% on 48px titles
-(`--tracking-48`). Only uppercase labels keep positive tracking
+**Tracking per token, tightened (2026-12-01, Simon: "tighter in general"):** 12: −0.3% · 14: −1.6% · 16: −2% · 18: −2% (opsz 18) · 32: −2.5% · 48: −3.5% · fluid hero −4% (`--tracking-12…48` in px, `--tracking-display: -0.04em`). About half a step tighter than Inter's published curve on text, a full step on display. Only uppercase labels keep positive tracking
 (`--tracking-caps`, `--tracking-overline`).
 
-**Grey text = the ink at lower opacity:** `--text-color-secondary` 0.8 (lead and
-body copy), `--text-color-tertiary` 0.6 (meta), `--text-color-quaternary` 0.4
-(eyebrows, dates). Built on the `--transparent-dark-*` / `--transparent-light-*`
-primitives, so the grey follows whatever surface it sits on. **0.4 fails WCAG AA
-(about 2.8:1 on white)**; it is used only for dates and eyebrows, on Simon's call.
+**Grey text = the ink at lower opacity (2026-12-01, Simon: the live site's hierarchy, made
+with opacity instead of grey hexes):** `--text-color-secondary` 72% light / 64% dark (lead and
+body copy), `--text-color-tertiary` 56% / 48% (meta), `--text-color-quaternary` 40% / 32%
+(eyebrows, dates). Light needs a bit more ink than dark to hold AA on white. Tertiary is now always
+dimmer than secondary (on the live site dark tertiary was brighter). Built on the `--transparent-dark-*` / `--transparent-light-*`
+primitives, so the grey follows whatever surface it sits on. **Quaternary fails WCAG AA
+(about 2.8:1)**; it is used only for dates and eyebrows, on Simon's call.
 
 **Optical size:** Sana sets an `opsz` axis by hand per role (14 body, 18 for
-18-48px, 24 hero). SK Sans has no optical-size axis yet (weight 300-900 only), so
-the per-role leading and tracking do that job for now. Adding an opsz axis is
+18-48px, 24 hero). Optical size per token, like Sana (14 body, 18, 24 hero there): ours is 14 for 12-16px, 18 for 18px, 32 for 32px+ (Inter's axis stops at 32). Adding an opsz axis is
 Font Lab work.
 
 **Focus keeps its own hue.** `--focus-ring` (blue-600 light / blue-400 dark) is
 an accessibility affordance, not brand: the monochrome accent would be nearly
 invisible as a ring against black or white ink.
+
+**SK Sans Display is now drawn from scratch (2026-11-30, Simon).** The site's display file
+(`public/fonts/SKSansDisplay-VF.woff2`, about 26 KB, weight 100-900) is the from-scratch
+font built in the Font Lab (`font-lab/scratch/`): our own geometry only, no BDO Grotesk, no
+OFL, overall proportions tuned to Neue Montreal (heights exact; stems, spacing, word space
+within 1 unit; widths within 2%). Characters it does not have yet (& £ ß { } § and most
+accented letters) fall back to SK Sans. SK Sans (text) is still the BDO-based cut under the
+OFL (`SKSans-OFL.txt`). Hero word gap 0.204em (its space 0.214em minus −1%).
+
+**Two cuts: SK Sans (text) and SK Sans Display (2026-11-30, Simon).** Like Neue Montreal /
+Neue Montreal Text and SF Pro Text / Display. `--font-display` (SK Sans Display, the Neue
+Montreal look) is on every 32px-and-up rule: section titles, headings, the hero, company
+names, the footer wordmark. `--font-sans` (SK Sans, text cut) is everything at 12-18px: it
+has more open spacing than Display (10 units more beside each letter: halved from 20 after
+Simon found 20 too loose), a 10% wider word space, a smaller overshoot and a 3% taller x-height, so small text stays clear on 1x
+screens. Text tracking follows Inter's published curve (−0.6% at 14, −1.1% at 16, −1.4% at
+18); display keeps −1% at 32 and −2% at 48. Both files are preloaded (about 104 KB each).
+Review and measurements: `research/typography/typography-review.md`.
+
+**Weights 100-900 in both cuts (2026-11-30, Simon: follow Sana Sans, SF Pro Display and
+Neue Montreal).** One stem curve: Neue Montreal's anchors (400 = 80, 600 = 136 per 710 cap
+height) with SF Pro Display's even steps between, easing into BDO's heaviest at 900; 100
+and 200 extend BDO's own thinning. Lowercase stem: 100 21 · 200 40 · 300 58 · 400 81 ·
+450 92 · 500 105 (= SF Pro Display) · 600 128 · 700 146 · 800 164 · 900 173. 500 and up follow
+the lighter SF Pro Display / Sana side (Simon found NM's heavier weights chunky). Files about 160 KB each.
 
 **Typeface: SK Sans (since 2026-11-30).** Simon's own variable font, built in the
 Font Lab (`siimonknudsen-own-font` worktree) from BDO Grotesk and tuned toward
@@ -228,11 +260,10 @@ Conventions: card padding 24 (`p-6`), section rhythm 80 (`mb-20`), tight stacks 
   to 8px** — cards, panels, bars, images cap at **8px** (use sm/md for new work).
   `--radius-pill` (full) is for **circular elements** (avatars, theme toggle, hamburger,
   the floating nav bar) **and chips/tags** (see below).
-- **Corner shape = squircle for cards, round for pills (2026-11):** a global `corner-shape: squircle`
-  in the `index.css` reset makes every radius a superellipse; **every `--radius-pill` use adds
-  `corner-shape: round`** so capsules and circles (nav bar, chips, avatars, dots, toggle) stay truly round.
-  New pill/circle rules must add it too.
-  Chromium 139+ only; Safari/Firefox fall back to normal round corners. Radius values are unchanged.
+- **Corner shape = plain round everywhere (2026-12-02):** no `corner-shape` anywhere; every radius is a
+  normal circular arc, cards and pills alike, in every browser. One curve site-wide, so nested corners
+  always run parallel. (History: 2026-11 squircle for cards + round for pills; briefly squircle for
+  everything on 2026-12-02; then round everywhere.) Don't reintroduce `corner-shape`.
 - **Chips / tags** (`Badge`) are **flat solid pills**: `--radius-pill` + a solid
   **`--chip-surface`** fill — a theme-split token that sits **one tonal step OFF the
   card in each mode**: light = `secondary` (one step down from the white card); dark =
@@ -429,6 +460,7 @@ Status of current components and the highest-value upgrades toward the 2026 look
 | **ProjectTag / chip** | ✅ Tokenised (`type-caption`) | Optional outline / active variants |
 | **ProjectCard** | ✅ `Media` + hover **zoom + lift** | — |
 | **TestimonialCard / SkillCard** | ✅ Rounded, bordered, hover lift | Optional glass surface |
+| **TestimonialSpotlight** | ✅ Front-page testimonials (2026-12-01): a 1:1 copy of savee.com's testimonial card, measured live at 1440: card max 1152 wide, 56/64 padding, **32px radius (off the 8px rule, kept on Simon's ask)**, `--surface-color-secondary` in dark; in light a white card on the white page with Savee's soft shadow `0 32px 80px -16px` at 10% black (off the flat-card rule, Simon's ask); quote `clamp(1.5rem, 2.6vw, 2.5rem)` (37.44px at 1440) at 1.15 leading, max 896 wide, min 4.6em tall; 40px between quote, name row and dots; 56px round placeholder avatar, name 16/22 (500) + role 16/22 tertiary; dots 6px in a 20px row, 6px apart; the active pill is 24px (Savee 16) and fills left to right over 8s like a timer, and its end switches the quote. Cross-fades 300ms, keeps running on hover, pauses on keyboard focus (fill and switch freeze together), no fill and no auto-advance under reduced motion. | Shown on the Design System page under Cards |
 | **Media (image/video)** | ✅ Built (`Media.jsx`); used in ProjectCard & ProjectPage | Lightbox; explicit dimensions to kill CLS |
 | **ImageGrid / LogoGrid** | ✅ ImageGrid uses `Media` + click **lightbox**; logos lazy-load + hover | — |
 | **Route transitions** | ✅ Gentle fade-in on navigation (`.page-enter`, keyed by path) | Optional: shared-element morphs |

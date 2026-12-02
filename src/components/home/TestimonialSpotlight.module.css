@@ -1,0 +1,225 @@
+/* TestimonialSpotlight — a 1:1 copy of savee.com's testimonial card
+   (measured live at 1440px wide, 2026-12-01). Savee's values are kept even
+   where the design system differs, and flagged: 32px radius (site rule 8px),
+   a fluid clamp() quote size and 1.15 leading, 56px avatar. Colours map to
+   our tokens so both themes work. */
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  /* 1024 = the 896px quote + 64px padding each side, so the quote fills
+     the card (Simon, 2026-12-02; was Savee's 1152, which left 128px empty). */
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 56px 64px;          /* Savee py-14 px-16 */
+  border-radius: 32px;         /* Savee rounded-4xl */
+  background: var(--surface-color-secondary);
+}
+
+/* Light mode: white card on the white page with Savee's one soft shadow
+   below it, measured live: 0 32px 80px -16px rgb(0 0 0 / 0.1) (Simon,
+   2026-12-01). No shadow token matches, so the value is written here.
+   Dark mode keeps the raised grey surface and no shadow. */
+:global(html:not(.dark)) .card {
+  background: var(--surface-color-primary);
+  box-shadow: 0 32px 80px -16px rgb(0 0 0 / 0.1);
+}
+
+/* Savee's <figure>: a column with 40px between quote, name row and dots. */
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  margin: 0;
+}
+
+/* All quotes share one grid cell, so the card keeps the height of the
+   longest quote and switching never makes the page jump. */
+.stack {
+  display: grid;
+  width: 100%;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  /* The lines animate (transitions.dev Texts reveal, see index.css); the
+     slide only hides once the 200ms fade-out is over. */
+  visibility: hidden;
+  transition: visibility 0s linear 200ms;
+}
+
+.on {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+/* One movement at a time: the new quote waits for the old one's 200ms
+   fade, then rises; the name follows by the stagger. */
+.slide.on :global(.t-stagger-line--1) { transition-delay: 200ms; }
+.slide.on :global(.t-stagger-line--2) { transition-delay: calc(200ms + var(--stagger-stagger)); }
+
+.quote {
+  margin: 0;
+  max-width: 896px;                          /* Savee max-w-4xl */
+  min-height: 4.6em;                         /* Savee min-h-[4.6em] */
+  color: var(--text-color-primary);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);   /* Savee: 37.44px at 1440 */
+  font-weight: var(--weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-32);
+  text-wrap: pretty;
+}
+
+.quote p {
+  margin: 0;
+  /* Apple-style text gradient (Simon, 2026-12-02; picked variant 9 of 10),
+     monochrome like the rest of the site: a glow from the top left in the
+     primary ink fading to the quaternary grey toward the bottom right
+     (tertiary → quaternary, secondary → tertiary and primary → tertiary were
+     tried first). Built from the text tokens: white → 32% white in dark
+     mode, black → 40% black in light.
+     One gradient across the whole paragraph, so it runs on across lines. */
+  background-image: radial-gradient(
+    120% 140% at 0% 0%,
+    var(--text-color-primary) 35%,
+    var(--text-color-quaternary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Savee figcaption: 56px avatar, 16px gap, two 16/22 lines. */
+.slide .who {      /* compound: beats .t-stagger-line's display:block */
+  display: flex;
+  /* Every slide is as tall as the longest quote (shared grid cell), so this
+     pins the name row to the same spot on all three; only the text changes
+     (Simon, 2026-12-01). */
+  margin-top: auto;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Placeholder portrait (Simon: "keep a placeholder image for now"). */
+.avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-color-tertiary);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+}
+
+.name,
+.role {
+  font-size: var(--text-base);
+  line-height: 22px;
+  letter-spacing: var(--tracking-16);
+}
+
+.name {
+  color: var(--text-color-primary);
+  font-weight: var(--weight-strong);
+}
+
+.role {
+  color: var(--text-color-tertiary);
+  font-weight: var(--weight-book);
+}
+
+/* Savee dots: centred row 20px tall, 6px apart, pulled 16px into the bottom
+   padding; each button 2px side padding around a 6px dot, active 16px wide. */
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 20px;
+  margin-bottom: -16px;
+}
+
+.dot {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--text-color-quaternary);
+  transition: width 180ms cubic-bezier(0.25, 0.25, 0, 1), background-color 180ms cubic-bezier(0.25, 0.25, 0, 1);
+}
+
+.dotOn span {
+  width: 24px;
+}
+
+/* Timer: the active pill fills left to right over the interval (Simon,
+   2026-12-01). Its animationend moves to the next quote. The pill is 24px
+   (Savee's is 16px) so the fill is readable. */
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--text-color-primary);
+  transform-origin: left center;
+  animation: pillFill linear forwards;
+}
+
+@keyframes pillFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 767px) {
+  .card { padding: 32px 24px; border-radius: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot span { transition: none; }
+  /* No timer: the pill shows full and nothing auto-advances. */
+  .fill { animation: none; }
+}
+
+
+/* Quote mark (Simon, 2026-12-02; picked from 20 takes): one large opening
+   mark on its own line above the quote, 2.6x the quote size, in the
+   tertiary grey, in the site's own display font. No closing mark. */
+.qOpen {
+  display: block;
+  font-style: normal;
+  font-size: 2.6em;
+  line-height: 0.75;
+  height: 0.5em;
+  margin-bottom: 0.15em;
+  -webkit-text-fill-color: var(--text-color-tertiary);
+}
+.qClose { display: none; }

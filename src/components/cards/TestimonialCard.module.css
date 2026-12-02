@@ -60,7 +60,7 @@
 }
 
 .role {
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
   font-size: var(--text-sm);
   font-weight: var(--weight-book);
   line-height: var(--leading-14);

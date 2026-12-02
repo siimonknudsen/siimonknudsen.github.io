@@ -15,7 +15,7 @@ function NotFound() {
         <h1 className={`type-heading text-color-primary ${styles.heading}`}>
           This page wandered off.
         </h1>
-        <p className={`type-body text-color-secondary ${styles.lead}`}>
+        <p className={`type-body text-color-tertiary ${styles.lead}`}>
           The link may be broken or the page may have moved. Let&apos;s get you back
           to the work.
         </p>
@@ -28,7 +28,7 @@ function NotFound() {
           </Link>
           <Link
             to="/about"
-            className={`type-label text-color-secondary focus-ring ${styles.secondary}`}
+            className={`type-label text-color-tertiary focus-ring ${styles.secondary}`}
           >
             About me
           </Link>

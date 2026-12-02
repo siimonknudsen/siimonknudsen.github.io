@@ -8,7 +8,9 @@ const formatTime = (date) =>
     hour12: false,
   });
 
-function Location({ location = "Aarhus, Denmark" }) {
+// `small` sets it at 12px (type-meta) instead of 14px (type-caption): used in
+// the header bar (Simon, 2026-12-01).
+function Location({ location = "Aarhus, Denmark", small = false }) {
   // Store the formatted HH:MM string, not the Date — the 1s tick then only
   // re-renders when the displayed minute actually changes (same string bails).
   const [currentTime, setCurrentTime] = useState(() => formatTime(new Date()));
@@ -26,7 +28,7 @@ function Location({ location = "Aarhus, Denmark" }) {
 
   return (
     <div
-      className={`type-caption text-color-secondary ${styles.root}`}
+      className={`${small ? 'type-meta' : 'type-caption'} text-color-tertiary ${styles.root}`}
       title="Available for new work"
     >
       <span className={styles.dot} aria-hidden="true" />

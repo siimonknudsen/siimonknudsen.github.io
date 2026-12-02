@@ -89,7 +89,7 @@ function ThemeToggle() {
         aria-label="Light mode"
         aria-pressed={!isDark}
         className={`${styles.btn} ${
-          !isDark ? 'text-color-primary' : `text-color-secondary ${styles.btnHover}`
+          !isDark ? 'text-color-primary' : `text-color-tertiary ${styles.btnHover}`
         }`}
       >
         <SunIcon />
@@ -100,7 +100,7 @@ function ThemeToggle() {
         aria-label="Dark mode"
         aria-pressed={isDark}
         className={`${styles.btn} ${
-          isDark ? 'text-color-primary' : `text-color-secondary ${styles.btnHover}`
+          isDark ? 'text-color-primary' : `text-color-tertiary ${styles.btnHover}`
         }`}
       >
         <MoonIcon />

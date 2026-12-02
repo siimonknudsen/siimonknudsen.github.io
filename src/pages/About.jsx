@@ -14,63 +14,112 @@ import skill3 from '../assets/skills/skill-3.webp'
 import skill4 from '../assets/skills/skill-4.webp'
 import styles from './About.module.css'
 
-// Simon's own roles and dates, newest first. Each job reads as a three-part
-// story (Simon, 2026-11-25): what the company does, what he did, the result.
-// Plain English, no new facts: results come only from his LinkedIn text
-// (full verbatim copy in git history, commit 5a95f8a). Industry comes from the same
+// Simon's own roles and dates, newest first. Each job opens to two parts
+// (Simon, 2026-12-02): "About the company" (a plain one-line summary) and
+// "My responsibilities" (his LinkedIn intro, verbatim, from git commit
+// 5a95f8a) and "Key projects" (a plain one-line explanation of each). Industry comes from the same
 // source as the companies row. "Now", not "Present" — the read.cv/editorial
 // convention ("Present" is LinkedIn vocabulary).
 const EXPERIENCE = [
   {
     time: 'Mar 2025 — Now',
     company: 'Lenus',
-    tile: { Logo: LenusMark, scale: 0.42 },
+    // Brand colours (2026-12-02): Lenus = its site's dark teal; Beefit = its
+    // site's button blue; Zliide and Adservice = sampled from Simon's case-study
+    // screenshots of their sites (zliide.com is down, adservice.com now
+    // redirects to Adtraction). Freelance shows Simon's photo.
+    // Logo scales re-tuned for the 56x56 tiles (2026-12-02): larger marks.
+    tile: { Logo: LenusMark, scale: 0.6, bg: '#334f4f' },
     role: 'Product Designer',
     industry: 'Health & fitness software',
     about: 'Lenus is an online platform where health and fitness coaches coach their clients.',
-    did: 'I design the product end to end, from research to launch: coach onboarding, the Lena AI assistant, Lenus Care (medical GLP-1 treatment alongside coaching) and the design system.',
-    value: 'One onboarding flow for coaches in every country, and a design system that helps the team ship faster.',
+    // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
+    intro:
+      'Designing the world’s leading online health coaching platform end to end: user research, UI, user testing, developer handoff, and QA, working closely with product and engineering to drive a cohesive design vision across coach acquisition, productivity, retention, and growth.',
+    // Key projects: plain one-line explanations, facts from the LinkedIn
+    // highlights only (Simon, 2026-12-02).
+    projects: [
+      ['Coach Onboarding Portal', 'the sign-up flow every new coach goes through, in every country.'],
+      ['Lena AI', 'an AI assistant that helps coaches do their best work in less time.'],
+      ['Lenus Care', 'medical GLP-1 treatment that clients get alongside their coaching, all in the app.'],
+      ['Food Diary Overview', 'shows coaches what each client eats: calories, macros, recipes and ingredients.'],
+      ['Courses & Training Plans', 'lets coaches add articles, visuals and text to a training plan.'],
+      ['Design system', 'the shared building blocks the whole product is designed with.'],
+    ],
   },
   {
     time: 'Aug 2024 — Jan 2025',
     company: 'Beefit',
-    tile: { Logo: BeefitLogo, scale: 1 },
+    tile: { Logo: BeefitLogo, scale: 1.35, bg: '#063ef9' },
     role: 'Product Designer',
     industry: 'Health & fitness software',
     about: 'Beefit made branded mobile apps for fitness coaches. Lenus later acquired it.',
-    did: 'I designed each coach\'s app end to end, from research to launch, plus their websites.',
-    value: 'Coaches got an app that was truly their own, which helped them keep clients and stand out.',
+    // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
+    intro:
+      'I designed and built fully customized, branded mobile apps for coaches, owning each one end to end from user research and UX through UI design and launch. Every app was shaped around the coach’s brand, content, and the way they actually work with clients, so they had something genuinely their own rather than an off-the-shelf product.',
+    // Key projects: plain one-line explanations, facts from the LinkedIn
+    // highlights only (Simon, 2026-12-02).
+    projects: [
+      ['Coaching apps', 'custom, branded mobile apps for individual fitness coaches and their clients.'],
+      ['Coach websites', 'websites for coaches, designed and built in WordPress.'],
+      ['Platform design', 'interface work across the wider platform before Lenus acquired Beefit.'],
+    ],
   },
   {
     time: 'May 2023 — Feb 2024',
     company: 'Zliide',
-    tile: { Logo: ZliideLogo, scale: 1 },
+    tile: { Logo: ZliideLogo, scale: 1.35, bg: '#0018ec' },
     role: 'Product Designer',
     industry: 'Fashion technology',
     about: 'Zliide made software for physical fashion stores.',
-    did: 'I designed an in-store ordering app, the Zliide website, and dashboards for brands and store staff.',
-    value: 'The ordering app raised monthly store revenue by 6% and user satisfaction by 21.3%.',
+    // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
+    intro:
+      'I designed across Zliide’s platform to improve the physical fashion retail experience, working on everything from the customer-facing app to the internal tools that stores and brands rely on. I owned this work end to end, from user research through UI design and developer handoff.',
+    // Key projects: plain one-line explanations, facts from the LinkedIn
+    // highlights only (Simon, 2026-12-02).
+    projects: [
+      ['In-store ordering app', 'lets shoppers order an item that\'s out of stock, right there in the store.'],
+      ['Zliide.com', 'the company\'s own website.'],
+      ['Store performance dashboard', 'shows fashion brands and store staff how their stores are doing.'],
+      ['Internal dashboard', 'gives Zliide\'s own team an overview of the business and product.'],
+    ],
   },
   {
     time: 'Jan 2024 — Jul 2024',
     company: 'Freelance',
-    // Simon's own monogram as the freelance "studio" mark.
-    tile: { text: 'SK' },
+    // Simon's own photo, the one the home hero uses (2026-12-02; was 'SK').
+    tile: { src: `${import.meta.env.BASE_URL}hero-inline/simon.jpg` },
     role: 'Product Designer',
     industry: 'Freelance',
     about: 'Freelance projects alongside my main roles.',
-    did: 'I built the website for Sydhavnsbølgen, a community radio station in Aarhus, and designed an iPad app for Zliide\'s store staff.',
-    // No result line: nothing measured for these projects.
+    // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
+    intro:
+      'Took on freelance design and development work alongside my main roles, handling each project hands-on.',
+    // Key projects: plain one-line explanations, facts from the LinkedIn
+    // highlights only (Simon, 2026-12-02).
+    projects: [
+      ['Sydhavnsbølgen website', 'for a community radio station in Aarhus where DJs and podcasters host their own shows.'],
+      ['Zliide staff app', 'an iPad app for store staff.'],
+    ],
   },
   {
     time: 'Jul 2021 — Apr 2023',
     company: 'Adservice',
-    tile: { maskSrc: adserviceLogo, scale: 1.35 },
+    tile: { maskSrc: adserviceLogo, scale: 1.6, bg: '#133361' },
     role: 'Product Designer',
     industry: 'Affiliate marketing',
     about: 'Adservice was an affiliate marketing platform that connected advertisers with publishers.',
-    did: 'I designed and coded its websites, a self-service tool for advertisers, and campaign sites for telecom brands.',
-    value: 'The self-service tool opened up a new customer group and cut support work. Campaign clients were 100% satisfied.',
+    // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
+    intro:
+      'I designed across Adservice’s affiliate marketing platform, working on everything from public-facing websites to self-service tools and campaign work for major European telecom brands. I covered the full process, from user research and UX through UI design and front-end implementation.',
+    // Key projects: plain one-line explanations, facts from the LinkedIn
+    // highlights only (Simon, 2026-12-02).
+    projects: [
+      ['Adservice.com and LeadPlatform', 'the company website and its lead generation product site.'],
+      ['Self-service tool', 'lets advertisers set up and run affiliate campaigns themselves.'],
+      ['Contest and comparison sites', 'game-based contest sites for telecom campaigns, and price comparison sites for publishers.'],
+      ['Campaign material', 'campaign sites and marketing material for European telecom and media brands.'],
+    ],
   },
 ]
 
@@ -93,8 +142,9 @@ const BIO = [
 // the company's real logo on a tile, the company name, the dates as a quiet chip and a +/-.
 // Open, it shows role · industry, then the company / what I did / result.
 // The whole header row is the button, so the hit area is the full row.
-function ExperienceRow({ job, defaultOpen = false }) {
-  const [open, setOpen] = useState(defaultOpen)
+// Only one row open at a time (Simon, 2026-12-02): the list owns which one
+// is open; opening a row closes the others.
+function ExperienceRow({ job, open, onToggle }) {
   const panelId = useId()
 
   return (
@@ -104,34 +154,48 @@ function ExperienceRow({ job, defaultOpen = false }) {
         className={styles.roleHeader}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
+        onClick={onToggle}
       >
         <LogoTile {...job.tile} className={styles.roleMark} />
         <span className={styles.roleCompany}>{job.company}</span>
+        {/* Role and industry are part of the row, visible while collapsed
+            (Simon, 2026-12-02). On wide screens each takes its own column,
+            lined up with the story columns below; on smaller screens they
+            share one line under the company. */}
+        <span className={styles.roleMetaRow}>
+          <span className={styles.roleRole}>{job.role}</span>
+          <span className={styles.roleDot} aria-hidden="true"> · </span>
+          <span className={styles.roleIndustry}>{job.industry}</span>
+        </span>
         <span className={styles.roleTime}>{job.time}</span>
         <span className={styles.roleToggle} aria-hidden="true" />
       </button>
 
       <div id={panelId} className={styles.rolePanel} inert={!open || undefined}>
         <div className={styles.rolePanelInner}>
-          <p className={styles.roleMeta}>
-            {job.role} · {job.industry}
-          </p>
           <dl className={styles.roleStory}>
             <div>
-              <dt>The company</dt>
+              <dt>About the company</dt>
               <dd>{job.about}</dd>
             </div>
             <div>
-              <dt>What I did</dt>
-              <dd>{job.did}</dd>
+              <dt>My responsibilities</dt>
+              <dd>
+                {job.intro}
+              </dd>
             </div>
-            {job.value && (
-              <div>
-                <dt>The result</dt>
-                <dd>{job.value}</dd>
-              </div>
-            )}
+            <div>
+              <dt>Key projects</dt>
+              <dd>
+                <ul className={styles.roleProjects}>
+                  {job.projects.map(([name, what]) => (
+                    <li key={name}>
+                      <span className={styles.roleProjectName}>{name}:</span> {what}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           </dl>
         </div>
       </div>
@@ -140,6 +204,8 @@ function ExperienceRow({ job, defaultOpen = false }) {
 }
 
 function About() {
+  // Which experience row is open (its company), or null for none.
+  const [openRole, setOpenRole] = useState(null)
   // Automatically load all logos from src/assets/logos/ folder
   // Just add your logo files to that folder - no need to update this code!
   // Supports: .png, .jpg, .jpeg, .svg, .webp
@@ -260,8 +326,13 @@ function About() {
 
           <ScrollAnimation>
             <ul className={styles.roles}>
-              {EXPERIENCE.map((job, index) => (
-                <ExperienceRow key={job.company + job.time} job={job} defaultOpen={index === 0} />
+              {EXPERIENCE.map((job) => (
+                <ExperienceRow
+                  key={job.company + job.time}
+                  job={job}
+                  open={openRole === job.company}
+                  onToggle={() => setOpenRole((current) => (current === job.company ? null : job.company))}
+                />
               ))}
             </ul>
           </ScrollAnimation>

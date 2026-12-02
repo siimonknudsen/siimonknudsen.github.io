@@ -40,16 +40,20 @@
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-32);
   margin-top: var(--space-12);
   margin-bottom: var(--space-16);
 }
 @media (min-width: 640px) {
   .sectionTitle {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" var(--opsz-display);
     font-size: var(--text-3xl);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-display);
   }
 }
 
@@ -126,7 +130,6 @@
   width: 18px;
   height: 18px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent);
   color: var(--neutral-0);
   font-size: var(--text-sm);
@@ -161,7 +164,6 @@
   height: 18px;
   margin-top: 1px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: var(--text-sm);
@@ -352,9 +354,11 @@
 }
 
 .coverTitle {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: clamp(3rem, 7vw, 5rem); /* tops ~80px */
   line-height: clamp(50px, 7.3vw, 84px);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: -0.04em; /* fluid clamp() size — relative tracking */
   margin-top: var(--space-16);
   margin-bottom: var(--space-24);
@@ -407,7 +411,6 @@
 
 .coverTag {
   border-radius: var(--radius-pill);
-  corner-shape: round;
   padding-left: var(--space-16);
   padding-right: var(--space-16);
   padding-top: var(--space-6);
@@ -491,7 +494,6 @@
   bottom: 0.15em;
   width: 2px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent);
   transform: scaleY(0);
   transform-origin: center;
@@ -607,9 +609,11 @@
 .typeAa {
   position: relative;
   z-index: 1;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: 88px;
   line-height: 88px;
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: -0.04em; /* fluid clamp() size — relative tracking */
 }
 
@@ -648,8 +652,10 @@
 }
 
 .typeAg {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
 }
 
 .typeWeightText {
@@ -746,8 +752,10 @@
 }
 
 .charGlyph {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
 }
 
 /* ── Color section ──────────────────────────────────────────────── */
@@ -868,8 +876,10 @@
 }
 
 .textSwatchAg {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
 }
 
 .borderSwatch {
@@ -912,8 +922,10 @@
 }
 
 .feedbackTitle {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
 }
 
 /* ── Materials section ──────────────────────────────────────────── */
@@ -1298,7 +1310,6 @@
   padding-top: var(--space-6);
   padding-bottom: var(--space-6);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   transition: transform var(--dur-fast) var(--ease-standard);
 }
 .playButton:active {
@@ -1329,7 +1340,6 @@
   flex: 1 1 0%;
   height: var(--space-20);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--glass-item-hover);
 }
 
@@ -1340,7 +1350,6 @@
   height: var(--space-16);
   width: var(--space-16);
   border-radius: var(--radius-pill);
-  corner-shape: round;
 }
 
 .trackCurve {
@@ -1531,15 +1540,19 @@
   gap: var(--space-6);
 }
 .componentName {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-32);
   margin: 0;
 }
 @media (min-width: 640px) {
   .componentName {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" var(--opsz-display);
     font-size: var(--text-3xl);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-display);
   }
 }
 .componentPurpose {
@@ -1669,7 +1682,6 @@
   width: 6px;
   height: 6px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent);
 }
 
@@ -1825,7 +1837,7 @@
   padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-sm);
   background: var(--glass-item-hover);
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
   white-space: nowrap;
 }
 .a11yAction {
@@ -1850,7 +1862,6 @@
   align-items: center;
   padding: 2px var(--space-8);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   font-size: var(--text-sm);
   font-weight: var(--weight-book);
   line-height: var(--leading-14);
@@ -1859,7 +1870,7 @@
 }
 .contrastPass {
   background: var(--glass-item-hover);
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
 }
 .contrastLow {
   background: var(--accent-soft);
@@ -1943,7 +1954,6 @@
 .themeCardChip {
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   font-size: var(--text-sm);
   font-weight: var(--weight-book);
 }
@@ -2038,7 +2048,6 @@
   gap: var(--space-6);
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   font-size: var(--text-sm);
   font-weight: var(--weight-book);
   background: var(--transparent-light-16);

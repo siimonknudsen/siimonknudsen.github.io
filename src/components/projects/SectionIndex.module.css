@@ -1,0 +1,97 @@
+/* SectionIndex: fixed in the left page margin, vertically centred. Only on
+   screens 1024px and up, where the page margin is 80px and the lines fit beside the
+   content (Simon, 2026-12-02). */
+.index {
+  position: fixed;
+  top: 50%;
+  left: var(--space-24);
+  z-index: var(--z-sticky);
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 1024px) {
+  .index { display: flex; }
+}
+
+/* Each line is a button with a 16px-tall hit area. */
+.tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.line {
+  display: block;
+  width: 12px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--text-color-quaternary);
+  transition:
+    width 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The section being read: a longer, brighter line. */
+.on .line {
+  width: 24px;
+  background: var(--text-color-primary);
+}
+
+.tick:hover .line {
+  background: var(--text-color-tertiary);
+}
+
+.on:hover .line {
+  background: var(--text-color-primary);
+}
+
+/* Name on hover/focus: a small pill beside the line, so it reads over any
+   content it overlaps. */
+.label {
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--surface-color-secondary);
+  color: var(--text-color-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-12);
+  letter-spacing: var(--tracking-12);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-4px, -50%);
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.tick:hover .label,
+.tick:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition-delay: 80ms; /* tooltip intent delay (transitions.dev) */
+}
+
+.tick:focus-visible {
+  outline: none;
+}
+
+.tick:focus-visible .line {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--focus-ring) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .label { transition: none; }
+}

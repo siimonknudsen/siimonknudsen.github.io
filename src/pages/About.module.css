@@ -18,8 +18,10 @@
 .label {
   margin: 0 0 var(--space-32);
   color: var(--text-color-primary);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-4xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   line-height: var(--leading-48);
   letter-spacing: var(--tracking-48);
   text-wrap: balance;
@@ -67,7 +69,7 @@
 
 .bioText {
   margin: 0;
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
   font-size: var(--text-base);
   font-weight: var(--weight-book);
   line-height: var(--leading-16);
@@ -87,6 +89,20 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  /* The wide-screen row columns, shared by the header row and the open
+     story grid so both sit on the same lines (see .roleHeader). */
+  /* Column widths measured at 20px (2026-12-02): company 89 (+16 inset),
+     role 154, industry 221, dates 211; rounded up. */
+  --role-cols:
+    56px
+    112px
+    minmax(var(--space-32), 1fr)
+    160px
+    minmax(var(--space-32), 1fr)
+    224px
+    minmax(var(--space-32), 1fr)
+    216px
+    48px;
 }
 
 .role {
@@ -95,7 +111,12 @@
 
 .roleHeader {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto 32px;
+  /* Up to 1099px: role · industry share a line under the company. From
+     1100px the row splits into thirds (see the min-width block below). */
+  grid-template-columns: 56px minmax(0, 1fr) auto 32px;
+  grid-template-areas:
+    'mark company time toggle'
+    'mark meta time toggle';
   align-items: center;
   column-gap: var(--space-16);
   /* The hover wash bleeds 16px past the content edges (negative margin +
@@ -136,25 +157,88 @@
    logo's proportions (sized up with the 32px names, Simon 2026-11-25). The
    logo itself comes from LogoTile. */
 .roleMark {
-  width: 96px;
+  width: 56px; /* square 56x56 on all screens (Simon, 2026-12-02; was 96x56) */
   height: 56px;
   transition: background-color var(--dur-base) var(--ease-standard);
 }
 
+.roleMark { grid-area: mark; }
+.roleTime { grid-area: time; }
+.roleToggle { grid-area: toggle; }
+
+/* Role · industry: 16px secondary, between the 32px name and the quaternary
+   dates. */
+.roleMetaRow {
+  grid-area: meta;
+  align-self: start;
+  margin-top: 0; /* no gap under the company name (Simon, 2026-12-02; was 4px) */
+  color: var(--text-color-tertiary);
+  /* 20px, like everything in the row (Simon, 2026-12-02). */
+  font-size: var(--text-xl);
+  font-variation-settings: "opsz" var(--opsz-20);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
+}
+
+/* Wide screens: logo + company | role | industry | dates + toggle, spaced
+   evenly (see the column comment). The wrapper dissolves so role and
+   industry become columns. */
+/* One-line row from 1280px (was 1100): at 24px it needs the room. Below
+   that the row stacks role · industry under the company. */
+@media (min-width: 1280px) {
+  .roleHeader {
+    /* Balanced (Simon, 2026-12-02): each column is as wide as its longest
+       text (measured at 16/32px: company 131, role 127, industry 182, dates
+       151; the company track adds its 16px inset), and three equal 1fr spacers
+       share the rest,
+       so the empty space between company, role, industry and dates is the
+       same everywhere and every row lines up. */
+    grid-template-columns: var(--role-cols);
+    grid-template-areas: 'mark company . role . industry . time toggle';
+    column-gap: 0;
+  }
+  /* .roleHeader prefix: the base .roleCompany rule comes later in the file. */
+  .roleHeader .roleCompany { padding-left: var(--space-16); align-self: center; }
+  .roleMetaRow { display: contents; }
+  .roleDot { display: none; }
+  .roleRole,
+  .roleIndustry {
+    white-space: nowrap; /* tracks are sized to the longest text */
+    color: var(--text-color-tertiary);
+    font-size: var(--text-xl);
+    font-variation-settings: "opsz" var(--opsz-20);
+    line-height: var(--leading-20);
+    letter-spacing: var(--tracking-20);
+  }
+  .roleRole { grid-area: role; }
+  .roleIndustry { grid-area: industry; }
+
+  /* Dates sit right, next to the +/- button, as one group (Simon). */
+  .roleTime { justify-self: end; }
+  .roleToggle { margin-left: var(--space-16); }
+}
+
 .roleCompany {
+  grid-area: company;
+  align-self: end;
   color: var(--text-color-primary);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-32);
-  letter-spacing: var(--tracking-32);
+  /* 20px, the same size as the rest of the row (Simon, 2026-12-02: 32,
+     20, back to 32, now 20 again). */
+  font-size: var(--text-xl);
+  font-variation-settings: "opsz" var(--opsz-20);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
 }
 
 .roleTime {
-  color: var(--text-color-quaternary);
-  font-size: var(--text-sm);
+  color: var(--text-color-tertiary); /* Simon, 2026-12-02 (was quaternary) */
+  font-size: var(--text-xl);
+  font-variation-settings: "opsz" var(--opsz-20);
   font-weight: var(--weight-book);
-  line-height: var(--leading-14);
-  letter-spacing: var(--tracking-14);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -215,40 +299,71 @@
      tile (Simon, 2026-11-25). */
 }
 
-.roleMeta,
 .roleStory dd {
   max-width: 62ch;
   margin: 0;
-  color: var(--text-color-secondary);
-  /* 16 like its label (Simon, 2026-11-30): one size across the open panel,
-     hierarchy from grey alone. */
-  font-size: var(--text-base);
+  color: var(--text-color-tertiary);
+  /* 24 like its label (Simon, 2026-12-02: 16, 18, 20, then 24): one size
+     across the open panel, hierarchy from grey alone. */
+  font-size: var(--text-2xl);
+  font-variation-settings: "opsz" var(--opsz-24);
   font-weight: var(--weight-book);
-  line-height: var(--leading-16);
-  letter-spacing: var(--tracking-16);
-  text-wrap: pretty;
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
+  text-wrap: pretty; /* Simon tried balance, kept pretty */
 }
 
-.roleMeta {
-  color: var(--text-color-primary);
-}
 
-/* The three-part story: a quiet grey label over each answer, both 16px, so the
+/* The three-part story: a quiet grey label over each answer, both 18px, so the
    eye can jump straight to "what I did" or "the result". */
 .roleStory {
+  /* Stacked on smaller screens. 32px from the header row, 56px below
+     (Simon, 2026-12-02). */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-24);
+  margin: var(--space-32) 0 var(--space-56);
+}
+
+.roleStory dd {
+  max-width: none; /* the column sets the measure now */
+  color: var(--text-color-tertiary); /* Simon, 2026-12-02: answers tertiary, labels primary */
+}
+
+/* Three rows at every width (Simon, 2026-12-02; was two columns on wide
+   screens): The company, What I did, The result, one under the other, held
+   to 2/3 of the row like the project pages' text. */
+.roleStory {
+  max-width: calc(2 / 3 * 100%);
+  row-gap: var(--space-32);
+}
+@media (max-width: 767px) {
+  .roleStory { max-width: none; }
+}
+
+/* Key projects (Simon, 2026-12-02): one short line per project, the name
+   in primary so the list scans, the explanation in the answer grey. */
+.roleProjects {
   display: flex;
   flex-direction: column;
-  gap: var(--space-20);
-  margin: var(--space-24) 0 var(--space-32);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.roleProjectName {
+  color: var(--text-color-primary);
 }
 
 .roleStory dt {
   margin-bottom: var(--space-4);
-  color: var(--text-color-quaternary);
-  font-size: var(--text-base);
+  /* Labels primary, answers tertiary (Simon, 2026-12-02: reversed). */
+  color: var(--text-color-primary);
+  font-size: var(--text-2xl);
+  font-variation-settings: "opsz" var(--opsz-24);
   font-weight: var(--weight-book);
-  line-height: var(--leading-16);
-  letter-spacing: var(--tracking-16);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
 }
 
 /* ── Skills ─────────────────────────────────────────────────────────────── */
@@ -299,18 +414,16 @@
   }
   /* Phones: the dates drop under the company so the name keeps the width;
      the panel loses its tile indent and uses the full measure. */
-  .roleMark {
-    width: 72px;
-    height: 40px;
-  }
+
   .roleHeader {
     width: calc(100% + 2 * var(--space-12));
     margin: 0 calc(-1 * var(--space-12));
     padding-left: var(--space-12);
     padding-right: var(--space-12);
-    grid-template-columns: 72px minmax(0, 1fr) 32px;
+    grid-template-columns: 56px minmax(0, 1fr) 32px;
     grid-template-areas:
       'mark company toggle'
+      'mark meta toggle'
       'mark time toggle';
     column-gap: var(--space-12);
     padding-top: var(--space-16);
@@ -319,12 +432,19 @@
   .roleMark { grid-area: mark; }
   .roleCompany {
     grid-area: company;
-    font-size: var(--text-3xl);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-32);
-    letter-spacing: var(--tracking-32);
+    font-size: var(--text-xl);
+    font-variation-settings: "opsz" var(--opsz-20);
+    line-height: var(--leading-20);
+    letter-spacing: var(--tracking-20);
   }
-  .roleTime { grid-area: time; }
+  .roleTime {
+    grid-area: time;
+    /* 18px on phones: the longest date range is 4px too wide at 20. */
+    font-size: var(--text-lg);
+    font-variation-settings: "opsz" var(--opsz-18);
+    line-height: var(--leading-18);
+    letter-spacing: var(--tracking-18);
+  }
   .roleToggle { grid-area: toggle; }
 }
 
@@ -341,8 +461,52 @@
 /* Phones: section titles step down to 32/35.2. */
 @media (max-width: 640px) {
   .label {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" var(--opsz-display);
     font-size: var(--text-3xl);
     line-height: var(--leading-32);
     letter-spacing: var(--tracking-32);
   }
+}
+
+
+/* Wide desktop: 24px column widths (Simon, 2026-12-02). Measured at 24px:
+   company 104 (+16), role 180, industry 258, dates 251; rounded up. */
+@media (min-width: 1280px) {
+  .roles {
+    --role-cols:
+      56px
+      128px
+      minmax(var(--space-32), 1fr)
+      192px
+      minmax(var(--space-32), 1fr)
+      272px
+      minmax(var(--space-32), 1fr)
+      256px
+      48px;
+  }
+}
+/* Company, role, industry and dates at 24px from tablet up (Simon,
+   2026-12-02: tried reverting to 20, kept 24); phones keep 20. */
+@media (min-width: 641px) {
+  .roleHeader .roleCompany,
+  .roleHeader .roleRole,
+  .roleHeader .roleIndustry,
+  .roleHeader .roleMetaRow,
+  .roleHeader .roleTime {
+    font-size: var(--text-2xl);
+    font-variation-settings: "opsz" var(--opsz-24);
+    line-height: var(--leading-24);
+    letter-spacing: var(--tracking-24);
+  }
+}
+
+/* Smaller screens (stacked row, below 1280px): role and industry each on
+   their own line under the company, no dot between them (Simon, 2026-12-02). */
+@media (max-width: 1279px) {
+  .roleMetaRow {
+    display: flex;
+    flex-direction: column;
+  }
+  .roleDot { display: none; }
 }

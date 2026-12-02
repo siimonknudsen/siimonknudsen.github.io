@@ -12,15 +12,21 @@ import styles from './LogoTile.module.css'
  *  - text:    a letter, for a company with no logo file yet
  *
  * scale   — optical balance per logo (the art differs in proportion).
+ * bg      — the company's own brand colour behind the logo (data, like the
+ *           logo itself); the logo then draws in white. Omit for the grey tile.
  * label   — when set, the tile is announced as an image with that name (the
  *           hero, where the logo IS the word); otherwise it's decorative.
  * className sets the tile's size — the tile itself has no fixed size.
  */
-function LogoTile({ Logo, maskSrc, src, text, onError, scale = 1, label, className = '' }) {
+function LogoTile({ Logo, maskSrc, src, text, onError, scale = 1, bg, label, className = '' }) {
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true }
 
   return (
-    <span className={`${styles.tile} ${className}`} {...a11y}>
+    <span
+      className={`${styles.tile} ${className}`}
+      style={bg ? { backgroundColor: bg, color: 'var(--text-on-media)' } : undefined}
+      {...a11y}
+    >
       {text ? (
         <span className={styles.text}>{text}</span>
       ) : src ? (

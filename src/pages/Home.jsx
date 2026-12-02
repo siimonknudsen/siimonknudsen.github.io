@@ -1,26 +1,23 @@
 import ProjectCard from '../components/projects/ProjectCard'
-import TestimonialCard from '../components/cards/TestimonialCard'
-import TestimonialCarousel from '../components/home/TestimonialCarousel'
+import TestimonialSpotlight from '../components/home/TestimonialSpotlight'
 import { allProjects } from '../data/projects'
-import { TESTIMONIALS } from '../data/testimonials'
-import useMediaQuery from '../hooks/useMediaQuery'
-import Hero from '../components/home/hero/Hero'
-import HeroExplorer from '../components/home/hero/HeroExplorer'
+import { TESTIMONIALS, HIGHLIGHT_ORDER } from '../data/testimonials'
+import InlineHero from '../components/home/hero/InlineHero'
+import WorkedAt from '../components/home/WorkedAt'
 import styles from './Home.module.css'
+import { useState } from 'react'
+import { cameViaWipe, WIPE_CLEAR_MS } from '../lib/pageNav'
 
 function Home() {
-  // Phones get a swipeable carousel instead of the stacked column — three long
-  // quotes end to end is a lot of scrolling for one section. Rendered as an
-  // either/or (not CSS-hidden) so the quotes appear once in the DOM.
-  const isPhone = useMediaQuery('(max-width: 767px)')
-
+  // Arrived by a page switch: hold the hero's entrance until the curtain wipe
+  // has lifted (Simon, 2026-12-01). Frozen at mount.
+  const [afterWipe] = useState(cameViaWipe)
   return (
     <>
-      {/* Production ships the hero as-is (halo light-field). In dev the
-          explorer wraps it so we can keep iterating on the parked backdrops —
-          the sky simulator especially. `import.meta.env.DEV` is a compile-time
-          constant, so the explorer and its shader never reach the bundle. */}
-      {import.meta.env.DEV ? <HeroExplorer /> : <Hero />}
+      {/* The hero from Figma 140:5298: photos inside the statement (2026-12-01).
+          The previous halo hero (Hero.jsx, HeroExplorer.jsx) stays in the repo
+          for rollback. The "Worked at" logos sit at the bottom of the photo. */}
+      <InlineHero afterWipe={afterWipe} footer={<WorkedAt revealDelay={1400 + (afterWipe ? WIPE_CLEAR_MS : 0)} onMedia />} />
 
       <section id="projects" className={styles.section}>
         <div className={styles.container}>
@@ -31,7 +28,7 @@ function Home() {
                 key={project.id}
                 id={project.id}
                 title={project.title}
-                description={project.description}
+                description={project.summary ?? project.description}
                 tags={project.tags}
                 noMedia={project.noMedia}
               />
@@ -42,24 +39,10 @@ function Home() {
 
       <section id="testimonials" className={styles.section}>
         <div className={styles.container}>
-          <h2 className={styles.sectionHeading}>Testimonials</h2>
-          {isPhone ? (
-            <TestimonialCarousel items={TESTIMONIALS} />
-          ) : (
-            <div className={styles.testimonials}>
-              {TESTIMONIALS.map((t) => (
-                <TestimonialCard
-                  key={t.recommender}
-                  logo={t.logo}
-                  logoNode={t.logoNode}
-                  recommender={t.recommender}
-                  title={t.title}
-                  company={t.company}
-                  text={t.text}
-                />
-              ))}
-            </div>
-          )}
+          <h2 className={styles.eyebrow}>Testimonials</h2>
+          {/* One quote at a time in a large card (after savee.com, 2026-12-01).
+              Replaces the 3-up cards and the phone carousel. */}
+          <TestimonialSpotlight items={HIGHLIGHT_ORDER.map((n) => TESTIMONIALS.find((t) => t.recommender === n))} />
         </div>
       </section>
     </>

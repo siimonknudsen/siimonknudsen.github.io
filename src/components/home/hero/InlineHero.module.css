@@ -1,0 +1,266 @@
+/* InlineHero — Figma 140:5298. Values are the frame's; where the frame uses a
+   value the design system has no token for it is written here and flagged:
+   56px statement size (Simon), -3.5% tracking, 12px-at-64 image radii. */
+
+.hero {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  /* 821 from the Figma frame + 160px for the fade into the page below the
+     logos (Simon, 2026-12-02), so the text and logos keep their spacing. */
+  /* The photo ends sooner below the logos (Simon, 2026-12-02: "end it
+     earlier"): the logos sit 24px above the fade (was 64) and the fade is
+     180px (was 240). 757 = bar bottom 80 + text area 650 + logo row 27. */
+  --fade-h: 180px;
+  --logo-gap: 24px;
+  /* The fade must end on the page ground itself, which is App's mesh base
+     (#ffffff light, #0a0a0a dark), not --surface-color-primary (#000 in
+     dark), or a dark band shows at the seam. App keeps those values local,
+     so they're repeated here. */
+  --fade-to: #ffffff;
+  height: calc(757px + var(--logo-gap) + var(--fade-h));
+  /* Start under the floating header, like the frame (bg top 0, nav top 20). */
+  margin-top: calc(-1 * var(--header-clearance));
+  /* The fade counts toward the page's 200px gap to the next section, so
+     Projects starts 200px below where the fade begins, not below its end
+     (Simon, 2026-12-02: "projects higher up"). */
+  margin-bottom: calc(-1 * var(--fade-h));
+  /* The statement sits centred in the space between the floating bar's
+     bottom (inset 20 + bar 60) and the top of the logo row (64px from the
+     bottom + its 27px height = 91px, plus the fade) (Simon, 2026-12-02:
+     "a bit too high").
+     Was a fixed 208px top from the Figma frame. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--header-inset) + var(--header-bar));
+  padding-bottom: calc(27px + var(--logo-gap) + var(--fade-h));
+  overflow: hidden;
+  /* No bottom corners now: the photo fades into the page instead. */
+}
+
+/* Bottom fade into the next section (Simon, 2026-12-02): a soft blur that
+   grows toward the bottom, then the page colour on top, so the photo melts
+   into the page with no edge. Sits under the logos and the statement. */
+:global(html.dark) .hero {
+  --fade-to: #0a0a0a;
+}
+
+.fadeBlur,
+.fadeColor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--fade-h);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fadeBlur {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 35%, #000 80%);
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 35%, #000 80%);
+}
+
+.fadeColor {
+  /* An eased (ease-in-out) ramp in 16 stops: no visible start line, and
+     the photo thins out gradually instead of in a band. */
+  background: linear-gradient(
+    to bottom,
+    rgb(from var(--fade-to) r g b / 0) 0.0%,
+    rgb(from var(--fade-to) r g b / 0.013) 6.7%,
+    rgb(from var(--fade-to) r g b / 0.049) 13.3%,
+    rgb(from var(--fade-to) r g b / 0.104) 20.0%,
+    rgb(from var(--fade-to) r g b / 0.175) 26.7%,
+    rgb(from var(--fade-to) r g b / 0.259) 33.3%,
+    rgb(from var(--fade-to) r g b / 0.352) 40.0%,
+    rgb(from var(--fade-to) r g b / 0.45) 46.7%,
+    rgb(from var(--fade-to) r g b / 0.55) 53.3%,
+    rgb(from var(--fade-to) r g b / 0.648) 60.0%,
+    rgb(from var(--fade-to) r g b / 0.741) 66.7%,
+    rgb(from var(--fade-to) r g b / 0.825) 73.3%,
+    rgb(from var(--fade-to) r g b / 0.896) 80.0%,
+    rgb(from var(--fade-to) r g b / 0.951) 86.7%,
+    rgb(from var(--fade-to) r g b / 0.987) 93.3%,
+    rgb(from var(--fade-to) r g b / 1) 100.0%
+  );
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The statement: one sentence that wraps inside a 920px column, lines
+   balanced by the browser (Simon, 2026-12-01: 56px; max width 800px, then 920px). */
+.statement {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(920px + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+  font-family: var(--font-display);
+  /* Figma draws this in its built-in Inter 3 at -8%. The site runs Inter 4,
+     whose letters split width differently: at -8% they touch. Inter Display
+     (opsz 32) at -3.5% gives the same line lengths with open gaps. */
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: 56px;
+  font-weight: var(--weight-display);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A chip and its word never split across lines. */
+.keep { white-space: nowrap; }
+
+/* Opening animation: each word/chip rises out of a soft blur in reading
+   order. Starts 150ms after load, 35ms apart, 700ms each (about 1.7s in all);
+   the logo row follows (WorkedAt revealDelay 1400 on Home). */
+.w {
+  display: inline-block;
+  /* The hover push moves words with `translate` (free of the rise
+     animation's transform): 250ms back, 400ms out while pushing. */
+  transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: heroRise 700ms var(--stagger-ease) both;
+  animation-delay: calc(150ms + var(--i) * 35ms);
+}
+
+/* Arrived by a page switch: start once the curtain wipe has lifted
+   (900ms later, WIPE_CLEAR_MS in lib/pageNav.js), never under it. */
+.afterWipe .w {
+  animation-delay: calc(1050ms + var(--i) * 35ms);
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(var(--stagger-distance)); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+[data-pushing] .w {
+  transition-duration: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w { animation: none; transition: none; }
+}
+
+/* On the photo the ink is white in both themes. */
+.on { color: var(--text-on-media); }
+.off { color: var(--transparent-light-48); }
+
+
+/* Bottom of the photo: the "Worked at" logo row. */
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* 64px above the fade, so the logos stay on the clear photo. */
+  bottom: calc(var(--logo-gap) + var(--fade-h));
+  z-index: 1;
+  padding: 0 var(--page-gutter);
+}
+
+/* Photo chip: the frame's 92x61 at 64px type, kept in em so it scales with
+   the statement (80x53 at 56px). The wrapper sits in the text line and
+   carries the opening rise; the chip inside it carries the hover. */
+.chipWrap {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.4375em;
+  height: 0.953em;
+  margin-top: -0.15em;   /* sit on the text's middle, not the line's */
+}
+
+.chip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.1875em;
+  background: var(--neutral-1000);
+  /* Hover-out: quicker than in (transitions.dev: close faster than open). */
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chip .cropImg {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover enlarge (Simon, 2026-12-02): the chip grows 2.4x from its centre
+   while the words around it are pushed aside (InlineHero.jsx), and the photo inside eases in a touch more
+   (1.06), so it reads as a lens opening rather than a box scaling.
+   400ms with the smooth-out ease (--ease-smooth-out, duration-slow).
+   Transform only; pointer devices only. */
+@media (hover: hover) and (pointer: fine) {
+  .chipWrap:hover {
+    z-index: 2;
+  }
+
+  .chipWrap:hover .chip {
+    transform: scale(2.4); /* SCALE in InlineHero.jsx */
+    transition-duration: 400ms;
+  }
+
+  .chipWrap:hover .chip .cropImg {
+    transform: scale(1.06);
+    transition-duration: 400ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chip .cropImg {
+    transition: none;
+  }
+}
+
+.crop {
+  position: absolute;
+  overflow: hidden;
+}
+
+.cropImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Crop boxes in % of the chip, from the frame's px at 92x61. */
+.cropRun { left: 0; top: -47.54%; width: 100%; height: 193.44%; }
+/* A photo saved at the chip's 3:2 shape: fill it. */
+.cropFill { inset: 0; }
+.cropAdtech { left: 0; top: -6.56%; width: 100%; height: 113.11%; }
+.cropAdtech .cropImg { top: -12.13%; height: 127.41%; object-fit: fill; }
+
+/* The frame's soft colour washes at the foot of two photos. */
+.tint { position: absolute; inset: 0; }
+.tintIndigo { background: linear-gradient(166.16deg, rgb(215 246 255 / 0) 57.76%, rgb(223 243 254) 91.95%); }
+.tintCherry { background: linear-gradient(to bottom, rgb(244 235 254 / 0) 54.15%, rgb(254 231 237) 99.57%); }
+
+/* Smaller screens: the type steps down; chips follow (they are in em). */
+@media (max-width: 900px) {
+  .statement { font-size: 44px; }
+}
+
+@media (max-width: 680px) {
+  .hero { height: auto; min-height: 640px; padding-bottom: calc(160px + var(--fade-h)); }
+  .statement { font-size: 32px; }
+}

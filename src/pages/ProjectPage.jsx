@@ -4,6 +4,7 @@ import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
 import Media from '../components/Media'
 import ScrollProgress from '../components/ScrollProgress'
+import SectionIndex from '../components/projects/SectionIndex'
 import { Reveal, Stagger } from '../components/motion'
 import usePageTitle from '../hooks/usePageTitle'
 import { loadProjectContent, getDefaultProjectContent } from '../data/projectContentLoader'
@@ -44,7 +45,7 @@ function ProjectPage() {
   if (!project) {
     return (
       <div className={styles.notFound}>
-        <p className="type-body text-color-secondary">Project not found</p>
+        <p className="type-body text-color-tertiary">Project not found</p>
       </div>
     )
   }
@@ -71,16 +72,29 @@ function ProjectPage() {
     if (notes[i]) body.push({ kind: 'note', note: notes[i], key: `note-${i}` })
   }
 
+  // Section map for the left-margin index: labels in page order. Each
+  // section element below carries its position as data-section-index.
+  const sections = ['Overview']
+  const problemBody = content.problem || content.challenge
+  const problemIndex = problemBody ? sections.push('Problem') - 1 : -1
+  const solutionIndex = content.solution ? sections.push('Solution') - 1 : -1
+  const noteIndex = {}
+  body.forEach((item) => {
+    if (item.kind === 'note') noteIndex[item.key] = sections.push(item.note.step) - 1
+  })
+  const relatedIndex = sections.push('Projects') - 1
+
   return (
     <>
       <ScrollProgress />
+      <SectionIndex sections={sections} />
 
       <article className={styles.page}>
         <div className={styles.container}>
           {/* Title, hero and the project's facts read as one opening unit
               (64px apart), then the narrative blocks space out to 128. */}
           <div className={styles.opening}>
-            <header className={styles.intro}>
+            <header className={styles.intro} data-section-index={0}>
               <Reveal preset="fade-up">
                 <h1 className={styles.title}>{title}</h1>
               </Reveal>
@@ -88,6 +102,20 @@ function ProjectPage() {
                 <p className={styles.lead}>{content.description || project.description}</p>
               </Reveal>
             </header>
+
+            {/* Client / Year / Role sit above the hero image (Simon, 2026-12-02). */}
+            {details.length > 0 && (
+              <Reveal preset="fade-up" delay={90} className={styles.detailsTop}>
+                <dl className={styles.details}>
+                  {details.map((detail) => (
+                    <div key={detail.label} className={styles.detail}>
+                      <dt className={styles.detailLabel}>{detail.label}</dt>
+                      <dd className={styles.detailValue}>{detail.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
+            )}
 
             <Reveal preset="fade-up" delay={120} className={styles.frame}>
               <Media
@@ -100,24 +128,9 @@ function ProjectPage() {
             </Reveal>
 
             <div className={styles.meta}>
-              {details.length > 0 && (
-                <Reveal preset="fade-up">
-                  <dl className={styles.details}>
-                    {details.map((detail) => (
-                      <div key={detail.label} className={styles.detail}>
-                        <dt className={styles.detailLabel}>{detail.label}</dt>
-                        <dd className={styles.detailValue}>{detail.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </Reveal>
-              )}
+              {problemBody && <TextBlock label="Problem" body={problemBody} index={problemIndex} />}
 
-              {(content.problem || content.challenge) && (
-                <TextBlock label="Problem" body={content.problem || content.challenge} />
-              )}
-
-              {content.solution && <TextBlock label="Solution" body={content.solution} />}
+              {content.solution && <TextBlock label="Solution" body={content.solution} index={solutionIndex} />}
             </div>
           </div>
 
@@ -127,7 +140,7 @@ function ProjectPage() {
                 <Media src={item.src} alt={title} aspect="auto" rounded="none" />
               </Reveal>
             ) : (
-              <TextBlock key={item.key} label={item.note.step} body={item.note.body} />
+              <TextBlock key={item.key} label={item.note.step} body={item.note.body} index={noteIndex[item.key]} />
             ),
           )}
 
@@ -149,7 +162,7 @@ function ProjectPage() {
 
           <div className={styles.rule} />
 
-          <section className={styles.related}>
+          <section className={styles.related} data-section-index={relatedIndex}>
             <h2 className={styles.relatedHeading}>Projects</h2>
             <div className={styles.relatedGrid}>
               {otherProjects.map((other, index) => (
@@ -157,10 +170,11 @@ function ProjectPage() {
                   key={other.id}
                   id={other.id}
                   title={other.title}
-                  description={other.description}
+                  description={other.summary ?? other.description}
                   tags={other.tags}
                   delay={(index % 2) * 80}
                   noMedia={other.noMedia}
+                  compact
                 />
               ))}
             </div>
@@ -175,12 +189,18 @@ function ProjectPage() {
  * A labelled block of prose — quiet label above, the copy itself in primary
  * text.
  */
-function TextBlock({ label, body }) {
+function TextBlock({ label, body, index }) {
   if (!body) return null
   return (
-    <Reveal preset="fade-up" className={styles.block}>
+    <Reveal preset="fade-up" className={styles.block} data-section-index={index}>
       <p className={styles.blockLabel}>{label}</p>
-      <p className={styles.blockBody}>{body}</p>
+      {/* A blank line in the text starts a new paragraph (Simon, 2026-12-02:
+          2-3 lines, then a break), so long passages read in short pieces. */}
+      <div className={styles.blockParas}>
+        {body.split(/\n\s*\n/).map((para, i) => (
+          <p key={i} className={styles.blockBody}>{para}</p>
+        ))}
+      </div>
     </Reveal>
   )
 }

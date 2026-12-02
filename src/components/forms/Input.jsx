@@ -23,7 +23,7 @@ function Input({ label, hint, error, multiline = false, id, className = '', ...p
   return (
     <div className={styles.wrapper}>
       {label && (
-        <label htmlFor={fieldId} className="type-label text-color-secondary">
+        <label htmlFor={fieldId} className="type-label text-color-tertiary">
           {label}
         </label>
       )}

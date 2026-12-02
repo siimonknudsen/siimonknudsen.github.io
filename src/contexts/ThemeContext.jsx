@@ -6,19 +6,12 @@ import { createContext, useContext, useState, useEffect } from 'react'
 const ThemeContext = createContext()
 
 export function ThemeProvider({ children }) {
+  // Every visit starts in dark (Simon, 2026-12-02: "dark mode as the
+  // standard always"). The switch still works while on the site, but the
+  // choice is no longer remembered between visits.
   const [theme, setTheme] = useState(() => {
-    // Always default to dark mode
-    const saved = localStorage.getItem('theme')
-    const initialTheme = saved || 'dark'
-    // Apply dark class immediately on mount (before React renders)
-    if (typeof document !== 'undefined') {
-      if (initialTheme === 'dark') {
-        document.documentElement.classList.add('dark')
-      } else {
-        document.documentElement.classList.remove('dark')
-      }
-    }
-    return initialTheme
+    if (typeof document !== 'undefined') document.documentElement.classList.add('dark')
+    return 'dark'
   })
 
   useEffect(() => {
@@ -28,7 +21,6 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark')
     }
-    localStorage.setItem('theme', theme)
   }, [theme])
 
   const toggleTheme = () => {
