@@ -13,7 +13,8 @@
 /* ── Building blocks ────────────────────────────────────────────── */
 
 .overline {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.22em;
 }
@@ -39,21 +40,26 @@
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-32-tight);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-32);
   margin-top: var(--space-12);
   margin-bottom: var(--space-16);
 }
 @media (min-width: 640px) {
   .sectionTitle {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" var(--opsz-display);
     font-size: var(--text-3xl);
+    font-weight: var(--weight-display);
   }
 }
 
 .sectionLead {
   font-size: var(--text-base);
-  line-height: 22px;
+  line-height: var(--leading-16);
   max-width: 60ch; /* lead paragraphs capped ~60ch */
 }
 
@@ -65,7 +71,8 @@
 }
 
 .monoMeta {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   font-variant-numeric: tabular-nums; /* numerals lock to a clean vertical edge */
 }
 
@@ -123,11 +130,11 @@
   width: 18px;
   height: 18px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent);
   color: var(--neutral-0);
-  font-size: var(--text-xs);
-  line-height: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: 14px;
   box-shadow: 0 0 0 3px var(--surface-color-primary);
   z-index: 2;
   pointer-events: none;
@@ -157,11 +164,11 @@
   height: 18px;
   margin-top: 1px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: var(--text-xs);
-  line-height: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -174,13 +181,14 @@
 
 .anatomyLegendName {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .anatomyLegendDesc {
-  font-size: var(--text-xs);
-  line-height: 18px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .tile {
@@ -206,9 +214,10 @@
 .tileLabel {
   position: relative;
   z-index: 1;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
 }
 
 .colorLabel {
@@ -219,8 +228,8 @@
 
 .colorTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 /* A transparency hairline for light swatches that would otherwise vanish on a
@@ -265,6 +274,7 @@
 .mappingArrow {
   color: var(--text-color-tertiary);
   font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   margin: 0 var(--space-4);
 }
 
@@ -303,8 +313,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-12-wide);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--neutral-0);
   background: var(--transparent-dark-60);
@@ -343,9 +354,11 @@
 }
 
 .coverTitle {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: clamp(3rem, 7vw, 5rem); /* tops ~80px */
   line-height: clamp(50px, 7.3vw, 84px);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: -0.04em; /* fluid clamp() size — relative tracking */
   margin-top: var(--space-16);
   margin-bottom: var(--space-24);
@@ -353,7 +366,8 @@
 
 .coverLead {
   font-size: var(--text-lg);
-  line-height: 26px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-18);
   max-width: 56ch; /* lead capped ~56ch */
 }
 
@@ -375,7 +389,8 @@
 }
 .principleNum {
   flex-shrink: 0;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   letter-spacing: 0.1em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -396,12 +411,12 @@
 
 .coverTag {
   border-radius: var(--radius-pill);
-  corner-shape: round;
   padding-left: var(--space-16);
   padding-right: var(--space-16);
   padding-top: var(--space-6);
   padding-bottom: var(--space-6);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
 }
 
 /* ── Body + sticky index ────────────────────────────────────────── */
@@ -434,7 +449,8 @@
 }
 
 .tocHeading {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   margin-bottom: var(--space-24);
@@ -446,7 +462,8 @@
   margin-top: var(--space-28, 28px);
 }
 .tocGroupLabel {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.16em;
   margin-bottom: var(--space-12);
@@ -466,6 +483,7 @@
   display: block;
   padding-left: var(--space-16);
   font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   transition: color var(--dur-quick) var(--ease-standard);
 }
 .tocLink::before {
@@ -476,7 +494,6 @@
   bottom: 0.15em;
   width: 2px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent);
   transform: scaleY(0);
   transform-origin: center;
@@ -526,7 +543,8 @@
   cursor: pointer;
   list-style: none;
   padding: var(--space-12) 0;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.2em;
 }
@@ -591,9 +609,11 @@
 .typeAa {
   position: relative;
   z-index: 1;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: 88px;
   line-height: 88px;
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: -0.04em; /* fluid clamp() size — relative tracking */
 }
 
@@ -607,8 +627,8 @@
 }
 
 .typeInterLabel {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
 }
 
 .typeWeightCol {
@@ -632,7 +652,10 @@
 }
 
 .typeAg {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
+  font-weight: var(--weight-display);
 }
 
 .typeWeightText {
@@ -641,7 +664,7 @@
 
 .typeWeightName {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
 }
 
 /* Type scale — the specimen ladder: live glyphs left at true size, the spec as a
@@ -681,7 +704,8 @@
   text-align: right;
   flex-shrink: 0;
   white-space: nowrap;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   font-variant-numeric: tabular-nums;
 }
 
@@ -728,7 +752,10 @@
 }
 
 .charGlyph {
-  font-size: var(--text-2xl);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-display);
 }
 
 /* ── Color section ──────────────────────────────────────────────── */
@@ -761,14 +788,16 @@
 }
 
 .swatchStep {
-  font-size: var(--text-xs);
-  line-height: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .swatchHex {
-  font-size: var(--text-xs);
-  line-height: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -802,7 +831,8 @@
 
 .accentBlurb {
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   max-width: 48ch;
 }
 
@@ -846,8 +876,10 @@
 }
 
 .textSwatchAg {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
 }
 
 .borderSwatch {
@@ -890,8 +922,10 @@
 }
 
 .feedbackTitle {
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-medium);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-display);
 }
 
 /* ── Materials section ──────────────────────────────────────────── */
@@ -926,12 +960,13 @@
 
 .materialName {
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
 }
 
 .materialDesc {
   font-size: var(--text-sm);
-  line-height: 20px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   margin-top: var(--space-6);
 }
 
@@ -945,9 +980,10 @@
   padding-right: var(--space-12);
   padding-top: var(--space-8);
   padding-bottom: var(--space-6);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
 }
 
 .materialItemRow {
@@ -957,6 +993,7 @@
   padding-top: var(--space-8);
   padding-bottom: var(--space-8);
   font-size: var(--text-sm);
+  font-weight: var(--weight-book);
 }
 
 /* Glass lab — chips floating over a moving gradient (no border; the glass +
@@ -1011,11 +1048,12 @@
 
 .glassLabChipName {
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
 }
 
 .glassLabChipMeta {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
 }
 
 /* Atmosphere specimen — the hero light-field on the page's own ground, so it
@@ -1034,15 +1072,17 @@
 .atmosphereCaption {
   position: relative;
   z-index: 1;
-  font-size: var(--text-xs);
-  line-height: 18px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   color: var(--text-color-tertiary);
 }
 
 .glassLabCaption {
   position: relative;
-  font-size: var(--text-xs);
-  line-height: 18px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 /* Blur tokens shown as REAL frost: swatches sit over a busy colour backdrop and
@@ -1082,18 +1122,20 @@
   border: 1px solid var(--transparent-light-24);
 }
 .blurSwatchName {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   color: var(--neutral-0);
 }
 .blurSwatchVal {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
   color: var(--neutral-0);
 }
 
 .elevationLead {
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   max-width: 60ch;
   margin-top: var(--space-8);
 }
@@ -1190,8 +1232,9 @@
 }
 
 .radiusNote {
-  font-size: var(--text-xs);
-  line-height: 18px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   max-width: 60ch;
   margin-top: var(--space-16);
 }
@@ -1255,9 +1298,10 @@
 }
 
 .motionLabel {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
 }
 
 .playButton {
@@ -1266,7 +1310,6 @@
   padding-top: var(--space-6);
   padding-bottom: var(--space-6);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   transition: transform var(--dur-fast) var(--ease-standard);
 }
 .playButton:active {
@@ -1286,7 +1329,8 @@
 }
 
 .trackName {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   width: 144px;
   flex-shrink: 0;
 }
@@ -1296,7 +1340,6 @@
   flex: 1 1 0%;
   height: var(--space-20);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--glass-item-hover);
 }
 
@@ -1307,12 +1350,12 @@
   height: var(--space-16);
   width: var(--space-16);
   border-radius: var(--radius-pill);
-  corner-shape: round;
 }
 
 .trackCurve {
   display: none;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -1421,8 +1464,9 @@
 }
 
 .fxName {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   word-break: break-word;
 }
 
@@ -1496,19 +1540,24 @@
   gap: var(--space-6);
 }
 .componentName {
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-24-tight);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-32);
   margin: 0;
 }
 @media (min-width: 640px) {
   .componentName {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" var(--opsz-display);
     font-size: var(--text-3xl);
+    font-weight: var(--weight-display);
   }
 }
 .componentPurpose {
   font-size: var(--text-base);
-  line-height: 24px;
+  line-height: var(--leading-16);
   max-width: 60ch;
   margin: 0;
 }
@@ -1526,9 +1575,10 @@
   gap: var(--space-12);
 }
 .demoSubLabel {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
 }
 
 /* Tasteful Do / Don't — two tonal cards (no hard red/green borders). The "Do"
@@ -1556,9 +1606,10 @@
   align-items: center;
   gap: var(--space-8);
   margin: 0;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
   color: var(--accent);
 }
 .ddMarkAvoid {
@@ -1573,7 +1624,8 @@
 }
 .ddCaption {
   font-size: var(--text-sm);
-  line-height: 20px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   margin: 0;
 }
 /* Labeled live examples — auto-fill so a few small specimens don't stretch to
@@ -1600,7 +1652,8 @@
   gap: var(--space-12);
 }
 .guidelinesLabel {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.16em;
   margin: 0;
@@ -1618,7 +1671,8 @@
   position: relative;
   padding-left: var(--space-20);
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 .guideline::before {
   content: '';
@@ -1628,7 +1682,6 @@
   width: 6px;
   height: 6px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background: var(--accent);
 }
 
@@ -1659,9 +1712,10 @@
 }
 
 .cardLabel {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
   margin-bottom: var(--space-16);
 }
 
@@ -1743,11 +1797,12 @@
 }
 .a11yCardTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
 }
 .a11yCardDesc {
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 /* Keyboard map — a quiet borderless table on a tonal surface. Context · key · what
@@ -1773,20 +1828,22 @@
 }
 .a11yCtx {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
 }
 .a11yKey {
   justify-self: start;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-sm);
   background: var(--glass-item-hover);
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
   white-space: nowrap;
 }
 .a11yAction {
   font-size: var(--text-sm);
-  line-height: 20px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 @media (max-width: 639px) {
   .a11yRow {
@@ -1805,15 +1862,15 @@
   align-items: center;
   padding: 2px var(--space-8);
   border-radius: var(--radius-pill);
-  corner-shape: round;
-  font-size: var(--text-xs);
-  line-height: 18px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .contrastPass {
   background: var(--glass-item-hover);
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
 }
 .contrastLow {
   background: var(--accent-soft);
@@ -1859,9 +1916,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-12-wide);
+  letter-spacing: var(--tracking-caps);
 }
 .themeCard {
   border-radius: var(--radius-md);
@@ -1871,14 +1929,15 @@
   gap: var(--space-12);
 }
 .themeCardTitle {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-20-tight);
-  line-height: 24px;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-18);
+  line-height: var(--leading-18);
 }
 .themeCardBody {
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 .themeCardRow {
   display: flex;
@@ -1890,13 +1949,13 @@
   padding: var(--space-8) var(--space-16);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
 }
 .themeCardChip {
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-pill);
-  corner-shape: round;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
 }
 
 /* ── Patterns section ───────────────────────────────────────────── */
@@ -1933,14 +1992,15 @@
   gap: var(--space-12);
 }
 .patternCardTitle {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-20-tight);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-18);
   margin: 0;
 }
 .patternCardBody {
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   margin: 0;
   max-width: 44ch;
 }
@@ -1988,8 +2048,8 @@
   gap: var(--space-6);
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-pill);
-  corner-shape: round;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   background: var(--transparent-light-16);
   border: 1px solid var(--transparent-light-24);
   color: var(--transparent-light-90);
@@ -2000,15 +2060,16 @@
 }
 .onMediaTitle {
   margin: 0;
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-20-tight);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-18);
   color: var(--text-on-media);
 }
 .onMediaBody {
   margin: 0;
   max-width: 40ch;
   font-size: var(--text-sm);
-  line-height: 22px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   color: var(--transparent-light-80);
 }

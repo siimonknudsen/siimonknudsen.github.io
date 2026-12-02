@@ -9,7 +9,7 @@ import styles from './Hero.module.css'
  * Hero — the front page's opening. Statement type, a short lead and the two
  * CTAs, left-aligned in the page's content column, over the halo light-field.
  *
- * The type sizes are the design system's (32/36 headline · 14/20 lead · 14
+ * The type sizes are the design system's (32/35.2 headline · 14/19.6 lead · 14
  * button labels); the craft is in the relationships:
  *
  *  - Tonal emphasis INSIDE the headline: the connective phrase drops to the

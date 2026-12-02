@@ -17,7 +17,8 @@
 
 .menuLabel {
   padding: var(--space-4) var(--space-12) 10px;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -39,9 +40,10 @@
 }
 
 .workTitle {
+  text-wrap: pretty;
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 20px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -49,8 +51,16 @@
 }
 
 .workSubtitle {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  /* The project's description (Simon, 2026-12-02; was its tags): at most
+     two lines, so every row stays the thumbnail's height. */
+  text-wrap: pretty; /* no lone last word (Simon, 2026-12-02) */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Chevron revealed on hover, centred on the row's right edge. */
@@ -114,7 +124,6 @@
 .workGridScroll::-webkit-scrollbar-thumb {
   background: var(--glass-item-hover);
   border-radius: var(--radius-pill);
-  corner-shape: round;
 }
 
 .menuFooter {
@@ -156,7 +165,6 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -174,13 +182,14 @@
 
 .aboutNameTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .aboutNameSub {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .aboutList {
@@ -206,20 +215,11 @@
 
 /* ── Contact menu ───────────────────────────────────────────────── */
 
-.contactHead {
-  padding: var(--space-4) var(--space-12) var(--space-12);
-}
 
-.contactTitle {
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 22px;
-}
 
 .contactList {
   display: flex;
   flex-direction: column;
-  padding-top: var(--space-8);
 }
 
 .contactItem {
@@ -262,13 +262,14 @@
 
 .contactMetaTitle {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
 }
 
 .contactMetaSub {
-  font-size: var(--text-xs);
-  line-height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -282,14 +283,14 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
 }
 
 .statusDot {
   width: var(--space-8);
   height: var(--space-8);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   /* Success-green availability dot (mirrors the header Location dot). */
   background-color: var(--feedback-success);
   box-shadow:
@@ -329,11 +330,14 @@
   right: 0;
   z-index: 50;
   width: 100%;
-  padding: var(--space-20) var(--space-16) var(--space-8);
+  /* Sides follow the page gutter at every width (20 on phones). */
+  padding: var(--space-20) var(--page-gutter) var(--space-8);
 }
 
 @media (min-width: 640px) {
   .header {
+    /* Sides follow the page gutter again, so the bar lines up with the
+       content (Simon, 2026-12-02; a 20px side gap like the top was tried). */
     padding-left: var(--page-gutter);
     padding-right: var(--page-gutter);
   }
@@ -341,9 +345,10 @@
 
 .wrapper {
   position: relative;
-  /* The bar spans exactly the page's content column (its own 8px padding then
-     insets the brand / nav / utils inside that), so its edges line up with the
-     content on every page. */
+  /* The bar spans the page's content column (its own 8px padding then
+     insets the brand / nav / utils inside that), so its edges line up with
+     the content on every page. A full-window bar with 20px sides was tried
+     on 2026-12-02 and dropped. */
   max-width: var(--content-max);
   margin-left: auto;
   margin-right: auto;
@@ -352,21 +357,169 @@
 .bar {
   border: none;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   display: flex;
   align-items: center;
   gap: var(--space-8);
   padding: var(--space-8);
   position: relative;
   /* Navbar-specific: a heavier 20px frost (overrides `.glass`'s 12px md blur). */
-  -webkit-backdrop-filter: blur(20px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(20px) saturate(var(--glass-saturate));
+  /* No saturation boost (Simon, option C). In light mode (rule further
+     down) brightness + contrast below 1 squeeze what's behind toward a mid tone: a white page darkens most,
+     dark photo areas barely move, so the white ink keeps contrast on any
+     content (Simon, 2026-12-02). Static: never animate backdrop-filter. */
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  /* No drop shadow and no top sheen, like Apple's nav (Simon, 2026-12-01):
+     overrides .glass, so only the Apple tint shows. */
+  box-shadow: none;
+  background-image: none;
+}
+
+/* Light mode: white ink on the bar, on every page (Simon, 2026-12-02; he
+   chose this knowing it fades over the white page). Only the bar's own ink
+   tokens change; the dropdown is a sibling and keeps dark text. */
+/* Lines inside the bar (the divider before the theme switch, the switch's
+   outline) use the same white as the bar's rim in each mode, instead of the
+   global --glass-border (which is black at 8% in light mode) (Simon,
+   2026-12-02). Light rim runs 8-32% white; dark 3-10%. */
+.bar {
+  --glass-border: var(--transparent-light-16);
+}
+
+:global(html.dark) .bar {
+  --glass-border: var(--transparent-light-8);
+}
+
+/* Glass rim (Simon, 2026-12-02): a 1px edge drawn as a gradient, brightest
+   along the top like light catching the glass, quieter on the sides, a soft
+   return at the bottom. The mask cuts the middle out so only the 1px ring
+   shows. Not a border: it never changes on hover and adds no size. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* Same corner curve as the bar. */
+  corner-shape: inherit;
+  padding: 1px;
+  /* Light mode: a soft light rim, quieter than the first white one
+     (Simon, 2026-12-02: the dark-tint rim read too dark). Dark mode
+     overrides below. */
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.32),
+    rgb(255 255 255 / 0.08) 45%,
+    rgb(255 255 255 / 0.16)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Theme switch: the selected thumb is see-through glass like the bar
+   (white at 20%, both modes) instead of a solid disc (Simon, 2026-12-02),
+   so the selected icon stays white. The thumb's colour comes from a
+   cascade-layer !important utility, so the token is reset on the thumb
+   itself rather than overriding background-color. */
+.bar [role="group"] > span[aria-hidden="true"] {
+  --surface-color-primary: rgb(255 255 255 / 0.2);
+  box-shadow: none;
+}
+
+/* Dark-mode tuning on top of the shared light/dark values (Simon,
+   2026-12-02: rim too clear and the bar too grey over the dark page, but
+   good over images):
+   - a quieter rim (10/3/5% white, toned down again from 18/4/8);
+   - brightness only, no contrast(0.7): contrast pulled the near-black page
+     up to a grey, while brightness(0.75) leaves it near-black (10 → 8) and
+     still dims bright images behind the white ink (white 255 → 191). */
+/* Over the hero photo in light mode: plain 20px blur, no tone filter. The
+   brightness + contrast squeeze greyed the photo behind the bar (Simon,
+   2026-12-02: "a bit too grey on the hero"); it is only needed over light
+   pages, where it stays. */
+:global(html:not(.dark)) .wrapper[data-over-media] .bar {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+:global(html:not(.dark)) .wrapper[data-over-media] .panelCard {
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+
+/* Dark mode away from the hero: a lighter grey tint instead of near-black,
+   so the bar lifts off the black page (Simon, 2026-12-02: "almost black on
+   black"). Over #0a0a0a (dimmed to ~#080808 by the filter) it lands near
+   #1c1c1e, Apple's raised dark surface; over bright images it stays about
+   as dark as before (white text about 3.4:1). */
+:global(html.dark) .wrapper:not([data-over-media]) .bar,
+:global(html.dark) .wrapper:not([data-over-media]) .panelCard {
+  background-color: var(--glass-nav-dark) !important;
+}
+
+:global(html.dark) .bar::before {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.1),
+    rgb(255 255 255 / 0.03) 45%,
+    rgb(255 255 255 / 0.05)
+  );
+}
+
+:global(html.dark) .bar {
+  -webkit-backdrop-filter: blur(20px) brightness(0.75);
+  backdrop-filter: blur(20px) brightness(0.75);
+}
+
+:global(html.dark) .panelCard {
+  -webkit-backdrop-filter: blur(40px) brightness(0.75);
+  backdrop-filter: blur(40px) brightness(0.75);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+/* Tone the backdrop (see the .bar comment), in both modes. */
+.bar {
+  -webkit-backdrop-filter: blur(20px) brightness(0.9) contrast(0.7);
+  backdrop-filter: blur(20px) brightness(0.9) contrast(0.7);
+}
+
+/* Away from the hero photo (both modes): over a plain white page the 20% tint
+   gave white text about 1.6:1 contrast; 60% (4.6:1, AA) read too dark, so
+   it is 30% (about 2:1) over white (Simon, 2026-12-02: stronger tint only over white areas). Over the
+   hero ([data-over-media] on the wrapper) the light 20% glass stays. The
+   tint fades between the two; backdrop-filter is never animated. */
+.bar,
+.panelCard {
+  transition: background-color 300ms var(--ease-standard);
+}
+
+.wrapper:not([data-over-media]) .bar,
+.wrapper:not([data-over-media]) .panelCard {
+  /* 60% read too dark over white, then 40%; Simon chose 30%: about 2:1
+     for the white text over white, below AA (4.5:1), like seed.com. */
+  background-color: var(--glass-nav) !important;
+}
+
+.bar {
+  /* Apple's dark tint at 20% behind the white ink, both modes (Simon,
+     2026-12-02), instead of --glass-bg. */
+  background-color: var(--glass-nav-hero);
+  --text-color-primary: var(--text-on-media);
+  /* The bar's quiet text ("Product Designer", unselected menu links,
+     location + time, unselected theme icon) is tertiary, 48% white, like
+     everything else on the site (Simon, 2026-12-02: primary + tertiary). */
+  --text-color-secondary: var(--transparent-light-64);
+  /* White in both themes, at the standard dark-mode steps (64/48/32%). */
+  --text-color-tertiary: var(--transparent-light-48);
+  --text-color-quaternary: var(--transparent-light-32);
 }
 
 /* Left — brand */
 .brand {
   border-radius: var(--radius-pill);
-  corner-shape: round;
   padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
   display: flex;
   align-items: center;
@@ -386,33 +539,36 @@
   width: var(--space-36);
   height: var(--space-36);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   overflow: hidden;
   flex-shrink: 0;
 }
 
 .brandText {
-  display: none;
+  /* Shown on phones too (Simon, 2026-12-02); hidden only on tablets, where
+     the nav links need the room. */
+  display: flex;
   flex-direction: column;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .brandText {
-    display: flex;
+    display: none;
   }
 }
 
 .brandName {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 18px;
-  letter-spacing: var(--tracking-14-tight);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
 }
 
 .brandRole {
+  /* 12px under the 14px name (Simon, 2026-11-30). */
   font-size: var(--text-xs);
-  line-height: 16px;
-  letter-spacing: var(--tracking-12-tight);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-12);
+  letter-spacing: var(--tracking-12);
 }
 
 /* Center — nav triggers */
@@ -434,7 +590,7 @@
 
 .trigger {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
   padding: var(--space-8) var(--space-16);
   white-space: nowrap;
   /* Text-only trigger — no background pill or border; the label colour shifts
@@ -458,12 +614,19 @@
   overflow: hidden;
   white-space: nowrap;
   vertical-align: bottom;
+  /* Give the 4px padding below back, so the layout height is unchanged. */
+  margin-block: -4px;
 }
 .rollText {
   display: block;
-  /* Control type (see `.type-ui-14`); the leading is also the roll's travel. */
+  /* Control type (see `.type-ui-14`). Each copy gets 4px above and below:
+     with only the 14px line, the "j" of Projects (anything below the line)
+     still peeked into the window after rolling up, as slivers just above
+     the new word (Simon, 2026-12-02). The travel is now 22px, so the
+     outgoing copy clears the window completely. */
   line-height: 14px;
-  letter-spacing: var(--tracking-14-snug);
+  padding-block: 4px;
+  letter-spacing: var(--tracking-14);
   transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
@@ -500,7 +663,9 @@
   align-items: center;
 }
 
-@media (min-width: 1024px) {
+/* From 1152px, not 1024: with Inter (wider than SK Sans) the location's dot
+   ran into the centred "Contact" link at 1024-1100px (2026-12-01). */
+@media (min-width: 1152px) {
   .locationDesktop {
     display: flex;
   }
@@ -513,9 +678,18 @@
   background: var(--glass-border);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1152px) {
   .divider {
     display: block;
+  }
+}
+
+.themeDesktop {
+  display: none;
+}
+@media (min-width: 768px) {
+  .themeDesktop {
+    display: contents;
   }
 }
 
@@ -523,7 +697,6 @@
   width: var(--space-40);
   height: var(--space-40);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -556,15 +729,18 @@
      px `width` inline (clamped to [MIN_PANEL_WIDTH, max-width]). That px value is
      what lets the panel + card GLIDE between menu sizes instead of snapping. */
   width: max-content;
-  max-width: min(92vw, 560px);
+  max-width: none; /* full bar width on desktop, set from JS (2026-12-02) */
   /* `left` + `width` transitions so the panel glides between triggers
      (Projects → Archive → …) AND smoothly resizes between their widths.
      OPEN is the invitation (--dur-quick); CLOSE gets out of the way faster
      (--dur-fast) — see `.panelClosed`. `visibility` must be in the transition
      too: it's a discrete property, so without a lane here it flipped to hidden
      the instant `.panelClosed` applied and the fade-out never rendered at all. */
-  transition: opacity var(--dur-quick) var(--ease-decelerate),
-    visibility 0s linear 0s,
+  /* The fade itself lives on the glass card (.panelCard), not here: an
+     ancestor with opacity < 1 switches off the card's backdrop blur, so the
+     dropdown showed a flat tint during the fade and the blur snapped on at
+     the end, a visible colour jump (Simon, 2026-12-02). */
+  transition: visibility 0s linear 0s,
     left 420ms var(--ease-emphasized), width 420ms var(--ease-emphasized);
 }
 
@@ -575,19 +751,16 @@
 }
 
 .panelOpen {
-  opacity: 1;
   visibility: visible;
 }
 
 .panelClosed {
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
   /* Close: quicker than the open, and `visibility` is held until the fade has
      finished so the panel actually fades instead of vanishing. No `left`/`width`
      glide on the way out — a closed panel repositioning should be instant. */
-  transition: opacity var(--dur-fast) var(--ease-decelerate),
-    visibility 0s linear var(--dur-fast),
+  transition: visibility 0s linear var(--dur-fast),
     left 0s, width 0s;
 }
 
@@ -603,8 +776,11 @@
      stronger panel tint) and same 20px blur — so the bar + dropdown read as one
      continuous glass surface. Overrides `.glass-panel`'s defaults. */
   background-color: var(--glass-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(20px) saturate(var(--glass-saturate));
+  /* 40px, double the bar's: at a 20% tint, sharp edges in the page behind
+     (a photo's top edge) showed through 20px as a horizontal line
+     (Simon, 2026-12-02). No saturation boost. */
+  -webkit-backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
+  backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
   /* Fill the (JS-measured, animating) panel width so the frosted card glides
      smoothly between menu sizes instead of snapping — see `.panel`. */
   width: 100%;
@@ -616,6 +792,30 @@
   max-height: 70vh;
   overflow-x: hidden;
   overflow-y: auto;
+  /* No drop shadow and no top sheen, like Apple's menus (Simon, 2026-12-01):
+     overrides .glass-panel. The rim (2026-12-02, to match the bar) is drawn
+     with inset shadows, not the bar's ::before ring: this card scrolls, and
+     inset shadows stay on the edge while a ::before would scroll away.
+     A brighter 1px line on top plus a faint ring all round. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  background-image: none;
+}
+
+/* Both modes: the same dark 20% tint and white ink as the bar, and the
+   bar's rim strength (Simon, 2026-12-02: "match the nav bar"). */
+.panelCard {
+  background-color: var(--glass-nav-hero);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  --text-color-primary: var(--text-on-media);
+  /* White in both themes, at the standard dark-mode steps (Simon,
+     2026-12-02): secondary 64%, tertiary 48%, quaternary 32%. Was 80/64. */
+  --text-color-secondary: var(--transparent-light-64);
+  --text-color-tertiary: var(--transparent-light-48);
+  --text-color-quaternary: var(--transparent-light-32);
 }
 
 /* ── Dropdown content reveal ────────────────────────────────────────
@@ -771,14 +971,36 @@
 .mobileMenu {
   position: fixed;
   top: 84px;
-  left: var(--space-16);
-  right: var(--space-16);
+  left: var(--page-gutter);
+  right: var(--page-gutter);
   z-index: 40;
-  border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  /* Same glass as the desktop dropdown (Simon, 2026-12-02): the nav's tint
+     (30%, as away from the hero), 40px blur with the backdrop toned, the
+     inset rim, the bar's 30px corner, white ink at the standard steps. */
+  border-radius: calc(var(--header-bar) / 2);
+  padding: var(--space-16);
+  background-color: var(--glass-nav) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
+  backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1) !important;
+  --text-color-primary: var(--text-on-media);
+  --text-color-secondary: var(--transparent-light-64);
+  --text-color-tertiary: var(--transparent-light-48);
+  --text-color-quaternary: var(--transparent-light-32);
   /* Scroll if expanded accordions exceed the viewport. */
   max-height: calc(100vh - 84px - var(--space-16));
   overflow-y: auto;
+}
+:global(html.dark) .mobileMenu {
+  background-color: var(--glass-nav-dark) !important;
+  -webkit-backdrop-filter: blur(40px) brightness(0.75);
+  backdrop-filter: blur(40px) brightness(0.75);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04) !important;
 }
 
 @media (min-width: 768px) {
@@ -793,9 +1015,11 @@
 }
 
 .mobileItem {
-  border-radius: var(--radius-xl);
+  /* Concentric with the menu's 30px corner inside its 16px padding. */
+  border-radius: calc(var(--header-bar) / 2 - var(--space-16));
   padding: var(--space-12) var(--space-16);
   font-size: var(--text-base);
+  font-weight: var(--weight-book);
 }
 
 /* ── Mobile accordion (reveals each page's dropdown cards) ───────── */
@@ -811,6 +1035,7 @@
   width: 100%;
   font: inherit;
   font-size: var(--text-base);
+  font-weight: var(--weight-book);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -862,4 +1087,259 @@
   .mobileLocation {
     display: none;
   }
+}
+
+
+/* ── Full-width desktop menus (Simon, 2026-12-02) ───────────────────
+   The panel spans the whole nav bar, so each menu lays out wide with larger
+   imagery and 16px type. Scoped to .panelCard: the phone menu reuses the
+   same bodies inside .mobilePanelBody and keeps its compact list. */
+.panelCard {
+  padding: var(--space-24);
+  /* Same corner as the nav bar (Simon, 2026-12-02): the bar is a 60px pill,
+     so its corners are a 30px curve. A full pill here would curve the
+     whole tall card's sides. */
+  border-radius: calc(var(--header-bar) / 2);
+}
+
+.panelCard .menuContent {
+  width: auto;
+  min-width: 0;
+}
+
+/* Tall menus (Archive) run down to the window's bottom edge, leaving the same
+   20px gap there as above the nav bar (Simon, 2026-12-02); the rows scroll
+   inside. The card starts at inset + bar + the panel's 10px top padding. */
+.panelCard {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2 * var(--header-inset) - var(--header-bar) - 10px);
+  /* JS sets an explicit px height on open and on every menu switch; this
+     glides it (grow open from the bar, morph between menus). The card clips
+     while it grows; long lists scroll in their own area. */
+  overflow: hidden;
+  /* Open fade (moved here from .panel, see there). */
+  transition: opacity var(--dur-quick) var(--ease-decelerate),
+    background-color 300ms var(--ease-standard),
+    height 420ms var(--ease-emphasized);
+}
+/* Close: fade out quicker than the open. */
+.panelClosed .panelCard {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-decelerate),
+    background-color 300ms var(--ease-standard),
+    height 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panelCard { transition: none; }
+}
+.panelCard .menuContent {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* On short screens (a phone turned sideways, 200% zoom) a menu taller
+     than the capped card scrolls inside it instead of being cut off, so
+     every link stays reachable. Scrollbar hidden: it would flash while the
+     height animates; wheel, touch and keyboard focus still scroll. */
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.panelCard .menuContent::-webkit-scrollbar { display: none; }
+.panelCard .workGridScroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  /* At most 3 rows tall (Simon, 2026-12-02): a row is the 90px thumb plus
+     8px padding top and bottom, 8px between rows. */
+  max-height: calc(3 * (90px + 2 * var(--space-8)) + 2 * var(--space-8));
+}
+
+/* Scroll cues on the Archive list (Simon, 2026-12-02): instead of hard
+   cuts, the list fades out softly at the bottom while there is more below,
+   and at the top once you have scrolled (up to 72px, eased curve down to 10%,
+   under a light blur). Sized from the list's own scroll position. */
+.panelCard .workGridScroll {
+  -webkit-mask-image: linear-gradient(to bottom,
+    rgb(0 0 0 / 0.1) 0%,
+    rgb(0 0 0 / 0.17) calc(var(--less-fade) * 0.125),
+    rgb(0 0 0 / 0.3) calc(var(--less-fade) * 0.25),
+    rgb(0 0 0 / 0.45) calc(var(--less-fade) * 0.375),
+    rgb(0 0 0 / 0.62) calc(var(--less-fade) * 0.5),
+    rgb(0 0 0 / 0.78) calc(var(--less-fade) * 0.625),
+    rgb(0 0 0 / 0.9) calc(var(--less-fade) * 0.75),
+    rgb(0 0 0 / 0.97) calc(var(--less-fade) * 0.875),
+    #000 calc(var(--less-fade) * 1),
+    #000 calc(100% - var(--more-fade) * 1),
+    rgb(0 0 0 / 0.97) calc(100% - var(--more-fade) * 0.875),
+    rgb(0 0 0 / 0.9) calc(100% - var(--more-fade) * 0.75),
+    rgb(0 0 0 / 0.78) calc(100% - var(--more-fade) * 0.625),
+    rgb(0 0 0 / 0.62) calc(100% - var(--more-fade) * 0.5),
+    rgb(0 0 0 / 0.45) calc(100% - var(--more-fade) * 0.375),
+    rgb(0 0 0 / 0.3) calc(100% - var(--more-fade) * 0.25),
+    rgb(0 0 0 / 0.17) calc(100% - var(--more-fade) * 0.125),
+    rgb(0 0 0 / 0.1) 100%);
+  mask-image: linear-gradient(to bottom,
+    rgb(0 0 0 / 0.1) 0%,
+    rgb(0 0 0 / 0.17) calc(var(--less-fade) * 0.125),
+    rgb(0 0 0 / 0.3) calc(var(--less-fade) * 0.25),
+    rgb(0 0 0 / 0.45) calc(var(--less-fade) * 0.375),
+    rgb(0 0 0 / 0.62) calc(var(--less-fade) * 0.5),
+    rgb(0 0 0 / 0.78) calc(var(--less-fade) * 0.625),
+    rgb(0 0 0 / 0.9) calc(var(--less-fade) * 0.75),
+    rgb(0 0 0 / 0.97) calc(var(--less-fade) * 0.875),
+    #000 calc(var(--less-fade) * 1),
+    #000 calc(100% - var(--more-fade) * 1),
+    rgb(0 0 0 / 0.97) calc(100% - var(--more-fade) * 0.875),
+    rgb(0 0 0 / 0.9) calc(100% - var(--more-fade) * 0.75),
+    rgb(0 0 0 / 0.78) calc(100% - var(--more-fade) * 0.625),
+    rgb(0 0 0 / 0.62) calc(100% - var(--more-fade) * 0.5),
+    rgb(0 0 0 / 0.45) calc(100% - var(--more-fade) * 0.375),
+    rgb(0 0 0 / 0.3) calc(100% - var(--more-fade) * 0.25),
+    rgb(0 0 0 / 0.17) calc(100% - var(--more-fade) * 0.125),
+    rgb(0 0 0 / 0.1) 100%);
+  /* --less-fade / --more-fade are set from the list's scroll position in
+     Header.jsx (fadeByScroll): 0-72px, growing with the distance to each edge. */
+  --less-fade: 0px;
+  --more-fade: 72px;
+}
+/* The blur: strips pinned to the top and bottom of the list, easing in
+   toward the edge. */
+.panelCard .workGridScroll::before,
+.panelCard .workGridScroll::after {
+  content: "";
+  position: sticky;
+  grid-column: 1 / -1;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.panelCard .workGridScroll::before {
+  top: 0;
+  height: var(--less-fade);
+  margin-bottom: calc(-1 * var(--less-fade) - var(--space-8));
+  -webkit-mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.45) 60%, #000);
+  mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.45) 60%, #000);
+}
+.panelCard .workGridScroll::after {
+  bottom: 0;
+  height: var(--more-fade);
+  margin-top: calc(-1 * var(--more-fade) - var(--space-8));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.45) 60%, #000);
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.45) 60%, #000);
+}
+
+
+/* Old-size content inside the wide card (Simon, 2026-12-02: "use the old
+   size of the content"): rows keep their 92x60 thumb + 14px text, in two
+   columns across the full width (picked from 10 layouts, 2026-12-02). */
+.panelCard .workGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 32px between the columns (Simon, 2026-12-02: was 8). */
+  gap: var(--space-8) var(--space-32);
+}
+
+
+
+/* Row hover fill (Simon, 2026-12-02): first the card's 30px, then "something
+   smaller"; then more room around the item (padding 8 → 16), so the corner is
+   24px, concentric with the 8px thumb inside the 16px padding. */
+.panelCard .workRow {
+  padding: var(--space-8); /* Simon, 2026-12-02: 8, 16, 20, 16, back to 8 */
+  /* 20px: the 12px thumb + the 8px padding, concentric with the thumb, and
+     under the nav's 30px max corner (bar and dropdown). */
+  border-radius: calc(var(--radius-md) + var(--radius-sm) + var(--space-8)); /* 20px */
+}
+/* Seed-style "View all" link (Simon, 2026-12-02): bottom right, white
+   16px text underlined 4px below, arrow outside the underline that eases
+   2px right on hover. */
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--text-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
+}
+.seeAllText {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.seeAllArrow {
+  transition: translate var(--dur-fast) var(--ease-standard);
+}
+.seeAll:hover .seeAllArrow,
+.seeAll:focus-visible .seeAllArrow {
+  translate: 2px 0;
+}
+.panelCard .menuFooterSingle,
+.panelCard .menuFooter:has(.seeAll) {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: var(--space-8);
+}
+
+/* The footer link's text lines up with the thumbs' left edge (32px in). */
+.panelCard .menuFooter,
+.panelCard .menuFooterSingle {
+  padding-left: var(--space-8);
+}
+/* Its thumbnail a step rounder too (Simon, 2026-12-02): 8px (was 4). */
+.panelCard .workRow .thumb {
+  /* 12px (Simon, 2026-12-02; was 4, 8, 12, 10). No 12px token: md + sm. */
+  border-radius: calc(var(--radius-md) + var(--radius-sm)); /* 12px */
+}
+
+/* Bigger rows (Simon, 2026-12-02: "larger text and images"): 16px text
+   (was 14) and a 138x90 thumb (was 92x60, same shape, 1.5x). */
+.panelCard .workRow .thumb {
+  width: 138px;
+  height: 90px;
+}
+.panelCard .workRow {
+  gap: var(--space-16);
+}
+.panelCard .workTitle,
+.panelCard .workSubtitle {
+  font-size: var(--text-base);
+  line-height: var(--leading-16);
+}
+
+/* About: header on the left, links in three columns. Contact: two columns. */
+.panelCard .menuContent:has(.aboutHeader) {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  column-gap: var(--space-24);
+  align-items: start;
+}
+.panelCard .aboutHeader { grid-row: 1 / span 2; }
+.panelCard .aboutList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-top: 0;
+  border-top: 0;
+}
+.panelCard .contactList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Same column gap as the project rows (Simon, 2026-12-02). */
+  gap: var(--space-8) var(--space-32);
+}
+
+/* Contact rows get the same hover as the project rows (Simon, 2026-12-02).
+   .contactItem's `background: none` (the button reset) was beating the
+   global .glass-item hover fill, so there was none. 8px padding and a 16px
+   corner: concentric with the 8px icon tile inside (8 + 8). */
+.panelCard .contactItem {
+  padding: var(--space-8);
+  border-radius: calc(var(--radius-md) + var(--space-8)); /* 16px */
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.panelCard .contactItem:hover {
+  background-color: var(--glass-item-hover);
+}
+.panelCard .contactItem:focus-visible {
+  background-color: var(--glass-item-active);
 }

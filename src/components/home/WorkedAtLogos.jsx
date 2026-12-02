@@ -28,6 +28,25 @@ export function LenusLogo({ className = '' }) {
   )
 }
 
+// LenusMark — just the Lenus symbol: the two icon paths cut from LenusLogo
+// above (same art, own viewBox). The full lockup is ~5:1, which shrinks to an
+// unreadable sliver inside a small tile; the symbol reads at any size.
+export function LenusMark({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 74 84"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M21.0393 63L0 84V27.9991C0 23.3348 1.78009 19.2285 4.67569 16.333L21.0261 0L21.0393 63Z" />
+      <path d="M73.6296 42H42.0759L21.0366 63H45.5623C49.6129 62.9763 54.3809 61.1838 57.2502 58.333L73.6296 42Z" />
+    </svg>
+  )
+}
+
 export function AdtractionLogo({ className = '' }) {
   // Monochrome: the icon circle uses an even-odd fill, so the "a" swoosh is a
   // transparent knockout — we drop the original white inner shapes and render

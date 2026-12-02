@@ -65,15 +65,14 @@
   z-index: 1;
   padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-pill);
-  corner-shape: round;
   background-color: var(--transparent-dark-40);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--text-on-media);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-xs); /* 12px, as before the type rebuild (Simon, 2026-11-30) */
+  font-weight: var(--weight-book);
   line-height: 12px;
-  letter-spacing: var(--tracking-12-base);
+  letter-spacing: var(--tracking-12);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -210,7 +209,6 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   z-index: 3;
 }
 
@@ -232,14 +230,13 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-pill);
-  corner-shape: round;
   z-index: 3;
 }
 
 /* Counter below the image */
 .counter {
   margin: 0;
-  color: var(--text-color-secondary);
+  color: var(--text-color-tertiary);
   text-align: center;
 }
 

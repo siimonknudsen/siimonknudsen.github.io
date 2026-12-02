@@ -15,7 +15,9 @@ import styles from './WordReveal.module.css'
  *   on mount. Defaults to false, which preserves the original mount behavior.
  * segments — alternative to `text`: [{ text, className }] runs, so parts of
  *   one headline can carry different inks (the tonal-emphasis device) while
- *   the whole line still reveals as a single word cascade.
+ *   the whole line still reveals as a single word cascade. A segment may be
+ *   `{ node }` instead of `{ text }`: an inline element (e.g. a LogoTile) that
+ *   joins the cascade as one "word".
  */
 // Comp is rendered as <Comp> below; ESLint can't see JSX usage without
 // react/jsx-uses-vars, so the destructured rename reads as unused.
@@ -25,9 +27,11 @@ function WordReveal({ as: Comp = 'span', text, segments, className = '', stepMs 
   const { ref, isVisible } = useReveal()
   const runs = segments
     ? segments.flatMap((seg) =>
-        String(seg.text)
-          .split(' ')
-          .map((word) => ({ word, className: seg.className })),
+        seg.node
+          ? [{ word: seg.node, className: seg.className }]
+          : String(seg.text)
+              .split(' ')
+              .map((word) => ({ word, className: seg.className })),
       )
     : String(text)
         .split(' ')
@@ -40,7 +44,7 @@ function WordReveal({ as: Comp = 'span', text, segments, className = '', stepMs 
   return (
     <Comp className={className} ref={whenInView ? ref : undefined} {...props}>
       {runs.map(({ word, className: runClass }, i) => (
-        <span key={`${word}-${i}`} className={runClass ? `${styles.word} ${runClass}` : styles.word}>
+        <span key={i} className={runClass ? `${styles.word} ${runClass}` : styles.word}>
           <span
             className={
               reduced

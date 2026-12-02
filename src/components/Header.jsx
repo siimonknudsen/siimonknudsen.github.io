@@ -58,7 +58,7 @@ function ProjectThumb({ id, alt, noMedia = false }) {
 
 function MenuLabel({ children }) {
   return (
-    <div className={`text-color-secondary ${styles.menuLabel}`}>
+    <div className={`text-color-tertiary ${styles.menuLabel}`}>
       {children}
     </div>
   )
@@ -76,13 +76,25 @@ function WorkRow({ id, title, subtitle, onNavigate, noMedia }) {
         <span className={`text-color-primary ${styles.workTitle}`}>
           {title}
         </span>
-        <span className={`text-color-secondary ${styles.workSubtitle}`}>{subtitle}</span>
+        <span className={`text-color-tertiary ${styles.workSubtitle}`}>{subtitle}</span>
       </span>
       <span className={styles.workChevron} aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m9 6 6 6-6 6" />
         </svg>
       </span>
+    </Link>
+  )
+}
+
+/* "View all" link at the foot of the Projects / Archive dropdowns, styled
+   like seed.com's "Shop All Products": plain white text with an underline,
+   the arrow outside it, at the bottom right (Simon, 2026-12-02). */
+function SeeAllLink({ to, onClick, children }) {
+  return (
+    <Link to={to} onClick={onClick} className={`text-color-primary ${styles.seeAll}`}>
+      <span className={styles.seeAllText}>{children}</span>
+      <span className={styles.seeAllArrow} aria-hidden="true">→</span>
     </Link>
   )
 }
@@ -112,55 +124,60 @@ function ProjectsMenu({ onNavigate }) {
             key={p.id}
             id={p.id}
             title={p.title}
-            subtitle={p.tags.slice(0, 2).join(' · ')}
+            subtitle={p.summary ?? p.description}
             onNavigate={onNavigate}
           />
         ))}
       </div>
       <div className={`border-t border-glass ${styles.menuFooterSingle}`}>
-        <Button
-          as={Link}
-          to="/"
-          onClick={onNavigate}
-          variant="ghost"
-          size="sm"
-          iconRight={<span aria-hidden="true">→</span>}
-          className={styles.footerCta}
-        >
-          View all projects
-        </Button>
+        <SeeAllLink to="/" onClick={onNavigate}>View all projects</SeeAllLink>
       </div>
     </>
   )
 }
 
+/* Scroll cues for the Archive list: each edge's fade is as tall as the
+   distance left to scroll that way, up to 120px (CSS reads the two vars). */
+const FADE_MAX = 72 // shorter than before (120) now the list is only 3 rows tall
+function fadeByScroll(el) {
+  if (!el) return
+  const below = el.scrollHeight - el.clientHeight - el.scrollTop
+  el.style.setProperty('--less-fade', `${Math.min(Math.max(el.scrollTop, 0), FADE_MAX)}px`)
+  el.style.setProperty('--more-fade', `${Math.min(Math.max(below, 0), FADE_MAX)}px`)
+}
+
+// Re-measure when the list resizes too (it grows with the card's open
+// animation and with the window), not only on scroll. React 19 ref cleanup.
+function watchFades(el) {
+  if (!el) return
+  fadeByScroll(el)
+  const ro = new ResizeObserver(() => fadeByScroll(el))
+  ro.observe(el)
+  if (el.firstElementChild) ro.observe(el.firstElementChild)
+  return () => ro.disconnect()
+}
+
 function ArchiveMenu({ onNavigate }) {
   return (
     <>
-      <div className={`${styles.workGrid} ${styles.workGridScroll}`}>
+      <div
+        className={`${styles.workGrid} ${styles.workGridScroll}`}
+        ref={watchFades}
+        onScroll={(e) => fadeByScroll(e.currentTarget)}
+      >
         {allArchiveProjects.map((p) => (
           <WorkRow
             key={p.id}
             id={p.id}
             title={p.title}
-            subtitle={p.tags.slice(0, 2).join(' · ')}
+            subtitle={p.summary ?? p.description}
             onNavigate={onNavigate}
             noMedia={p.noMedia}
           />
         ))}
       </div>
       <div className={`border-t border-glass ${styles.menuFooter}`}>
-        <Button
-          as={Link}
-          to="/archive"
-          onClick={onNavigate}
-          variant="ghost"
-          size="sm"
-          iconRight={<span aria-hidden="true">→</span>}
-          className={styles.footerCta}
-        >
-          View full archive
-        </Button>
+        <SeeAllLink to="/archive" onClick={onNavigate}>View full archive</SeeAllLink>
       </div>
     </>
   )
@@ -180,7 +197,7 @@ function AboutMenu({ onNavigate }) {
         </span>
         <span className={styles.aboutName}>
           <span className={`text-color-primary ${styles.aboutNameTitle}`}>Simon Knudsen</span>
-          <span className={`text-color-secondary ${styles.aboutNameSub}`}>
+          <span className={`text-color-tertiary ${styles.aboutNameSub}`}>
             Product Designer
           </span>
         </span>
@@ -239,12 +256,8 @@ function ContactMenu({ onNavigate, active }) {
   })
   return (
     <>
-      <div className={styles.contactHead}>
-        <div className={`text-color-primary ${styles.contactTitle}`}>
-          Contact me
-        </div>
-      </div>
-      <div className={`border-t border-glass ${styles.contactList}`}>
+      {/* No "Contact me" header (Simon, 2026-12-02): the rows say it. */}
+      <div className={styles.contactList}>
         <a
           href="mailto:simonoverlund@hotmail.com"
           onClick={onNavigate}
@@ -258,7 +271,7 @@ function ContactMenu({ onNavigate, active }) {
           </span>
           <span className={styles.contactMeta}>
             <span className={`text-color-primary ${styles.contactMetaTitle}`}>Email me</span>
-            <span className={`text-color-secondary ${styles.contactMetaSub}`}>
+            <span className={`text-color-tertiary ${styles.contactMetaSub}`}>
               simonoverlund@hotmail.com
             </span>
           </span>
@@ -277,13 +290,13 @@ function ContactMenu({ onNavigate, active }) {
           </span>
           <span className={styles.contactMeta}>
             <span className={`text-color-primary ${styles.contactMetaTitle}`}>LinkedIn</span>
-            <span className={`text-color-secondary ${styles.contactMetaSub}`}>
+            <span className={`text-color-tertiary ${styles.contactMetaSub}`}>
               in/simon-knudsen
             </span>
           </span>
         </a>
       </div>
-      <div className={`border-t border-glass text-color-secondary ${styles.contactStatus}`}>
+      <div className={`border-t border-glass text-color-tertiary ${styles.contactStatus}`}>
         <span className={styles.statusDot} />
         Aarhus, Denmark · {time}
       </div>
@@ -310,6 +323,35 @@ function Header() {
   const [panelLeft, setPanelLeft] = useState(0)
 
   const wrapperRef = useRef(null)
+
+  // Is the bar over the hero photo ([data-nav-media])? There the light 20%
+  // glass looks good; over a plain white page its white text lacks contrast,
+  // so light mode uses a stronger tint everywhere else (Simon, 2026-12-02).
+  // The hero announces itself with a 'nav-media' event (it mounts later).
+  const barRef = useRef(null)
+  const [overMedia, setOverMedia] = useState(false)
+  useEffect(() => {
+    const check = () => {
+      const media = document.querySelector('[data-nav-media]')
+      const bar = barRef.current
+      if (!media || !bar) return setOverMedia(false)
+      // Switch where the clear photo ends (the top of the hero's bottom fade),
+      // not halfway through the fade (Simon, 2026-12-02).
+      const fade = parseFloat(getComputedStyle(media).getPropertyValue('--fade-h')) || 0
+      setOverMedia(media.getBoundingClientRect().bottom - fade > bar.getBoundingClientRect().bottom)
+    }
+    const first = setTimeout(check, 0)
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    window.addEventListener('nav-media', check)
+    return () => {
+      clearTimeout(first)
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+      window.removeEventListener('nav-media', check)
+    }
+  }, [location.pathname])
+
   const triggerRefs = useRef({})
   const closeTimer = useRef(null)
   // Measures the (content-sized) panel so we can clamp it on-screen after open.
@@ -325,38 +367,9 @@ function Header() {
     setMobileOpen(null)
   }
 
-  // Position the (shared) panel under its trigger, clamped on-screen. Returns the
-  // panel's LEFT EDGE (centred on the trigger) — NOT a centre point — because the
-  // panel can't use `transform: translateX(-50%)` to self-centre (a transform on
-  // the wrapper would kill `backdrop-filter` on the glass panelCard inside). The
-  // panel sizes to its content, so we measure its rendered width via panelRef.
-  const positionFor = (key, widthOverride) => {
-    const wrap = wrapperRef.current
-    const trig = triggerRefs.current[key]
-    if (!wrap || !trig) return null
-    const wb = wrap.getBoundingClientRect()
-    const tb = trig.getBoundingClientRect()
-    const center = tb.left - wb.left + tb.width / 2
-    const w =
-      widthOverride != null
-        ? widthOverride
-        : panelRef.current
-          ? panelRef.current.offsetWidth
-          : 0
-    // Pre-measure: approximate the left edge (re-clamped once width is known).
-    if (!w) return Math.round(center)
-    const pad = 8
-    const left = center - w / 2
-    const max = wb.width - w - pad
-    // When the wrapper is narrower than the panel, centre it as best as possible.
-    if (pad > max) return Math.round((wb.width - w) / 2)
-    return Math.round(Math.max(Math.min(left, max), pad))
-  }
-
   const openMenu = (key) => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
-    const left = positionFor(key)
-    if (left != null) setPanelLeft(left)
+    setPanelLeft(0) // full-width panel, always from the bar's left edge
     setMenuKey(key)
     setOpen(true)
   }
@@ -389,23 +402,50 @@ function Header() {
     const content = menuContentRef.current
     const card = panelCardRef.current
     if (!open || !menuKey || !panel || !content || !card) return
-    const cs = getComputedStyle(card)
-    const chrome =
-      parseFloat(cs.paddingLeft) +
-      parseFloat(cs.paddingRight) +
-      parseFloat(cs.borderLeftWidth) +
-      parseFloat(cs.borderRightWidth)
-    const natural = content.offsetWidth + chrome
-    const maxPx = Math.min(window.innerWidth * 0.92, 560)
-    const target = Math.round(
-      Math.min(Math.max(natural, MIN_PANEL_WIDTH), maxPx)
-    )
+    // Full width of the nav bar on desktop (Simon, 2026-12-02): every menu
+    // spans the bar from its left edge (left is set to 0 in openMenu), so the
+    // content can use larger imagery and type.
+    const target = wrapperRef.current ? wrapperRef.current.offsetWidth : MIN_PANEL_WIDTH
     panel.style.width = `${target}px`
-    const left = positionFor(menuKey, target)
-    // Intentional pre-paint re-clamp using the real measured width. useLayoutEffect
-    // runs before paint, so neither the width write nor this flashes.
-    if (left != null) setPanelLeft(left)
+    // Height morph (Simon, 2026-12-02): the card grows open from the bar and
+    // glides between menu heights. Measure the new menu's natural height
+    // (auto, still capped by the card's max-height), put the old height back,
+    // then set the new px so the CSS height transition runs old → new. All
+    // before paint, so the auto measure never shows.
+    // Start from the card's current height while any of it still shows (a
+    // menu switch, or a re-hover mid-close), from 0 on a fresh open.
+    const visible = parseFloat(getComputedStyle(card).opacity) > 0.01
+    const from = visible ? card.offsetHeight : 0
+    card.style.height = 'auto'
+    const to = card.offsetHeight
+    card.style.height = `${from}px`
+    void card.offsetHeight
+    card.style.height = `${to}px`
   }, [open, menuKey])
+
+  // Keep the card's px height in step when the menu content itself changes
+  // size after opening (a web-font swap re-wrapping lines, images settling).
+  useEffect(() => {
+    const content = menuContentRef.current
+    const card = panelCardRef.current
+    if (!open || !content || !card) return
+    // Read the content's full height (scrollHeight) instead of toggling the
+    // card to auto, so a resize seen mid-animation never restarts the morph:
+    // while the card animates, the content's full height doesn't change.
+    const ro = new ResizeObserver(() => {
+      const cs = getComputedStyle(card)
+      const max = parseFloat(cs.maxHeight) || Infinity
+      const natural = content.scrollHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      const next = Math.min(max, natural)
+      if (Math.abs(next - parseFloat(card.style.height || '0')) > 1) {
+        card.style.height = `${next}px`
+      }
+    })
+    if (content.firstElementChild) ro.observe(content.firstElementChild)
+    ro.observe(content)
+    return () => ro.disconnect()
+  }, [open, menuKey])
+
 
   // Keep the panel anchored if the window resizes while open. rAF-coalesced:
   // resize fires in bursts (window drags, iOS URL-bar collapse mid-scroll),
@@ -416,8 +456,14 @@ function Header() {
       if (!open || !menuKey) return
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
-        const left = positionFor(menuKey)
-        if (left != null) setPanelLeft(left)
+        if (panelRef.current && wrapperRef.current) {
+          panelRef.current.style.width = `${wrapperRef.current.offsetWidth}px`
+        }
+        const card = panelCardRef.current
+        if (card) {
+          card.style.height = 'auto'
+          card.style.height = `${card.offsetHeight}px`
+        }
       })
     }
     window.addEventListener('resize', onResize)
@@ -458,7 +504,7 @@ function Header() {
     `${styles.trigger} ${
       active || isOpen
         ? 'text-color-primary'
-        : 'text-color-secondary hover:text-color-primary'
+        : 'text-color-tertiary hover:text-color-primary'
     }`
 
   const ActiveBody = menuKey ? MENU_BODIES[menuKey] : null
@@ -469,9 +515,9 @@ function Header() {
         className={styles.header}
         onKeyDown={(e) => e.key === 'Escape' && closeNow()}
       >
-        <div ref={wrapperRef} className={styles.wrapper}>
+        <div ref={wrapperRef} className={styles.wrapper} data-over-media={overMedia || undefined}>
           {/* The single glass bar */}
-          <div className={`glass ${styles.bar}`}>
+          <div ref={barRef} className={`glass ${styles.bar}`}>
             {/* Left — brand (links home) */}
             <Link to="/" className={`focus-ring ${styles.brand}`} aria-label="Simon Knudsen — home">
               <span className={`bg-surface-color-tertiary ${styles.brandAvatar}`}>
@@ -486,7 +532,7 @@ function Header() {
                 <span className={`text-color-primary ${styles.brandName}`}>
                   Simon Knudsen
                 </span>
-                <span className={`text-color-secondary ${styles.brandRole}`}>
+                <span className={`text-color-tertiary ${styles.brandRole}`}>
                   Product Designer
                 </span>
               </span>
@@ -542,16 +588,20 @@ function Header() {
             {/* Right — utilities */}
             <div className={styles.utils}>
               <div className={styles.locationDesktop}>
-                <Location />
+                <Location small />
               </div>
               <span
                 className={styles.divider}
                 aria-hidden="true"
               />
-              <ThemeToggle />
+              {/* Light/dark switch: tablet and desktop only (Simon, 2026-12-02);
+                  phones stay in the default dark theme. */}
+              <div className={styles.themeDesktop}>
+                <ThemeToggle />
+              </div>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`glass-item text-color-secondary hover:text-color-primary ${styles.menuButton}`}
+                className={`glass-item text-color-tertiary hover:text-color-primary ${styles.menuButton}`}
                 aria-label="Toggle menu"
                 aria-expanded={isMobileMenuOpen}
               >
@@ -586,7 +636,10 @@ function Header() {
             className={`${styles.panel} ${open ? styles.panelOpen : styles.panelClosed}`}
           >
             <div className={styles.panelInner}>
-              <div ref={panelCardRef} className={`glass-panel ${styles.panelCard}`}>
+              <div
+                ref={panelCardRef}
+                className={`glass-panel ${styles.panelCard}`}
+              >
                 {/* Keyed by menuKey so switching menus cross-fades + re-runs
                     the staggered item reveal. */}
                 {ActiveBody && (
@@ -618,7 +671,7 @@ function Header() {
                       onClick={() => setMobileOpen(expanded ? null : item.key)}
                       aria-expanded={expanded}
                       className={`glass-item ${styles.mobileItem} ${styles.mobileAccordionHeader} ${
-                        item.active || expanded ? 'text-color-primary' : 'text-color-secondary'
+                        item.active || expanded ? 'text-color-primary' : 'text-color-tertiary'
                       }`}
                     >
                       {item.label}

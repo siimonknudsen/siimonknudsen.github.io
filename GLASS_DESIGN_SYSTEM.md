@@ -8,6 +8,10 @@ All tokens live in [`src/index.css`](src/index.css). Components consume them via
 the `.glass`, `.glass-panel`, and `.glass-item` classes — never hard-coded blur
 or rgba values.
 
+> **2026-12-02: on-photo chrome uses the nav's glass.** The discipline chips and the
+> "View project" cursor label on project-card images: `--transparent-dark-40` tint, 20px blur,
+> no rim, no shadow, white text. (Page chips, `Badge`, stay flat tonal surfaces.)
+>
 > **⚠️ 2026-08 update — glass is now CHROME-ONLY (supersedes specifics below).**
 > The flat-B&W pass pulled glass off content. **Cards** (project/testimonial/skill/
 > impact/logo tiles) and **chips/tags** are no longer glass — they're **flat solid
@@ -17,7 +21,7 @@ or rgba values.
 > top-edge highlight were removed** (they read as hard lines on the flat ground) —
 > glass is now tint + blur + soft sheen + a **small** drop-shadow (`--glass-shadow-lg`
 > = `0 4px 16px`). The **header bar and its dropdowns share one glass** (`--glass-bg`
-> + 20px blur; light = white @ 60%). Read the sections below as the *mechanism*; these
+> + 20px blur; light = `rgba(245,245,247,.2)`, dark = `rgba(22,22,23,.2)`: Apple's globalnav colours at 20%, adopted 2026-12-01; the bar and dropdowns blur 20px with no saturation boost). Read the sections below as the *mechanism*; these
 > current values/consumers win where they conflict.
 
 ---
@@ -57,7 +61,6 @@ classes.
 | `--glass-blur-md` | `12px` | bars / chrome (16→12 for perf, 2026-06-09) |
 | `--glass-blur-lg` | `16px` | panels / overlays (24→16 for perf, 2026-06-09) |
 | `--glass-saturate` | `180%` | colour pop behind glass |
-| `--glass-noise` | SVG fractal-noise tile | **frosted texture** baked into every glass surface (Apple "Liquid Glass") — applied as a `background-image` blended `soft-light` over the fill on `.glass`/`.glass-panel`; dropped in the solid/a11y fallbacks. NOT a pseudo-element (would collide with the tooltip hover-bridges). Pairs with the global `.grain` film. |
 | `--radius-pill` | `9999px` | the nav bar, pills |
 | `--radius-panel` | `20px` | dropdowns, modals |
 | `--radius-item` | `14px` | rows inside a panel |
@@ -68,10 +71,13 @@ These swap automatically between light and dark.
 
 | Token | Light | Dark | Meaning |
 |---|---|---|---|
-| `--glass-bg` | `rgba(255,255,255,.46)` | `rgba(58,58,62,.58)` | bar / chip / cell tint (dark lifted from 38,38,40/.55 — was muddy, 2026-06-09) |
+| `--glass-bg` | `rgba(245,245,247,.2)` | `rgba(22,22,23,.2)` | bar / chip / cell tint (dark lifted from 38,38,40/.55 — was muddy, 2026-06-09) |
+| `--glass-nav-hero` | `rgb(22 22 23 / .2)` | same | nav bar, dropdowns and hero logo cards while the bar is over the hero photo (2026-12-02) |
+| `--glass-nav` | `rgb(22 22 23 / .3)` | (not used) | nav bar + dropdowns in light mode away from the hero (2026-12-02) |
+| `--glass-nav-dark` | (not used) | `rgb(40 40 44 / .38)` | nav bar + dropdowns in dark mode away from the hero; lifts off the black page (2026-12-02) |
 | `--glass-bg-strong` | `rgba(255,255,255,.56)` | `rgba(48,48,52,.66)` | panel scrim (text-safe) — translucent so the mesh frosts through; dark lifted from 28,28,30/.62 (2026-06-09) |
 | `--glass-border` | `rgba(17,17,17,.08)` | `rgba(255,255,255,.10)` | edge stroke |
-| `--glass-sheen` | top-edge light wash | top-edge light wash | **theme-aware sheen** layered with the noise on `.glass`/`.glass-panel` — a subtle light catch on the top edge (2026-06-09) |
+| `--glass-sheen` | top-edge light wash | top-edge light wash | **theme-aware sheen** on `.glass`/`.glass-panel` — a subtle light catch on the top edge (2026-06-09) |
 | `--glass-shadow` | soft, light | soft, dark | bar elevation |
 | `--glass-shadow-lg` | deeper | deeper | panel elevation |
 | `--glass-item-hover` | `rgba(17,17,17,.05)` | `rgba(255,255,255,.08)` | row hover |
@@ -195,9 +201,11 @@ other way (e.g. JS left-edge). Framer Motion is well-behaved here: it resets the
 transform to `none` once the spring settles, so at-rest frost is fine — only the
 in-flight animation suppresses it.
 
+**No grain texture (2026-12-01).** The old `--glass-noise` tile was removed: its blur darkened the 200px tile's edges, which showed as a faint grid of lines on big panels like the nav dropdowns. Glass is now fill + blur + sheen only.
+
 **Blur is invisible over a smooth backdrop.** Blurring a smooth gradient looks
 identical to not blurring it. Over our flow-gradient shader the "frosted" read comes
-from **translucency + tint + the noise texture**, NOT the blur itself — so **panel
+from **translucency + tint**, NOT the blur itself — so **panel
 opacity is the real lever** for "reads glassy" (cards at 0.80 looked solid; 0.62 let
 the shader frost through). The blur only visibly *pays off* where high-frequency
 content sits behind the glass (nav over scrolling text, dropdowns/tooltips over
@@ -219,7 +227,7 @@ doesn't frost the background" cause. **Never use a `position: fixed` layer as th
 backdrop.** And **never frost a sharp grid** — a 2026-06-08 attempt to make every glass surface
 (including small buttons/pills) frost grid lines read busy/chaotic and was rejected; the mesh is
 deliberately *soft* so the frost reads clean. Reiterate: over a smooth/soft backdrop the "frosted"
-read comes from translucency + tint + noise + sheen + the soft inner top-highlight, **not** the
+read comes from translucency + tint + sheen, **not** the
 blur itself.
 
 **Surfaces converted to self-animating reveals** (so frost survives the reveal — the glass element

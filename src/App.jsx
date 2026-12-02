@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import { LazyMotion } from 'motion/react'
 import Home from './pages/Home'
+import { markPageNav } from './lib/pageNav'
 // Non-landing routes are code-split: each becomes its own chunk loaded on first
 // visit, so the heavy internal pages (StyleGuide/MotionLab) no longer ship in
 // the initial bundle. Home stays eager (it's the landing page). The global
@@ -18,6 +19,8 @@ const importArchive = () => import('./pages/Archive')
 const importAbout = () => import('./pages/About')
 const importStyleGuide = () => import('./pages/StyleGuide')
 const importMotionLab = () => import('./pages/MotionLab')
+const importHeroLab = () => import('./pages/HeroLab')
+const importHomeLab = () => import('./pages/HomeLab')
 const importNotFound = () => import('./pages/NotFound')
 
 const ProjectPage = lazy(importProjectPage)
@@ -25,6 +28,8 @@ const Archive = lazy(importArchive)
 const About = lazy(importAbout)
 const StyleGuide = lazy(importStyleGuide)
 const MotionLab = lazy(importMotionLab)
+const HeroLab = lazy(importHeroLab)
+const HomeLab = lazy(importHomeLab)
 const NotFound = lazy(importNotFound)
 
 // The routes a visitor is most likely to reach (nav + footer + project cards),
@@ -84,6 +89,10 @@ function AnimatedRoutes() {
   // stays current even across hash-only navigations).
   // eslint-disable-next-line react-hooks/refs
   const playWipe = !firstRender.current && location.pathname !== prevPathname.current
+  // Tell the page that's about to render whether it came in under the wipe,
+  // so its own entrance waits for the curtain (lib/pageNav.js).
+  // eslint-disable-next-line react-hooks/refs
+  markPageNav(playWipe)
   useEffect(() => {
     firstRender.current = false
     prevPathname.current = location.pathname
@@ -113,6 +122,8 @@ function AnimatedRoutes() {
         <Route path="/style-guide" element={<StyleGuide />} />
         <Route path="/design-system" element={<StyleGuide />} />
         <Route path="/motion-lab" element={<MotionLab />} />
+        <Route path="/hero-lab" element={<HeroLab />} />
+        <Route path="/home-lab" element={<HomeLab />} />
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

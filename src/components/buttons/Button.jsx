@@ -41,7 +41,7 @@ const variantClasses = {
   accent: `bg-accent ${styles.accent}`,
   outline: `text-color-primary ${styles.outline}`,
   glass: `glass glass-item text-color-primary ${styles.glass}`,
-  ghost: `glass-item text-color-secondary ${styles.ghost}`,
+  ghost: `glass-item text-color-tertiary ${styles.ghost}`,
 }
 
 const base = `${styles.base} type-ui-14`

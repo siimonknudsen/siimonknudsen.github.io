@@ -244,8 +244,8 @@
 .ttName {
   margin: 0 0 var(--space-8);
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-16-snug);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-16);
   color: var(--text-color-primary);
 }
 
@@ -267,16 +267,18 @@
 
 .ttRow dt {
   font-size: var(--text-sm);
-  line-height: 18px;
-  letter-spacing: var(--tracking-14-base);
-  color: var(--text-color-secondary);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
+  color: var(--text-color-tertiary);
 }
 
 .ttRow dd {
   margin: 0;
   font-size: var(--text-sm);
-  line-height: 18px;
-  letter-spacing: var(--tracking-14-base);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
   color: var(--text-color-primary);
 }
 
@@ -359,4 +361,53 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* On a photo (the front-page hero): logos in on-media ink, white in both
+   themes, lifting to full white on hover. The tooltip keeps its own glass ink. */
+.onMedia .logoWrap,
+.onMedia .wordmark {
+  color: var(--transparent-light-64);
+}
+
+.onMedia .companyChip:hover .logoWrap,
+.onMedia .companyChip:focus-within .logoWrap,
+.onMedia .wordmark:hover {
+  color: var(--text-on-media);
+}
+
+/* At the bottom of the hero photo there is no room below (the hero clips), so
+   the card opens upward and the hover bridge moves to its bottom edge. */
+.onMedia .tooltip {
+  top: auto;
+  bottom: calc(100% + var(--space-12));
+  transform: translate(-50%, -6px);
+}
+
+.onMedia .tooltip::before {
+  top: auto;
+  bottom: calc(-1 * var(--space-12));
+}
+
+/* On the photo the card wears the nav dropdown's glass (Simon, 2026-12-02:
+   "make this text white as well"): the dark 20% tint, plain 20px blur, no
+   shadow or sheen, the same inset rim, and white ink in both themes. */
+.onMedia .tooltip {
+  background-color: var(--glass-nav-hero);
+  background-image: none;
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  --text-color-primary: var(--text-on-media);
+  /* Standard dark-mode steps in white, like the nav (2026-12-02). */
+  --text-color-secondary: var(--transparent-light-64);
+  --text-color-tertiary: var(--transparent-light-48);
+  --text-color-quaternary: var(--transparent-light-32);
+}
+
+/* Labels (Industry, Business model…) tertiary, values primary (Simon). */
+.onMedia .ttRow dt {
+  color: var(--text-color-tertiary);
 }

@@ -54,8 +54,8 @@
 .endLabel {
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-16-snug);
+  font-weight: var(--weight-book);
+  letter-spacing: var(--tracking-16);
 }
 
 /* ── Interactive hover/focus layer ─────────────────────────────── */
@@ -83,9 +83,9 @@
   color: var(--text-color-primary);
   box-shadow: var(--shadow-md);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-book);
   font-variant-numeric: tabular-nums;
-  letter-spacing: var(--tracking-14-base);
+  letter-spacing: var(--tracking-14);
   white-space: nowrap;
   pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-standard);

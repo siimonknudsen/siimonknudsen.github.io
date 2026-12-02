@@ -20,11 +20,11 @@ import styles from './WorkedAt.module.css'
  * Zliide 0.7 · Adtraction 0.9.
  */
 
-function WorkedAt({ companies = COMPANIES, revealDelay = 0 }) {
+function WorkedAt({ companies = COMPANIES, revealDelay = 0, onMedia = false }) {
   if (!companies.length) return null
 
   return (
-    <section className={styles.section} aria-label="Companies I've worked at">
+    <section className={`${styles.section} ${onMedia ? styles.onMedia : ''}`} aria-label="Companies I've worked at">
       {/* `immediate` plays on MOUNT, not on scroll — the row sits just below the
           scroll-observer's trigger line on the first screen, so the old scroll
           trigger left it stuck invisible at load. `revealDelay` lets Home tail it

@@ -31,36 +31,55 @@
   gap: var(--space-24);
 }
 
+/* Details above the hero: 48px below the lead (the opening's 24 + 24),
+   24px above the image. */
+.detailsTop {
+  margin-top: var(--space-24);
+}
+
 .meta {
   display: flex;
   flex-direction: column;
   gap: var(--space-128);
+  /* Problem starts 128px below the hero image (the opening's 24 + 104),
+     the same air it had when the details row sat between them. */
+  margin-top: calc(var(--space-128) - var(--space-24));
 }
 
 .intro {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  max-width: var(--measure);
+  /* The lead sets its own 2/3 width; the title balances itself. */
 }
 
 .title {
   margin: 0;
   color: var(--text-color-primary);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
-  line-height: 36px;
-  letter-spacing: var(--tracking-32-tight);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  /* 48px (Simon, 2026-12-02; was 32). */
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-48);
+  letter-spacing: var(--tracking-48);
   text-wrap: balance;
 }
 
 .lead {
   margin: 0;
-  color: var(--text-color-secondary);
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-16-snug);
+  color: var(--text-color-tertiary);
+  /* 24px lead (Simon, 2026-12-02; was 16, then 20): the type-lead role. */
+  font-size: var(--text-2xl);
+  font-variation-settings: "opsz" var(--opsz-24);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
+  /* At most 2/3 of the page width, like Problem / Solution (Simon,
+     2026-12-02; was 65ch, before that the 3-of-7 column). */
+  max-width: calc(2 / 3 * 100%);
+  /* Not balanced: balance shortens the lines, so the lead never reached its
+     2/3 width (Simon, 2026-12-02). */
   text-wrap: pretty;
 }
 
@@ -92,11 +111,12 @@
 
 /* ── Details row ────────────────────────────────────────────────────────── */
 .details {
+  /* Full-width container (Simon, 2026-12-02; was held to 3 of 7 columns),
+     the items packed left 64px apart (Simon; was 48), so a long value never wraps. */
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-16) var(--space-48);
+  gap: var(--space-16) var(--space-64);
   margin: 0;
-  max-width: var(--measure);
 }
 
 .detail {
@@ -106,18 +126,24 @@
 
 .detailLabel {
   margin: 0;
-  color: var(--text-color-secondary);
-  font-size: var(--text-sm);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  color: var(--text-color-tertiary);
+  /* 24px (Simon, 2026-12-02; 14, 18, then 24), like the lead and Problem / Solution. */
+  font-size: var(--text-2xl);
+  font-variation-settings: "opsz" var(--opsz-24);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
 }
 
 .detailValue {
   margin: 0;
   color: var(--text-color-primary);
-  font-size: var(--text-sm);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  /* 24px (Simon, 2026-12-02; 14, 18, then 24), like the lead and Problem / Solution. */
+  font-size: var(--text-2xl);
+  font-variation-settings: "opsz" var(--opsz-24);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
 }
 
 /* ── Prose blocks ───────────────────────────────────────────────────────── */
@@ -125,26 +151,38 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: var(--measure);
+  /* The text inside sets its own 65-character measure (below), counted at
+     its 24px size; on this wrapper `ch` would count at 16px. */
+}
+
+.blockParas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24); /* the jump between paragraphs */
 }
 
 .blockLabel {
   margin: 0;
-  color: var(--text-color-secondary);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
+  /* Label primary, text tertiary (Simon, 2026-12-02: reversed). */
+  color: var(--text-color-primary);
+  font-size: var(--text-2xl); /* 24px (Simon, 2026-12-02: 14, 18, then 24) */
+  max-width: calc(2 / 3 * 100%); /* at most 2/3 of the page width (Simon, 2026-12-02; was 65ch, before that 3 of 7 columns) */
+  font-variation-settings: "opsz" var(--opsz-24);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
 }
 
 .blockBody {
   margin: 0;
-  color: var(--text-color-primary);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 20px;
-  letter-spacing: var(--tracking-14-base);
-  text-wrap: pretty;
+  color: var(--text-color-tertiary);
+  font-size: var(--text-2xl); /* 24px (Simon, 2026-12-02: 14, 18, then 24) */
+  max-width: calc(2 / 3 * 100%); /* at most 2/3 of the page width (Simon, 2026-12-02; was 65ch, before that 3 of 7 columns) */
+  font-variation-settings: "opsz" var(--opsz-24);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
+  text-wrap: pretty; /* Simon, 2026-12-02: balance was tried, back to pretty */
 }
 
 /* ── Related projects ───────────────────────────────────────────────────── */
@@ -163,9 +201,9 @@
   margin: 0;
   color: var(--text-color-primary);
   font-size: var(--text-lg);
-  font-weight: var(--weight-medium);
-  line-height: 24px;
-  letter-spacing: var(--tracking-18-snug);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-18);
+  letter-spacing: var(--tracking-18);
 }
 
 .relatedGrid {
@@ -184,6 +222,14 @@
 @media (min-width: 768px) {
   .page {
     --measure: calc(5 / 7 * 100%);
+  }
+}
+
+/* Project pages start 160px below the nav bar instead of the site's 200
+   (Simon, 2026-12-02: "try 160"). Desktop only; phones keep their 80. */
+@media (min-width: 768px) {
+  .page {
+    margin-top: calc(var(--space-160) - var(--space-200));
   }
 }
 
