@@ -423,27 +423,36 @@ function Header() {
     card.style.height = `${to}px`
   }, [open, menuKey])
 
-  // Keep the card's px height in step when the menu content itself changes
-  // size after opening (a web-font swap re-wrapping lines, images settling).
+  // Re-measure once web fonts have loaded (a font swap can re-wrap lines and
+  // change the menu's height), but only after the open/switch animation has
+  // finished: measuring mid-animation would pin the card at a half-grown
+  // height (that was the "Archive shows two rows" bug).
   useEffect(() => {
-    const content = menuContentRef.current
     const card = panelCardRef.current
-    if (!open || !content || !card) return
-    // Read the content's full height (scrollHeight) instead of toggling the
-    // card to auto, so a resize seen mid-animation never restarts the morph:
-    // while the card animates, the content's full height doesn't change.
-    const ro = new ResizeObserver(() => {
-      const cs = getComputedStyle(card)
-      const max = parseFloat(cs.maxHeight) || Infinity
-      const natural = content.scrollHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
-      const next = Math.min(max, natural)
-      if (Math.abs(next - parseFloat(card.style.height || '0')) > 1) {
-        card.style.height = `${next}px`
+    if (!open || !card) return
+    let cancelled = false
+    const remeasure = () => {
+      if (cancelled) return
+      const current = card.style.height
+      card.style.height = 'auto'
+      const next = `${card.offsetHeight}px`
+      card.style.height = current
+      if (next !== current) {
+        void card.offsetHeight
+        card.style.height = next
       }
-    })
-    if (content.firstElementChild) ro.observe(content.firstElementChild)
-    ro.observe(content)
-    return () => ro.disconnect()
+    }
+    const afterAnimation = () => {
+      const running = card.getAnimations().some((a) => a.transitionProperty === 'height')
+      if (!running) return remeasure()
+      card.addEventListener('transitionend', function done(e) {
+        if (e.propertyName !== 'height') return
+        card.removeEventListener('transitionend', done)
+        remeasure()
+      })
+    }
+    document.fonts.ready.then(afterAnimation)
+    return () => { cancelled = true }
   }, [open, menuKey])
 
 
