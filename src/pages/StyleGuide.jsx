@@ -1810,7 +1810,7 @@ function StyleGuide() {
                   <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Skill card</p>
                   <SkillCard
                     title="Design Systems"
-                    description="Establishing a consistent design language and guidelines to ensure cohesive brand experiences, streamlining development, and scaling across products."
+                    description="Shared building blocks to ship faster."
                   />
                 </div>
               </div>

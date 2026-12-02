@@ -468,7 +468,6 @@ Status of current components and the highest-value upgrades toward the 2026 look
 | **Typography** | ✅ Semantic role classes; pages + components migrated | Header chrome keeps a few fine-tuned sizes |
 | **Reveal / Stagger / ScrollAnimation** | ✅ Framer Motion spring (`revealMotion.js`); `<ScrollAnimation>` now aliases `<Reveal>` | — |
 | **Modal / Lightbox** | ✅ Enter+exit via Motion `AnimatePresence` | Modal not yet wired into a page |
-| **/motion-lab** | ⚪ Unlinked dev page — live spring A/B + sliders for tuning reveals | Remove or fold into style guide when done tuning |
 | **Hero background** | ✅ Own WebGL shader (`ShaderBackground`) + CSS fallback; **cursor-reactive** (swirl + bloom follows pointer, reduced-motion-safe) | — |
 | **ThemeToggle** | ✅ Segmented control + View-Transitions reveal | — |
 | **Section** | ✅ Fine | Optional `size` (rhythm) prop |

@@ -14,7 +14,7 @@ import styles from './Atmosphere.module.css'
  *            Simon kept the moonlight version and cut the light-theme one
  *            ("remove the white version"); on light the ground stays flat.
  *
- * (The `dawn` preset was retired 2026-09-05 — superseded by SkyField.jsx.)
+ * (The `dawn` preset was retired 2026-09-05 — superseded by SkyField.jsx, itself removed 2026-12-02.)
  *
  * Craft/perf rules honoured:
  *  - The field is LOW-CONTRAST behind the text (marckuiper dossier) — peaks
