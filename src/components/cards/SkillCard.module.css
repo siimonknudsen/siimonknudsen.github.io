@@ -19,7 +19,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* The square background stretches to the card, so its soft colour field
+     keeps every area it has (cover would crop the sides). */
+  object-fit: fill;
   pointer-events: none;
 }
 
@@ -48,12 +50,23 @@
   align-items: center;
   justify-content: center;
   min-height: 0;
+  /* Keeps air between the art and the text above and below it. */
+  padding: var(--space-16) 0;
   color: var(--text-on-media);
 }
 
-.icon {
-  width: 64px;
-  height: 64px;
+/* Illustration sets (SkillArt, 2026-12-02 trial): larger than the icons,
+   1px strokes at any size. Fluid (Simon, 2026-12-02): up to 192px, but never
+   more than the space between title and description, so a narrow card or a
+   long title shrinks the art instead of letting it run into the text. */
+.art {
+  width: 100%;
+  height: 100%;
+  max-width: 192px;
+  max-height: 192px;
+}
+.art * {
+  vector-effect: non-scaling-stroke;
 }
 
 .title {
@@ -74,12 +87,13 @@
   /* Tertiary on the photo: 48% white in both themes (Simon, 2026-12-02;
      was the solid #d4d4d4 grey). */
   color: var(--transparent-light-48);
-  /* 24px like the title (Simon, 2026-12-02; was 16). */
-  font-size: var(--text-2xl);
-  font-variation-settings: "opsz" var(--opsz-24);
+  /* 16px, three lines of copy (Simon, 2026-12-02; was 24 with one short
+     sentence). */
+  font-size: var(--text-base);
+  font-variation-settings: "opsz" var(--opsz-text);
   font-weight: var(--weight-book);
-  line-height: var(--leading-24);
-  letter-spacing: var(--tracking-24);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
   text-wrap: pretty;
   /* No reserved height any more: titles sit at the top of every card, so
      they line up across the row whatever the description length. */
@@ -98,6 +112,17 @@
 }
 
 
+/* ── Two per row (641-1279px) ──────────────────────────────────────────────
+   At half width the 305/430 frame made cards up to 750px tall. A fixed 400px
+   keeps them about 4:3 at the wide end; the art shrinks to fit at the narrow
+   end. A fixed height, not min-height, so the art's 100% height resolves. */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .card {
+    aspect-ratio: auto;
+    height: 400px;
+  }
+}
+
 /* ── Phones: two cards per row ─────────────────────────────────────────────
    At half width the 305/430 frame can't hold the copy at desktop sizes, so the
    card steps down a rung on the type scale (20→16 title, 16→12 body), tightens
@@ -109,35 +134,50 @@
    far shorter and three to four land on a screen at once, instead of two.
    200px, not less: 168 measured 5.2 per screen — past what was asked, and it
    squeezed the photo into a strip behind the text. */
+/* Phones: two per row, illustration plus name only (Simon, 2026-12-02; was
+   one per row with the description). The card is taller than wide, the art
+   fills the space above, the name sits under it, and the description is kept
+   for screen readers only. */
 @media (max-width: 640px) {
   .card {
-    aspect-ratio: auto;
-    min-height: 200px;
+    aspect-ratio: 4 / 5;
     padding: var(--space-16);
   }
 
-  .icon {
-    width: 40px;
-    height: 40px;
+  .iconSlot {
+    order: 1;
+    /* More above than below (Simon, 2026-12-02; was 0 / 12): the art sat
+       high, with ~44px over it and ~63 under it on one-line names. This moves
+       it down 12px so the space above and below is about even. */
+    padding: var(--space-16) 0 var(--space-4);
+  }
+  .art {
+    max-width: 120px;
+    max-height: 120px;
   }
 
   .title {
+    order: 2;
+    text-align: center;
     font-size: var(--text-base);
+    font-variation-settings: "opsz" var(--opsz-text);
     line-height: var(--leading-16);
-    /* Tracking is calibrated per size, so a size change has to bring its own
-       (the base rule's is tuned for 20px). */
     letter-spacing: var(--tracking-16);
+    text-wrap: balance;
+    /* Two lines reserved and the name sits at the bottom of them, so one- and
+       two-line names keep the art and the text on the same lines across a row. */
+    min-height: 2lh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
   }
 
   .description {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-book);
-    line-height: var(--leading-14);
-    letter-spacing: var(--tracking-14);
-  }
-
-  .descriptionText {
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

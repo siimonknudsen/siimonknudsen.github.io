@@ -126,7 +126,9 @@
 
 .detailLabel {
   margin: 0;
-  color: var(--text-color-tertiary);
+  /* Label primary, value tertiary (Simon, 2026-12-02: reversed, like the
+     Problem / Solution blocks). */
+  color: var(--text-color-primary);
   /* 24px (Simon, 2026-12-02; 14, 18, then 24), like the lead and Problem / Solution. */
   font-size: var(--text-2xl);
   font-variation-settings: "opsz" var(--opsz-24);
@@ -137,7 +139,7 @@
 
 .detailValue {
   margin: 0;
-  color: var(--text-color-primary);
+  color: var(--text-color-tertiary);
   /* 24px (Simon, 2026-12-02; 14, 18, then 24), like the lead and Problem / Solution. */
   font-size: var(--text-2xl);
   font-variation-settings: "opsz" var(--opsz-24);
@@ -248,5 +250,52 @@
   .relatedGrid {
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: var(--space-32);
+  }
+}
+
+/* Phones (mobile review, 2026-12-02): the 2/3 measure left the lead and the
+   Problem / Solution text in a 223px strip with a third of the screen empty,
+   so it uses the full width below 768px. Type steps down on phones (Simon):
+   title 20px (48 broke long names into three lines; 32 was tried first), the
+   lead, details and Problem / Solution text 16px. */
+@media (max-width: 767px) {
+  .lead,
+  .blockLabel,
+  .blockBody {
+    max-width: none;
+  }
+  /* Hero image to Problem: 32px on phones (Simon, 2026-12-02; was the
+     desktop 128, then 64). 24 + 8. */
+  .meta {
+    margin-top: var(--space-8);
+  }
+  /* Client, Year and Role each on their own row, phones only (Simon,
+     2026-12-02; they wrapped two-and-one). Wider screens keep one row. */
+  .details {
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  /* Phones (Simon, 2026-12-02): the hero image comes straight after the
+     title and description, then Client / Year / Role, then Problem.
+     Visual order only (CSS order), the reading order stays the same. */
+  .frame { order: 1; }
+  .detailsTop { order: 2; margin-top: 0; }
+  .meta { order: 3; }
+  .title {
+    font-family: inherit;
+    font-size: var(--text-xl);
+    font-variation-settings: "opsz" var(--opsz-20);
+    line-height: var(--leading-20);
+    letter-spacing: var(--tracking-20);
+  }
+  .lead,
+  .detailLabel,
+  .detailValue,
+  .blockLabel,
+  .blockBody {
+    font-size: var(--text-base);
+    font-variation-settings: "opsz" var(--opsz-text);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
   }
 }

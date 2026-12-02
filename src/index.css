@@ -165,7 +165,7 @@
   --container-max: 1440px; /* page content max width */
   /* Content column every page and the nav bar align to. */
   --content-max: 1440px;
-  --page-gutter: var(--space-20); /* side space: 20 phones → 32 tablets → 64 desktop (overrides below; Simon, 2026-12-02, was 24 → 40 → 80) */
+  --page-gutter: var(--space-16); /* side space: 16 phones → 32 tablets → 64 desktop (overrides below; Simon, 2026-12-02, was 24 → 40 → 80, phones then 20) */
   --header-inset: var(--space-20); /* gap from the viewport top to the glass bar */
   --header-bar: 60px; /* the glass bar itself */
   --header-height: 88px; /* the header element's full footprint (scroll-margins) */

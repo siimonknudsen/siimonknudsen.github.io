@@ -4,7 +4,7 @@ This folder contains the logo images for companies displayed in the "Companies i
 
 ## How to Add Logos
 
-**Simply add your logo files to this folder!** The logos will be automatically discovered and displayed in the grid - no code changes needed.
+**Simply add your logo files to this folder!** The logos will be automatically discovered and displayed in the grid. For even sizing, trim the PNG to the mark (no empty margin) and add its aspect ratio and ink density to `src/components/grids/logoMetrics.js`; without that it falls back to a plain fit.
 
 ### Supported Formats
 

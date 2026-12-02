@@ -67,3 +67,11 @@
     will-change: auto;
   }
 }
+
+/* Phones (mobile review, 2026-12-02): 28px padding made the card cover over a
+   quarter of the screen. */
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-20);
+  }
+}

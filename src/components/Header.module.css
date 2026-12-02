@@ -143,13 +143,6 @@
   padding-right: var(--space-12);
 }
 
-/* Dropdown footer CTA — the shared ghost <Button> (gets the text-roll + the glass
-   hover fill from the Button component). Pulled flush-left by the container's
-   padding so the label lands exactly where the old plain link text sat (the
-   button's own 12px left padding now provides that inset). */
-.footerCta {
-  margin-left: calc(-1 * var(--space-12));
-}
 
 /* ── About menu ─────────────────────────────────────────────────── */
 
@@ -978,7 +971,9 @@
      (30%, as away from the hero), 40px blur with the backdrop toned, the
      inset rim, the bar's 30px corner, white ink at the standard steps. */
   border-radius: calc(var(--header-bar) / 2);
-  padding: var(--space-16);
+  /* 8px (Simon, 2026-12-02; was 16): menu text now starts 24px in, the
+     project thumbnails 20px. */
+  padding: var(--space-8);
   background-color: var(--glass-nav) !important;
   background-image: none !important;
   -webkit-backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
@@ -1015,8 +1010,8 @@
 }
 
 .mobileItem {
-  /* Concentric with the menu's 30px corner inside its 16px padding. */
-  border-radius: calc(var(--header-bar) / 2 - var(--space-16));
+  /* Concentric with the menu's 30px corner inside its 8px padding. */
+  border-radius: calc(var(--header-bar) / 2 - var(--space-8));
   padding: var(--space-12) var(--space-16);
   font-size: var(--text-base);
   font-weight: var(--weight-book);
@@ -1095,7 +1090,7 @@
    imagery and 16px type. Scoped to .panelCard: the phone menu reuses the
    same bodies inside .mobilePanelBody and keeps its compact list. */
 .panelCard {
-  padding: var(--space-24);
+  padding: var(--space-16); /* Simon, 2026-12-02: a bit tighter (was 24) */
   /* Same corner as the nav bar (Simon, 2026-12-02): the bar is a 60px pill,
      so its corners are a 30px curve. A full pill here would curve the
      whole tall card's sides. */
@@ -1342,4 +1337,50 @@
 }
 .panelCard .contactItem:focus-visible {
   background-color: var(--glass-item-active);
+}
+
+/* Mobile menu: the Contact section's own location line is hidden, because
+   the menu already ends with the location (Simon, 2026-12-02: it showed
+   twice). The desktop Contact dropdown keeps it. */
+.mobilePanelBody .contactStatus {
+  display: none;
+}
+
+/* Mobile menu: everything inside an opened section (project rows, links,
+   contact rows) at 14px (Simon, 2026-12-02). Font size only: forcing the
+   line height on every element broke the About links' text-roll window
+   (the labels slid out of view). */
+.mobilePanelBody,
+.mobilePanelBody * {
+  font-size: var(--text-sm) !important;
+}
+
+/* Mobile menu section names (Projects, Archive, About, Contact) at 14px,
+   like their content (Simon, 2026-12-02; was 16). */
+.mobileMenu .mobileAccordionHeader {
+  font-size: var(--text-sm);
+  font-variation-settings: "opsz" var(--opsz-text);
+  line-height: var(--leading-14);
+  letter-spacing: var(--tracking-14);
+}
+
+/* Mobile menu: the About links' chevrons at the same 14px and full strength
+   as the section chevrons (Simon, 2026-12-02; were 12px at half opacity). */
+.mobilePanelBody .aboutChevron {
+  width: 14px;
+  height: 14px;
+  opacity: 1;
+}
+
+/* Mobile menu project rows: no gap between the title and the description
+   (Simon, 2026-12-02; was 4px). */
+.mobilePanelBody .workMeta {
+  gap: 0;
+}
+
+/* Mobile menu Projects / Archive rows: the image (92x60) and the project
+   name only, no description (Simon, 2026-12-02; description-only and
+   64x42 images were tried first). */
+.mobilePanelBody .workSubtitle {
+  display: none;
 }

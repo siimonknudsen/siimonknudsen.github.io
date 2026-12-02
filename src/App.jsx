@@ -18,6 +18,7 @@ const importProjectPage = () => import('./pages/ProjectPage')
 const importArchive = () => import('./pages/Archive')
 const importAbout = () => import('./pages/About')
 const importStyleGuide = () => import('./pages/StyleGuide')
+// Temporary review page for the skill illustrations (2026-12-02).
 const importNotFound = () => import('./pages/NotFound')
 
 const ProjectPage = lazy(importProjectPage)

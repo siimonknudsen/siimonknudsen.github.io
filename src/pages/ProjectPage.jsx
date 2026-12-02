@@ -3,8 +3,6 @@ import { useState, useEffect } from 'react'
 import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
 import Media from '../components/Media'
-import ScrollProgress from '../components/ScrollProgress'
-import SectionIndex from '../components/projects/SectionIndex'
 import { Reveal, Stagger } from '../components/motion'
 import usePageTitle from '../hooks/usePageTitle'
 import { loadProjectContent, getDefaultProjectContent } from '../data/projectContentLoader'
@@ -86,9 +84,8 @@ function ProjectPage() {
 
   return (
     <>
-      <ScrollProgress />
-      <SectionIndex sections={sections} />
-
+      {/* The top progress bar and the left section index were removed
+          (Simon, 2026-12-02) while we pick a new way to show progress. */}
       <article className={styles.page}>
         <div className={styles.container}>
           {/* Title, hero and the project's facts read as one opening unit

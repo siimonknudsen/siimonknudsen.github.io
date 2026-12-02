@@ -1810,7 +1810,7 @@ function StyleGuide() {
                   <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Skill card</p>
                   <SkillCard
                     title="Design Systems"
-                    description="Shared building blocks to ship faster."
+                    description="Shared components and tokens keep screens consistent, so teams ship faster and spend less time fixing drift."
                   />
                 </div>
               </div>

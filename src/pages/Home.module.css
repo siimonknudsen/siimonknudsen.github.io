@@ -81,13 +81,15 @@
   }
 }
 
-/* Phones: section titles step down to 32/35.2. */
+/* Phones: section titles step down to 24 (Simon, 2026-12-02; was 32), with
+   8px to the content like the About sections (was 32, then 16). */
 @media (max-width: 640px) {
   .sectionHeading {
-    font-family: var(--font-display);
-    font-variation-settings: "opsz" var(--opsz-display);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-32);
-    letter-spacing: var(--tracking-32);
+    margin-bottom: var(--space-8);
+    font-family: inherit;
+    font-variation-settings: "opsz" var(--opsz-24);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-24);
+    letter-spacing: var(--tracking-24);
   }
 }
