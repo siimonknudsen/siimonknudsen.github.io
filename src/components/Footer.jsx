@@ -2,7 +2,12 @@ import { Link } from 'react-router-dom'
 import Avatar from './Avatar'
 import Location from './Location'
 import { Reveal } from './motion'
-import { allProjects } from '../data/projects'
+import { allProjects, allArchiveProjects } from '../data/projects'
+
+// The archive column lists only the older work, not the projects already in
+// the Projects column (Simon, 2026-12-03: "an archive section like projects").
+const projectIds = new Set(allProjects.map((p) => p.id))
+const archiveOnly = allArchiveProjects.filter((p) => !projectIds.has(p.id))
 import styles from './Footer.module.css'
 
 function Footer() {
@@ -10,7 +15,7 @@ function Footer() {
   return (
     <footer className={`text-color-primary ${styles.footer}`}>
       <div className={styles.container}>
-        {/* Four Columns */}
+        {/* Four columns */}
         <div className={styles.columns}>
           {/* Column 1: Simon Knudsen */}
           <div className={styles.column}>
@@ -22,13 +27,20 @@ function Footer() {
               <Location />
             </div>
 
+            {/* Contact sits under the name and location (Simon, 2026-12-03;
+                was its own column). */}
             <div className={styles.linkList}>
-              <Link to="/archive" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
-                Archive
-              </Link>
-              <Link to="/design-system" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
-                Design system
-              </Link>
+              <a href="mailto:simonoverlund@hotmail.com" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
+                simonoverlund@hotmail.com
+              </a>
+              <a
+                href="https://www.linkedin.com/in/simon-knudsen/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
 
@@ -48,7 +60,23 @@ function Footer() {
             </div>
           </div>
 
-          {/* Column 3: About */}
+          {/* Column 3: Archive, built like Projects */}
+          <div className={styles.column}>
+            <h3 className={`type-label text-color-primary ${styles.heading}`}>Archive</h3>
+            <div className={styles.linkList}>
+              {archiveOnly.map((project) => (
+                <Link
+                  key={project.id}
+                  to={`/project/${project.id}`}
+                  className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}
+                >
+                  {project.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 4: About */}
           <div className={styles.column}>
             <h3 className={`type-label text-color-primary ${styles.heading}`}>About</h3>
             <div className={styles.linkList}>
@@ -70,23 +98,6 @@ function Footer() {
             </div>
           </div>
 
-          {/* Column 4: Contact */}
-          <div className={styles.column}>
-            <h3 className={`type-label text-color-primary ${styles.heading}`}>Contact</h3>
-            <div className={styles.linkList}>
-              <a href="mailto:simonoverlund@hotmail.com" className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}>
-                simonoverlund@hotmail.com
-              </a>
-              <a
-                href="https://www.linkedin.com/in/simon-knudsen/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`type-body-sm text-color-tertiary focus-ring ${styles.link}`}
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
         </div>
 
         {/* Bottom Section */}
