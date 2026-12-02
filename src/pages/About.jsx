@@ -4,6 +4,7 @@ import { Reveal } from '../components/motion'
 import LogoGrid from '../components/grids/LogoGrid'
 import ImageGrid from '../components/grids/ImageGrid'
 import SkillCard from '../components/cards/SkillCard'
+import ProcessTimeline from '../components/about/ProcessTimeline'
 import LogoTile from '../components/LogoTile'
 // Symbol marks (Simon, 2026-12-02), white-on-transparent masks made from
 // each company's own favicon on its site.
@@ -288,7 +289,37 @@ function About() {
     },
     {
       title: 'Frontend Development',
-      description: 'I build my own designs in React and CSS, so what ships matches the design and handoff takes far less time.'
+      description: 'I build my own designs, so what ships matches the design and handoff takes far less time.'
+    }
+  ]
+
+  // How I work (Simon, 2026-12-02). DRAFT copy written from his skills and
+  // role history, for Simon to edit in his own words.
+  const process = [
+    {
+      icon: 'understand',
+      title: 'Understand',
+      description: 'I start with the people and the numbers: interviews, support tickets and data show where the product stalls.'
+    },
+    {
+      icon: 'define',
+      title: 'Define',
+      description: 'I turn what I learn into one clear problem and a measure of success the team agrees on.'
+    },
+    {
+      icon: 'explore',
+      title: 'Explore and prototype',
+      description: 'I sketch several directions and test the strongest as clickable prototypes with real users.'
+    },
+    {
+      icon: 'build',
+      title: 'Design and build',
+      description: 'I design the final screens in the design system and build the front end myself, so it ships as designed.'
+    },
+    {
+      icon: 'measure',
+      title: 'Measure and improve',
+      description: 'After launch I follow the data and feedback, and keep improving what matters most.'
     }
   ]
 
@@ -357,6 +388,16 @@ function About() {
               />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How I work: the design process as a scroll-filled timeline */}
+      <section id="process" className={styles.section}>
+        <div className={styles.container}>
+          <ScrollAnimation>
+            <h2 className={`${styles.label} ${styles.labelCentered}`}>How I work</h2>
+          </ScrollAnimation>
+          <ProcessTimeline steps={process} />
         </div>
       </section>
 

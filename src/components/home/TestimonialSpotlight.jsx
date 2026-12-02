@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './TestimonialSpotlight.module.css'
 
 /**
@@ -25,6 +25,27 @@ function TestimonialSpotlight({ items }) {
     setI(n)
   }
   const next = () => go((i + 1) % items.length)
+  const back = () => go((i - 1 + items.length) % items.length)
+
+  // Side swipe on touch screens (Simon, 2026-12-02): swipe left for the next
+  // quote, right for the one before. Only a clearly sideways move of 40px+
+  // counts, so scrolling the page up and down never switches the quote.
+  const touch = useRef(null)
+  const onTouchStart = (e) => {
+    const t = e.touches[0]
+    touch.current = { x: t.clientX, y: t.clientY }
+  }
+  const onTouchEnd = (e) => {
+    const start = touch.current
+    touch.current = null
+    if (!start || items.length < 2) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    if (dx < 0) next()
+    else back()
+  }
 
   // Drop .is-hiding once the fade is done, so that slide resets to its
   // lowered, blurred start and can rise again next time.
@@ -39,6 +60,9 @@ function TestimonialSpotlight({ items }) {
       className={styles.card}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => { touch.current = null }}
     >
       <div className={styles.figure}>
         <div className={styles.stack}>

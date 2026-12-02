@@ -3,10 +3,21 @@ import { useReducedMotion } from './motion'
 import styles from './IntroLoader.module.css'
 
 const SEEN_KEY = 'intro-seen'
-const MIN_MS = 1600 // the count never runs faster than this, so it reads
+// Always exactly 3s on screen before the fade starts (Simon, 2026-12-02; was a
+// 1.5s minimum tied to real loading). The count runs 0→100 over COUNT_MS,
+// then a HOLD_MS pause at 100%: 2850 + 150 = 3000.
+const COUNT_MS = 2850
+const HOLD_MS = 150
 const FADE_MS = 450 // overlay fade-out
-const MAX_WAIT_MS = 3000 // never hold visitors longer than this, loaded or not
 const TICKS = 72
+// Tick geometry in the 320 viewBox: every tick starts at the same inner
+// radius (y 48) and grows outward from SHORT to LONG as the fill passes it.
+const INNER_Y = 48
+const SHORT = 14
+const LONG = 36
+// The grow is spread over this many ticks, so the leading edge is a smooth
+// ramp (short → long) rather than one tick switching on.
+const RAMP = 5
 
 // Ease-out: quick start, gentle landing (no bounce).
 const easeOut = (t) => 1 - Math.pow(1 - t, 3)
@@ -15,11 +26,11 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3)
  * IntroLoader — first-load intro (Simon, 2026-12-02, after a tick-ring
  * reference): a ring of 72 short ticks fills clockwise from the top while a
  * percentage counts up in the middle, then the overlay fades to reveal the
- * site. Monochrome: lit ticks are the primary ink, the rest sit faint.
+ * site. Loaded ticks are long and full ink; not-yet-loaded ticks are short
+ * and faint; each tick grows smoothly from short to long as the fill passes
+ * it (Simon, 2026-12-02). Monochrome, no brand hue.
  *
- * The count is tied to real loading: it eases toward 90% over at least
- * MIN_MS, holds there until the page and its fonts are ready (at most
- * MAX_WAIT_MS), then finishes.
+ * The count runs on a fixed clock (always 3s), not on real loading.
  * Shows once per browser session, locks scroll while visible, and is skipped
  * entirely under reduced motion.
  */
@@ -51,38 +62,17 @@ function IntroLoader() {
       return
     }
 
-    let ready = false
-    const pageLoaded =
-      document.readyState === 'complete'
-        ? Promise.resolve()
-        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }))
-    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve()
-    Promise.all([pageLoaded, fontsReady]).then(() => {
-      ready = true
-    })
-    // Safety net: on a slow connection the page's load event can take far
-    // longer than any intro should, so finish anyway after MAX_WAIT_MS.
-    const readyTimer = setTimeout(() => {
-      ready = true
-    }, MAX_WAIT_MS)
-
     const start = performance.now()
-    let finishFrom = null // time the final 90→100 run started
     let raf = 0
     let fadeTimer = 0
     let goneTimer = 0
 
     const tick = (now) => {
-      const t = Math.min(1, (now - start) / MIN_MS)
-      let value = 90 * easeOut(t)
-      if (t >= 1 && ready) {
-        if (finishFrom === null) finishFrom = now
-        value = 90 + 10 * easeOut(Math.min(1, (now - finishFrom) / 300))
-      }
+      const value = 100 * easeOut(Math.min(1, (now - start) / COUNT_MS))
       setPct(value)
       if (value >= 100) {
-        fadeTimer = setTimeout(() => setPhase('done'), 150)
-        goneTimer = setTimeout(() => setPhase('gone'), 150 + FADE_MS)
+        fadeTimer = setTimeout(() => setPhase('done'), HOLD_MS)
+        goneTimer = setTimeout(() => setPhase('gone'), HOLD_MS + FADE_MS)
         return
       }
       raf = requestAnimationFrame(tick)
@@ -91,7 +81,6 @@ function IntroLoader() {
 
     return () => {
       cancelAnimationFrame(raf)
-      clearTimeout(readyTimer)
       clearTimeout(fadeTimer)
       clearTimeout(goneTimer)
     }
@@ -110,7 +99,8 @@ function IntroLoader() {
 
   if (phase === 'gone') return null
 
-  const lit = Math.round((pct / 100) * TICKS)
+  // Fill front, in ticks. Runs RAMP past the end so the last ticks finish growing at 100%.
+  const front = (pct / 100) * (TICKS + RAMP)
 
   return (
     <div
@@ -121,15 +111,7 @@ function IntroLoader() {
       <div className={styles.ring}>
         <svg className={styles.ticks} viewBox="0 0 320 320">
           {Array.from({ length: TICKS }, (_, i) => (
-            <line
-              key={i}
-              x1="160"
-              y1="12"
-              x2="160"
-              y2="48"
-              className={i < lit ? styles.on : styles.off}
-              transform={`rotate(${(i * 360) / TICKS} 160 160)`}
-            />
+            <TickLine key={i} i={i} grow={easeOut(Math.min(1, Math.max(0, (front - i) / RAMP)))} />
           ))}
         </svg>
         <div className={styles.label}>
@@ -138,6 +120,21 @@ function IntroLoader() {
         </div>
       </div>
     </div>
+  )
+}
+
+// One tick: `grow` 0 = short and faint (not loaded), 1 = long and full ink.
+function TickLine({ i, grow }) {
+  const len = SHORT + (LONG - SHORT) * grow
+  return (
+    <line
+      x1="160"
+      y1={INNER_Y - len}
+      x2="160"
+      y2={INNER_Y}
+      strokeOpacity={0.16 + 0.84 * grow}
+      transform={`rotate(${(i * 360) / TICKS} 160 160)`}
+    />
   )
 }
 

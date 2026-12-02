@@ -42,6 +42,36 @@
   );
 }
 
+/* Cursor light (Simon, 2026-12-02): a soft blurred light that follows the
+   pointer over the card's colour field. A fixed-size circle moved with
+   transform (set per frame in SkillCard.jsx), so moving it never repaints;
+   it fades in and out with opacity. Above the scrim, under the type.
+   Hover-capable pointers only. */
+.light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle closest-side,
+    var(--transparent-light-16) 0%,
+    var(--transparent-light-8) 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card.lit .light {
+    opacity: 1;
+  }
+}
+
 /* The middle space: the icon sits centred between title and description. */
 .iconSlot {
   position: relative;
@@ -67,6 +97,182 @@
 }
 .art * {
   vector-effect: non-scaling-stroke;
+}
+
+/* Drawing motion (Simon, 2026-12-02). Each drawing tags its moving parts
+   with data-part and sets --tx/--ty/--r/--s/--sy/--o/--d (SkillArt.jsx).
+   Since Simon's 2026-12-02 ask ("animate at all times on repeat") the motion
+   no longer waits for hover: SkillCard.jsx loops it while the card is on
+   screen (in, hold, out, rest). Out is the exact reverse of in: same length,
+   the easing played backwards, and the stagger reversed (--dr = last delay
+   minus own delay, set by SkillCard.jsx), so the last part in is the first
+   part out. Off under reduced motion. */
+/* Apple-like feel (Simon, 2026-12-02: "more bold, longer, more Apple"): a
+   soft spring (damping 0.82, about 0.75s response) sampled into linear().
+   It overshoots about 1% and settles slowly, so it feels physical without
+   bouncing. --art-spring-out is the same curve time-reversed (1 - f(1 - t)),
+   and --art-ease-out reverses --ease-decelerate. Local to the skill art. */
+.art {
+  --art-spring: linear(0, 0.037, 0.125, 0.238, 0.36, 0.479, 0.588, 0.683, 0.763, 0.829, 0.881, 0.921, 0.952, 0.974, 0.989, 0.999, 1.006, 1.009, 1.011, 1.011, 1.01, 1.009, 1.008, 1.007, 1.005, 1.004, 1.003, 1.002, 1.002, 1.001, 1.001, 1);
+  --art-spring-out: linear(0, -0.001, -0.001, -0.002, -0.002, -0.003, -0.004, -0.005, -0.007, -0.008, -0.009, -0.01, -0.011, -0.011, -0.009, -0.006, 0.001, 0.011, 0.026, 0.048, 0.079, 0.119, 0.171, 0.237, 0.317, 0.412, 0.521, 0.64, 0.762, 0.875, 0.963, 1);
+  --art-ease-out: cubic-bezier(0.7, 0, 0.84, 0);
+  --art-in: 1400ms;
+}
+
+.art [data-part] {
+  transform-box: fill-box;
+  transform-origin: var(--o, 50% 50%);
+  opacity: var(--op0, 1);
+  /* --dur: a part's own length (Design Systems' rhythm), else --art-in. */
+  transition:
+    transform var(--dur, var(--art-in)) var(--art-spring-out) var(--dr, 0ms),
+    opacity var(--dur, var(--art-in)) var(--art-ease-out) var(--dr, 0ms);
+}
+
+/* A part that starts smaller than drawn (--s0, e.g. 0 for a fill that grows
+   out from its centre). Only parts that set it get a rest transform. */
+.art [data-part][style*="--s0"] {
+  /* Same function list as the hover transform, so the browser tweens each
+     function; a lone scale(0) can't be blended into the list and snaps. */
+  transform: translate(0px, 0px) rotate(0deg) scale(var(--s0)) scaleX(1) scaleY(1);
+}
+
+/* A part that starts squashed sideways (--sx0, e.g. 0 for Prototyping's
+   reveal masks that grow from their left edge). */
+.art [data-part][style*="--sx0"] {
+  transform: translate(0px, 0px) rotate(0deg) scale(1) scaleX(var(--sx0)) scaleY(1);
+}
+
+.art [data-flow] {
+  transition: stroke-dashoffset var(--art-in) var(--art-ease-out);
+}
+
+.art [data-dim] {
+  transition: stroke-opacity var(--art-in) var(--art-ease-out);
+}
+
+/* Draw-in lines (UI Design trial): hidden at rest, then each one draws
+   itself from its start, staggered by --d; undraws in reverse. */
+.art [data-draw] {
+  /* --len is the path's on-screen length (SkillArt.jsx); hidden until set. */
+  stroke-dasharray: var(--len, 0 1000px);
+  stroke-dashoffset: var(--len, 0);
+  transition: stroke-dashoffset var(--art-in) var(--art-ease-out) var(--dr, 0ms);
+}
+
+.card.hovered .art [data-part] {
+  transform:
+    translate(var(--tx, 0px), var(--ty, 0px))
+    rotate(var(--r, 0deg))
+    scale(var(--s, 1))
+    scaleX(var(--sx, 1))
+    scaleY(var(--sy, 1));
+  opacity: var(--op, 1);
+  transition:
+    transform var(--dur, var(--art-in)) var(--art-spring) var(--d, 0ms),
+    opacity var(--dur, var(--art-in)) var(--ease-decelerate) var(--d, 0ms);
+}
+
+/* UI Design's outer frame steps back while the spiral comes forward. */
+.card.hovered .art [data-dim] {
+  stroke-opacity: 0.25;
+  transition: stroke-opacity var(--art-in) var(--ease-decelerate);
+}
+
+.card.hovered .art [data-draw] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--art-in) var(--ease-decelerate) var(--d, 0ms);
+}
+
+/* Pause motions, per drawing ([data-idle] + the idle() helper in
+   SkillArt.jsx; Simon, 2026-12-03): the main motion is the big, disruptive
+   one; in each pause (`holding` = finished, `resting` = at the start) the
+   drawing runs one slow, soothing motion of its own, once over the pause, and
+   is back at rest just as the pause ends. Parts with --i / --st start one
+   after another and all end together. Slow sine easing, small sizes. */
+.card:is(.holding, .resting) .art [data-idle] {
+  animation-duration: calc(var(--pause, 3000ms) - var(--i, 0) * var(--st, 0ms));
+  animation-delay: calc(var(--i, 0) * var(--st, 0ms));
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-fill-mode: both;
+}
+.card:is(.holding, .resting) .art [data-idle="rock"] { animation-name: artRock; }
+.card:is(.holding, .resting) .art [data-idle="settle"] { animation-name: artSettle; }
+.card:is(.holding, .resting) .art [data-idle="beat"] { animation-name: artBeat; }
+.card:is(.holding, .resting) .art [data-idle="focus"] { animation-name: artFocus; }
+.card:is(.holding, .resting) .art [data-idle="ripple"] { animation-name: artRipple; }
+.card:is(.holding, .resting) .art [data-idle="float"] { animation-name: artFloat; }
+
+/* Turns one way, then a smaller way back, then rests (AI, UX, UI). */
+@keyframes artRock {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(var(--amp, 3deg)); }
+  75% { transform: rotate(calc(var(--amp, 3deg) * -0.5)); }
+}
+/* Sinks a little onto its base and rises (Design Systems). */
+@keyframes artSettle {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 0.975); }
+}
+/* A soft pulse (Prototyping's three versions). */
+@keyframes artBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+/* Eases 2px inward along its direction (Research brackets). */
+@keyframes artFocus {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(calc(var(--fx, 0) * 2px), calc(var(--fy, 0) * 2px)); }
+}
+/* Rises 6% from its base (Data bars). */
+@keyframes artRipple {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.06); }
+}
+/* Hovers up, then a smaller way down, then rests: the same shape and
+   timing as artRock (Frontend layers, all together). */
+@keyframes artFloat {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-3px); }
+  75% { transform: translateY(1.5px); }
+}
+
+/* Prototyping's dashed branches flow forward. */
+.card.hovered .art [data-flow] {
+  stroke-dashoffset: -30;
+  transition: stroke-dashoffset var(--art-in) var(--ease-decelerate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art [data-part],
+  .art [data-flow],
+  .art [data-dim] {
+    transition: none;
+  }
+
+  .card.hovered .art [data-dim] {
+    stroke-opacity: 1;
+  }
+
+  .card.hovered .art [data-part] {
+    transform: none;
+    opacity: var(--op0, 1);
+  }
+
+  .card.hovered .art [data-flow] {
+    stroke-dashoffset: 0;
+  }
+
+  /* No loop here, so show each drawing finished: lines drawn, Prototyping's
+     branches filled solid. */
+  .art [data-draw] {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .art [data-part][style*="--sx0"] {
+    transform: none;
+  }
 }
 
 .title {

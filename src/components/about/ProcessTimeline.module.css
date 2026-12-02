@@ -1,0 +1,192 @@
+/* ProcessTimeline: "How I work" (Simon, 2026-12-02). Steps alternate around a
+   thin centre line (drawing left, text right); the line fills with ink as you scroll and the step it has
+   reached turns its drawing and dot to ink (no row background, Simon 2026-12-02). Flat, monochrome, 8px radius. */
+
+/* Holds the line and the list side by side (the line can't sit inside the <ol>). */
+.timeline {
+  position: relative;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Lots of air between steps (Simon, 2026-12-02; was 8). */
+  gap: var(--space-128);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The quiet track and its ink fill, both centred on the node column.
+   Top and heights come from the scroll code (--fill-top, --track-height,
+   --fill-height). */
+.track,
+.fill {
+  position: absolute;
+  z-index: 1;
+  top: var(--fill-top, 0);
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.track {
+  height: var(--track-height, 0);
+  background: var(--border-color-primary);
+}
+
+.fill {
+  height: var(--fill-height, 0);
+  background: var(--accent);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--space-48) minmax(0, 1fr);
+  grid-template-areas: "art node text";
+  align-items: center;
+  /* Air either side of the line: 24 (half the node column) + 80 = 104px
+     (Simon, 2026-12-02; was 24 + 32). Back to 32 below 1024px so the 48px
+     titles keep room. */
+  column-gap: var(--space-80);
+  padding: var(--space-32);
+}
+
+/* Drawing on the left of the line, as large as the skill-card art (Simon,
+   2026-12-02; was a 56px icon tile). Faint until the line reaches the step. */
+.artSide {
+  grid-area: art;
+  display: flex;
+  justify-content: flex-end;
+  color: var(--text-color-quaternary);
+  transition: color var(--dur-slow) var(--ease-standard);
+}
+
+.art {
+  width: 192px;
+  height: 192px;
+  overflow: visible;
+}
+
+.art * {
+  vector-effect: non-scaling-stroke;
+}
+
+.reached .artSide {
+  color: var(--text-color-primary);
+}
+
+.node {
+  position: relative;
+  z-index: 2;
+  grid-area: node;
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-color-tertiary);
+  transition: background-color var(--dur-slow) var(--ease-standard);
+}
+
+.reached .node {
+  background: var(--accent);
+}
+
+.textSide {
+  grid-area: text;
+  max-width: 560px;
+}
+
+.title {
+  margin: 0 0 var(--space-8);
+  color: var(--text-color-primary);
+  /* 32 title in primary, 32 text in tertiary: one size, two tones (Simon,
+     2026-12-02; tried 48 / 32, 32 / 16, 48 / 24, 18 / 16). */
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-32);
+  letter-spacing: var(--tracking-32);
+  text-wrap: balance;
+}
+
+.description {
+  margin: 0;
+  color: var(--text-color-tertiary);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-32);
+  letter-spacing: var(--tracking-32);
+  text-wrap: pretty;
+}
+
+@media (max-width: 1023px) {
+  .step {
+    column-gap: var(--space-32);
+  }
+}
+
+/* Phones: the line moves to the left, every step reads top to bottom. */
+@media (max-width: 640px) {
+  /* Phones: section titles are 24 here, so steps step down to 24 / 16. */
+  .list {
+    gap: var(--space-48);
+  }
+
+  .title {
+    margin-bottom: var(--space-8);
+    font-family: inherit;
+    font-size: var(--text-2xl);
+    font-variation-settings: "opsz" var(--opsz-24);
+    line-height: var(--leading-24);
+    letter-spacing: var(--tracking-24);
+  }
+
+  .description {
+    font-family: inherit;
+    font-size: var(--text-base);
+    font-variation-settings: "opsz" var(--opsz-text);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
+  }
+
+  .track,
+  .fill {
+    left: calc(var(--space-16) + 6px);
+  }
+
+  .step {
+    grid-template-columns: 12px minmax(0, 1fr);
+    grid-template-areas:
+      "node art"
+      ". text";
+    column-gap: var(--space-16);
+    row-gap: var(--space-16);
+    padding: var(--space-16);
+  }
+
+  .step .node {
+    align-self: center;
+  }
+
+  .artSide {
+    justify-content: flex-start;
+  }
+
+  .art {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artSide,
+  .node {
+    transition: none;
+  }
+}

@@ -11,6 +11,8 @@
      the card (Simon, 2026-12-02; was Savee's 1152, which left 128px empty). */
   max-width: 1024px;
   margin: 0 auto;
+  /* Page scroll and pinch-zoom stay native; sideways moves are left for the swipe. */
+  touch-action: pan-y pinch-zoom;
   padding: 56px 64px;          /* Savee py-14 px-16 */
   border-radius: 32px;         /* Savee rounded-4xl */
   background: var(--surface-color-secondary);

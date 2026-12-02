@@ -11,6 +11,7 @@ import TestimonialCard from '../components/cards/TestimonialCard'
 import TestimonialSpotlight from '../components/home/TestimonialSpotlight'
 import { TESTIMONIALS } from '../data/testimonials'
 import SkillCard from '../components/cards/SkillCard'
+import ProcessTimeline from '../components/about/ProcessTimeline'
 import { StatCard, StatGrid, Sparkline, TrendChart } from '../components/charts'
 import Avatar from '../components/Avatar'
 import Atmosphere from '../components/home/hero/Atmosphere'
@@ -1817,6 +1818,16 @@ function StyleGuide() {
               <div>
                 <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Testimonial spotlight · front page (after savee.com)</p>
                 <TestimonialSpotlight items={TESTIMONIALS} />
+              </div>
+              <div>
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Process timeline · About (line fills on scroll, reached steps' drawings turn to ink)</p>
+                <ProcessTimeline
+                  steps={[
+                    { icon: 'understand', title: 'Understand', description: 'Interviews, support tickets and data show where the product stalls.' },
+                    { icon: 'define', title: 'Define', description: 'One clear problem and a measure of success the team agrees on.' },
+                    { icon: 'explore', title: 'Explore and prototype', description: 'Several directions, the strongest tested as clickable prototypes.' },
+                  ]}
+                />
               </div>
             </ComponentSection>
 

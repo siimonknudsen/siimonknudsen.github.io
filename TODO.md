@@ -5,6 +5,11 @@ never fabricate his real data). Check this at session start; prune when done.
 
 ## Waiting on Simon
 
+- [ ] **Skill card pause motions: polish** (2026-12-03). Every drawing has a first
+  take of its calm pause motion (SkillArt `idle()` + SkillCard.module.css
+  `artRock` etc.), hold 5s / rest 6s. Simon will go through them card by card.
+- [ ] **About "How I work" copy** is a draft written by Claude from his roles and
+  skills; Simon said "fine for now" (2026-12-03). Replace with his own words.
 - [ ] **CV PDF** — the About "Download CV" button links to `simon-knudsen-cv.pdf`,
   which doesn't exist in `public/` → live 404 for anyone clicking. Either drop the
   real PDF in `public/` (keep that exact filename) or remove the button.
