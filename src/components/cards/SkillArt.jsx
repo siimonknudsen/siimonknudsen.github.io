@@ -135,9 +135,8 @@ const LINE_ABSTRACT = {
   // 2026-12-02; was 6, a flow with a loop back, and before that 22 and 18).
   // Lines run circle edge to circle edge, so none shows inside a circle.
   // Hover: one route fills with ink, top to a leaf (UX_PATH).
-  // Pause motion (off for now): the tree sways a little from its root, like a mobile.
   'UX Design': (
-    <g {...idle('rock', { o: '60px 18px', vb: true, amp: '2deg', off: true })}>
+    <>
       {UX_EDGES.map(([a, b]) => {
         const [ax, ay] = UX_TREE[a]
         const [bx, by] = UX_TREE[b]
@@ -160,7 +159,7 @@ const LINE_ABSTRACT = {
           {...m({ s0: 0, s: 1, d: k * UX_FILL_STEP })}
         />
       ))}
-    </g>
+    </>
   ),
   // Golden rectangles with their arcs: proportion (Simon's pick, /skill-art
   // UI 4, 2026-12-02). Motion in three beats (Simon, 2026-12-03): the whole
