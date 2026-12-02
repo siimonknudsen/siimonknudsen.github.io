@@ -5,7 +5,7 @@ import { LazyMotion } from 'motion/react'
 import Home from './pages/Home'
 import { markPageNav } from './lib/pageNav'
 // Non-landing routes are code-split: each becomes its own chunk loaded on first
-// visit, so the heavy internal pages (StyleGuide/MotionLab) no longer ship in
+// visit, so the heavy internal pages (e.g. StyleGuide) no longer ship in
 // the initial bundle. Home stays eager (it's the landing page). The global
 // header/footer remain mounted during navigation, so a null Suspense
 // fallback is seamless (no layout flash).
@@ -18,22 +18,16 @@ const importProjectPage = () => import('./pages/ProjectPage')
 const importArchive = () => import('./pages/Archive')
 const importAbout = () => import('./pages/About')
 const importStyleGuide = () => import('./pages/StyleGuide')
-const importMotionLab = () => import('./pages/MotionLab')
-const importHeroLab = () => import('./pages/HeroLab')
-const importHomeLab = () => import('./pages/HomeLab')
 const importNotFound = () => import('./pages/NotFound')
 
 const ProjectPage = lazy(importProjectPage)
 const Archive = lazy(importArchive)
 const About = lazy(importAbout)
 const StyleGuide = lazy(importStyleGuide)
-const MotionLab = lazy(importMotionLab)
-const HeroLab = lazy(importHeroLab)
-const HomeLab = lazy(importHomeLab)
 const NotFound = lazy(importNotFound)
 
 // The routes a visitor is most likely to reach (nav + footer + project cards),
-// prefetched on idle. (MotionLab / NotFound are rare — left on
+// prefetched on idle. (NotFound is rare — left on
 // demand so the idle warm-up stays lean.)
 const PREFETCH_IMPORTS = [
   importArchive,
@@ -121,9 +115,6 @@ function AnimatedRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/style-guide" element={<StyleGuide />} />
         <Route path="/design-system" element={<StyleGuide />} />
-        <Route path="/motion-lab" element={<MotionLab />} />
-        <Route path="/hero-lab" element={<HeroLab />} />
-        <Route path="/home-lab" element={<HomeLab />} />
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

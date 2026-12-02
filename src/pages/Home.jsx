@@ -15,8 +15,8 @@ function Home() {
   return (
     <>
       {/* The hero from Figma 140:5298: photos inside the statement (2026-12-01).
-          The previous halo hero (Hero.jsx, HeroExplorer.jsx) stays in the repo
-          for rollback. The "Worked at" logos sit at the bottom of the photo. */}
+          The previous halo hero and the hero labs were removed 2026-12-02
+          (in git history if ever needed). The "Worked at" logos sit at the bottom of the photo. */}
       <InlineHero afterWipe={afterWipe} footer={<WorkedAt revealDelay={1400 + (afterWipe ? WIPE_CLEAR_MS : 0)} onMedia />} />
 
       <section id="projects" className={styles.section}>

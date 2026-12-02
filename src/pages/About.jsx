@@ -9,9 +9,7 @@ import adserviceLogo from '../assets/logos/ad-service.png'
 import { LenusMark, BeefitLogo, ZliideLogo } from '../components/home/WorkedAtLogos'
 import { AVATAR_SRC, onAvatarError } from '../lib/avatar'
 import skill1 from '../assets/skills/skill-1.webp'
-import skill2 from '../assets/skills/skill-2.webp'
 import skill3 from '../assets/skills/skill-3.webp'
-import skill4 from '../assets/skills/skill-4.webp'
 import styles from './About.module.css'
 
 // Simon's own roles and dates, newest first. Each job opens to two parts
@@ -36,15 +34,18 @@ const EXPERIENCE = [
     // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
     intro:
       'Designing the world’s leading online health coaching platform end to end: user research, UI, user testing, developer handoff, and QA, working closely with product and engineering to drive a cohesive design vision across coach acquisition, productivity, retention, and growth.',
-    // Key projects: plain one-line explanations, facts from the LinkedIn
-    // highlights only (Simon, 2026-12-02).
+    // Key projects: a plain title, then one sentence on what it was and what
+    // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
     projects: [
-      ['Coach Onboarding Portal', 'the sign-up flow every new coach goes through, in every country.'],
-      ['Lena AI', 'an AI assistant that helps coaches do their best work in less time.'],
-      ['Lenus Care', 'medical GLP-1 treatment that clients get alongside their coaching, all in the app.'],
-      ['Food Diary Overview', 'shows coaches what each client eats: calories, macros, recipes and ingredients.'],
-      ['Courses & Training Plans', 'lets coaches add articles, visuals and text to a training plan.'],
-      ['Design system', 'the shared building blocks the whole product is designed with.'],
+      ['Coach sign-up', 'I designed the sign-up and onboarding flow every new coach goes through, in every country.'],
+      ['Client sign-up', 'I designed the sign-up journey every new client goes through, from the first screen until they’re inside the app.'],
+      ['Lena, the AI assistant', 'I designed Lena, an AI assistant inside Lenus that helps coaches do their best work in less time.'],
+      ['Lenus Care', 'I designed how clients get medical GLP-1 treatment alongside their coaching, all inside the app.'],
+      ['HSA/FSA payments', 'I designed how US clients can pay for one-on-one coaching with their health savings or flexible spending account.'],
+      ['Food diary for coaches', 'I designed the overview where coaches see what each client eats: calories, macros, recipes and ingredients.'],
+      ['Meal plan builder', 'I designed the tool coaches use to plan their clients’ meals, with shared meal plans and ingredients built from other ingredients.'],
+      ['Courses and training plans', 'I designed the tools coaches use to add articles, images and text to their clients’ training plans.'],
+      ['Design system', 'I worked on the shared components and styles the whole Lenus product is designed with.'],
     ],
   },
   {
@@ -57,12 +58,12 @@ const EXPERIENCE = [
     // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
     intro:
       'I designed and built fully customized, branded mobile apps for coaches, owning each one end to end from user research and UX through UI design and launch. Every app was shaped around the coach’s brand, content, and the way they actually work with clients, so they had something genuinely their own rather than an off-the-shelf product.',
-    // Key projects: plain one-line explanations, facts from the LinkedIn
-    // highlights only (Simon, 2026-12-02).
+    // Key projects: a plain title, then one sentence on what it was and what
+    // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
     projects: [
-      ['Coaching apps', 'custom, branded mobile apps for individual fitness coaches and their clients.'],
-      ['Coach websites', 'websites for coaches, designed and built in WordPress.'],
-      ['Platform design', 'interface work across the wider platform before Lenus acquired Beefit.'],
+      ['Branded coaching apps', 'I designed custom mobile apps for individual fitness coaches, each one in the coach’s own brand.'],
+      ['Coach websites', 'I designed and built websites for fitness coaches in WordPress.'],
+      ['The Beefit platform', 'I designed screens across the wider Beefit platform, before Lenus acquired it.'],
     ],
   },
   {
@@ -75,13 +76,13 @@ const EXPERIENCE = [
     // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
     intro:
       'I designed across Zliide’s platform to improve the physical fashion retail experience, working on everything from the customer-facing app to the internal tools that stores and brands rely on. I owned this work end to end, from user research through UI design and developer handoff.',
-    // Key projects: plain one-line explanations, facts from the LinkedIn
-    // highlights only (Simon, 2026-12-02).
+    // Key projects: a plain title, then one sentence on what it was and what
+    // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
     projects: [
-      ['In-store ordering app', 'lets shoppers order an item that\'s out of stock, right there in the store.'],
-      ['Zliide.com', 'the company\'s own website.'],
-      ['Store performance dashboard', 'shows fashion brands and store staff how their stores are doing.'],
-      ['Internal dashboard', 'gives Zliide\'s own team an overview of the business and product.'],
+      ['In-store ordering app', 'I designed the app that lets shoppers order an item that’s out of stock, right there in the store.'],
+      ['Zliide website', 'I designed Zliide’s own company website.'],
+      ['Store performance dashboard', 'I designed a dashboard that shows fashion brands and store staff how their stores are doing.'],
+      ['Internal dashboard', 'I designed the dashboard Zliide’s own team uses to follow the business and the product.'],
     ],
   },
   {
@@ -95,11 +96,11 @@ const EXPERIENCE = [
     // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
     intro:
       'Took on freelance design and development work alongside my main roles, handling each project hands-on.',
-    // Key projects: plain one-line explanations, facts from the LinkedIn
-    // highlights only (Simon, 2026-12-02).
+    // Key projects: a plain title, then one sentence on what it was and what
+    // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
     projects: [
-      ['Sydhavnsbølgen website', 'for a community radio station in Aarhus where DJs and podcasters host their own shows.'],
-      ['Zliide staff app', 'an iPad app for store staff.'],
+      ['Radio station website', 'I built the front end of the website for Sydhavnsbølgen, a community radio station in Aarhus where DJs and podcasters host their own shows.'],
+      ['Zliide staff app', 'I designed an iPad app for the staff in stores that use Zliide.'],
     ],
   },
   {
@@ -112,20 +113,21 @@ const EXPERIENCE = [
     // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
     intro:
       'I designed across Adservice’s affiliate marketing platform, working on everything from public-facing websites to self-service tools and campaign work for major European telecom brands. I covered the full process, from user research and UX through UI design and front-end implementation.',
-    // Key projects: plain one-line explanations, facts from the LinkedIn
-    // highlights only (Simon, 2026-12-02).
+    // Key projects: a plain title, then one sentence on what it was and what
+    // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
     projects: [
-      ['Adservice.com and LeadPlatform', 'the company website and its lead generation product site.'],
-      ['Self-service tool', 'lets advertisers set up and run affiliate campaigns themselves.'],
-      ['Contest and comparison sites', 'game-based contest sites for telecom campaigns, and price comparison sites for publishers.'],
-      ['Campaign material', 'campaign sites and marketing material for European telecom and media brands.'],
+      ['Company websites', 'I designed Adservice’s website and the site for LeadPlatform, its lead generation product.'],
+      ['Self-service campaign tool', 'I designed a tool that lets advertisers set up and run their own affiliate campaigns.'],
+      ['Contest and comparison sites', 'I designed game-based contest sites for telecom campaigns, and price comparison sites for publishers.'],
+      ['Campaign sites', 'I designed campaign sites and marketing material for European telecom and media brands.'],
     ],
   },
 ]
 
-// The four card backgrounds, cycled across the eight skills the way the Figma
-// grid alternates them.
-const SKILL_BACKGROUNDS = [skill1, skill4, skill2, skill3, skill4, skill2, skill3, skill1]
+// Card backgrounds, cycled across the eight skills. For now only the two
+// darker ones, alternating (Simon, 2026-12-02): skill-2 and skill-4 were the
+// light ones the white title vanished on (files kept in src/assets/skills).
+const SKILL_BACKGROUNDS = [skill1, skill3]
 
 // Deliberately employer-agnostic: an About page outlives any one job, and a bio
 // that leads with the current role reads as a LinkedIn summary and dates itself
@@ -190,7 +192,8 @@ function ExperienceRow({ job, open, onToggle }) {
                 <ul className={styles.roleProjects}>
                   {job.projects.map(([name, what]) => (
                     <li key={name}>
-                      <span className={styles.roleProjectName}>{name}:</span> {what}
+                      <span className={styles.roleProjectName}>{name}</span>
+                      <span className={styles.roleProjectWhat}>{what}</span>
                     </li>
                   ))}
                 </ul>
@@ -253,39 +256,40 @@ function About() {
   //    thread running through three employers (Zliide's brand dashboard and
   //    internal dashboard, the Lenus food diary, Adservice's self-service
   //    interface) that the old set never named.
-  // Copy still names methods and tools rather than asserting outcomes.
+  // Copy (Simon, 2026-12-02): plain words, each one says what the skill does
+  // for a business, and fits 2 lines on the card.
   const skills = [
     {
       title: 'UX Design',
-      description: 'User flows, information architecture and journey mapping — the structure before anything is drawn.'
+      description: 'Clear flows, so fewer people drop off.'
     },
     {
       title: 'UI Design',
-      description: 'Layout, type, colour and interaction states, built in Figma as components, not one-off screens.'
+      description: 'Clean screens people find easy to trust.'
     },
     {
       title: 'Design Systems',
-      description: 'Tokens, components and usage rules, kept in sync with the code that actually implements them.'
+      description: 'Shared building blocks to ship faster.'
     },
     {
       title: 'Prototyping',
-      description: 'Clickable and coded prototypes for testing flows and interaction detail before engineering commits.'
+      description: 'Testing ideas early, so less work is wasted.'
     },
     {
       title: 'User Research & Testing',
-      description: 'Interviews, usability sessions and behavioural data behind each decision.'
+      description: 'Real user insight instead of guesswork.'
     },
     {
       title: 'AI Product Design',
-      description: 'Designing assistants and AI features into an existing product, where the output is probabilistic.'
+      description: 'AI features people actually trust and use.'
     },
     {
       title: 'Data-Heavy Interfaces',
-      description: 'Dashboards and reporting tools that make dense operational data quick to read and act on.'
+      description: 'Dashboards that make data quick to act on.'
     },
     {
       title: 'Frontend Development',
-      description: 'React, CSS and design tokens. I implement my own work, so the detail survives to production.'
+      description: 'I code my designs, so nothing gets lost.'
     }
   ]
 
