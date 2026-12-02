@@ -50,8 +50,10 @@ const m = ({ tx, ty, r, s, s0, sx, sx0, sy, o, d, dur, op, op0, vb } = {}) => ({
 // that type's slow motion once over the pause. Options: i + st stagger parts
 // (each part starts st later and ends with the pause), o is the pivot (vb:
 // in the 120 grid), amp the size, fx / fy a direction.
-const idle = (type, { i, st, o, vb, amp, fx, fy } = {}) => ({
-  'data-idle': type,
+// off: keeps the wrapper and its settings but runs nothing (Simon,
+// 2026-12-03: only AI Product Design and Frontend Development for now).
+const idle = (type, { i, st, o, vb, amp, fx, fy, off } = {}) => ({
+  ...(!off && { 'data-idle': type }),
   style: {
     ...(i != null && { '--i': i }),
     ...(st != null && { '--st': st }),
@@ -116,9 +118,9 @@ function ProtoArt() {
       </g>
       <circle cx="14" cy="60" r="4" {...m({ s: 1.6 })} />
       <circle cx="14" cy="60" r="4" {...PROTO_DOT} {...m({ s0: 0, s: 1.6, d: 400 })} />
-      {/* Pause motion: the three versions pulse softly, top to bottom. */}
+      {/* Pause motion (off for now): the three versions pulse softly, top to bottom. */}
       {[30, 60, 90].map((y, i) => (
-        <g key={`e${y}`} {...idle('beat', { i, st: '260ms' })}>
+        <g key={`e${y}`} {...idle('beat', { i, st: '260ms', off: true })}>
           <circle cx="104" cy={y} r="4" {...m({ tx: 4, ty: r2((y - 60) * 0.35), s: 2 })} />
           <circle cx="104" cy={y} r="4" {...PROTO_DOT} {...m({ tx: 4, ty: r2((y - 60) * 0.35), s0: 0, s: 2, d: PROTO_FILL[y] })} />
         </g>
@@ -133,9 +135,9 @@ const LINE_ABSTRACT = {
   // 2026-12-02; was 6, a flow with a loop back, and before that 22 and 18).
   // Lines run circle edge to circle edge, so none shows inside a circle.
   // Hover: one route fills with ink, top to a leaf (UX_PATH).
-  // Pause motion: the tree sways a little from its root, like a mobile.
+  // Pause motion (off for now): the tree sways a little from its root, like a mobile.
   'UX Design': (
-    <g {...idle('rock', { o: '60px 18px', vb: true, amp: '2deg' })}>
+    <g {...idle('rock', { o: '60px 18px', vb: true, amp: '2deg', off: true })}>
       {UX_EDGES.map(([a, b]) => {
         const [ax, ay] = UX_TREE[a]
         const [bx, by] = UX_TREE[b]
@@ -179,9 +181,9 @@ const LINE_ABSTRACT = {
           <rect x="12" y="30" width="96" height="60" />
           <path d="M72 30 V90 M72 67 H108" />
           <path d="M72 90 A 60 60 0 0 1 12 30" />
-          {/* Pause motion: the small arc turns a little around its own
+          {/* Pause motion (off for now): the small arc turns a little around its own
               centre, so it slides along its circle. */}
-          <g {...idle('rock', { o: '72px 67px', vb: true, amp: '5deg' })}>
+          <g {...idle('rock', { o: '72px 67px', vb: true, amp: '5deg', off: true })}>
             <path d="M72 30 A 36 36 0 0 1 108 67" />
           </g>
         </g>
@@ -196,12 +198,12 @@ const LINE_ABSTRACT = {
   // each bigger one starts a beat later and grows longer, so they land one
   // after another like a scale being played. (Was all together, Simon: "more
   // bold and homogen"; before that 1.18x, smallest first.)
-  // Pause motion: the circles settle onto the base in a slow wave, smallest
+  // Pause motion (off for now): the circles settle onto the base in a slow wave, smallest
   // first.
   'Design Systems': (
     <>
       {[[8, 0, 900], [16, 140, 1150], [28, 280, 1400], [44, 420, 1700]].map(([r, d, dur]) => (
-        <g key={r} {...idle('settle', { i: [8, 16, 28, 44].indexOf(r), st: '220ms', o: '50% 100%' })}>
+        <g key={r} {...idle('settle', { i: [8, 16, 28, 44].indexOf(r), st: '220ms', o: '50% 100%', off: true })}>
           <circle cx="60" cy={104 - r} r={r} {...m({ s: 1.3, o: '50% 100%', d, dur })} />
         </g>
       ))}
@@ -213,13 +215,13 @@ const LINE_ABSTRACT = {
   // Focus brackets round a dot: zooming in on the real need (Simon's pick,
   // /skill-art Research 5, 2026-12-02). Hover: the brackets close in and the
   // ring widens.
-  // Pause motion: the brackets ease in a touch and back, like focus settling.
+  // Pause motion (off for now): the brackets ease in a touch and back, like focus settling.
   'User Research & Testing': (
     <>
-      <g {...idle('focus', { fx: 1, fy: 1 })}><path d="M20 40 V20 H40" {...m({ tx: 12, ty: 12 })} /></g>
-      <g {...idle('focus', { fx: -1, fy: 1 })}><path d="M80 20 H100 V40" {...m({ tx: -12, ty: 12 })} /></g>
-      <g {...idle('focus', { fx: -1, fy: -1 })}><path d="M100 80 V100 H80" {...m({ tx: -12, ty: -12 })} /></g>
-      <g {...idle('focus', { fx: 1, fy: -1 })}><path d="M40 100 H20 V80" {...m({ tx: 12, ty: -12 })} /></g>
+      <g {...idle('focus', { fx: 1, fy: 1, off: true })}><path d="M20 40 V20 H40" {...m({ tx: 12, ty: 12 })} /></g>
+      <g {...idle('focus', { fx: -1, fy: 1, off: true })}><path d="M80 20 H100 V40" {...m({ tx: -12, ty: 12 })} /></g>
+      <g {...idle('focus', { fx: -1, fy: -1, off: true })}><path d="M100 80 V100 H80" {...m({ tx: -12, ty: -12 })} /></g>
+      <g {...idle('focus', { fx: 1, fy: -1, off: true })}><path d="M40 100 H20 V80" {...m({ tx: 12, ty: -12 })} /></g>
       <circle cx="60" cy="60" r="10" {...m({ s: 1.6, d: 100 })} />
       <circle cx="60" cy="60" r="2" />
     </>
@@ -248,14 +250,14 @@ const LINE_ABSTRACT = {
   ),
   // A dense histogram of thin lines, a bell curve (Simon's pick, /skill-art
   // Data 9, 2026-12-02). Hover: the bars rise in a wave, left to right.
-  // Pause motion: a slow ripple runs through the bars, left to right.
+  // Pause motion (off for now): a slow ripple runs through the bars, left to right.
   'Data-Heavy Interfaces': (
     <>
       {Array.from({ length: 30 }, (_, i) => {
         const x = 16 + i * 3
         const h = 10 + Math.round(60 * Math.exp(-((i - 15) ** 2) / 50))
         return (
-          <g key={i} {...idle('ripple', { i, st: '30ms', o: '50% 100%' })}>
+          <g key={i} {...idle('ripple', { i, st: '30ms', o: '50% 100%', off: true })}>
             <line x1={x} y1="100" x2={x} y2={100 - h} {...m({ sy: 1.35, o: '50% 100%', d: i * 18 })} />
           </g>
         )
