@@ -160,7 +160,9 @@
 .blockParas {
   display: flex;
   flex-direction: column;
-  gap: var(--space-24); /* the jump between paragraphs */
+  /* No space between paragraphs (Simon, 2026-12-03; was 24px): each
+     paragraph still starts on a new line. */
+  gap: 0;
 }
 
 .blockLabel {

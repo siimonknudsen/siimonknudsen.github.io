@@ -74,6 +74,78 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* Constant loops on the drawings (Simon, 2026-12-03). Slow, linear or sine
+   easing, small moves; off under reduced motion. */
+.ripple {
+  animation: ripple 3200ms cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--i) * 260ms);
+}
+@keyframes ripple {
+  0%, 100% { stroke-opacity: 0.35; }
+  30% { stroke-opacity: 1; }
+}
+
+.signal {
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  stroke-width: 1.5;
+  animation: signal 3600ms cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--i) * 300ms);
+}
+@keyframes signal {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  15% { opacity: 1; }
+  70% { stroke-dashoffset: 14; opacity: 1; }
+  85%, 100% { stroke-dashoffset: 14; opacity: 0; }
+}
+
+.point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: point 3600ms cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@keyframes point {
+  0%, 100% { transform: scale(1); }
+  75% { transform: scale(1.25); }
+}
+
+.turn {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: turn 8000ms cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@keyframes turn {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(22.5deg); }
+}
+
+.spin {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: spin 24000ms linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.travel {
+  offset-path: path("M60 60 C 44 36, 16 36, 16 60 C 16 84, 44 84, 60 60 C 76 36, 104 36, 104 60 C 104 84, 76 84, 60 60 Z");
+  offset-rotate: 0deg;
+  transform-box: view-box;
+  offset-anchor: 0 0;
+  animation: travel 9000ms linear infinite;
+}
+@keyframes travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple, .signal, .point, .turn, .spin, .travel { animation: none; }
+  .signal { opacity: 0; }
+  .travel { offset-distance: 12%; }
+}
+
 .reached .artSide {
   color: var(--text-color-primary);
 }

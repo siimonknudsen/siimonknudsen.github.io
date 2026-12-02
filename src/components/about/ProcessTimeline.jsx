@@ -22,12 +22,16 @@ const ART = {
   understand: (
     <>
       <circle cx="92" cy="60" r="3" />
+      {/* Loop: the ripples light up one after another, outward, like sound
+          travelling (Simon, 2026-12-03: constant loops). */}
       {[0, 1, 2, 3, 4].map((i) => {
         const r = 14 + i * 15
         const a = Math.PI * 0.32
         return (
           <path
             key={i}
+            className={styles.ripple}
+            style={{ '--i': i }}
             d={`M${r2(92 - Math.cos(a) * r)} ${r2(60 - Math.sin(a) * r)} A ${r} ${r} 0 0 0 ${r2(92 - Math.cos(a) * r)} ${r2(60 + Math.sin(a) * r)}`}
           />
         )
@@ -40,12 +44,25 @@ const ART = {
       {[16, 38, 60, 82, 104].map((y) => (
         <path key={y} d={`M12 ${y} C 50 ${y}, 60 60, 92 60`} />
       ))}
-      <circle cx="98" cy="60" r="6" />
+      {/* Loop: a short bright stroke runs along each line into the point,
+          one after another. */}
+      {[16, 38, 60, 82, 104].map((y, i) => (
+        <path
+          key={`s${y}`}
+          className={styles.signal}
+          style={{ '--i': i }}
+          pathLength="100"
+          d={`M12 ${y} C 50 ${y}, 60 60, 92 60`}
+        />
+      ))}
+      <circle cx="98" cy="60" r="6" className={styles.point} />
     </>
   ),
   // One shape turning through versions until it lands.
   explore: (
     <>
+      {/* Loop: the versions slowly turn back and forth together. */}
+      <g className={styles.turn}>
       {[0, 1, 2, 3, 4].map((i) => (
         <rect
           key={i}
@@ -57,6 +74,7 @@ const ART = {
           strokeOpacity={i === 4 ? 1 : 0.4}
         />
       ))}
+      </g>
     </>
   ),
   // Shapes inside shapes: designed and built as one system.
@@ -64,7 +82,8 @@ const ART = {
     <>
       <rect x="16" y="16" width="88" height="88" />
       <circle cx="60" cy="60" r="44" />
-      <path d="M60 22 L93 79 H27 Z" />
+      {/* Loop: the triangle turns slowly inside the circle. */}
+      <path d="M60 22 L93 79 H27 Z" className={styles.spin} />
       <circle cx="60" cy="60" r="3" />
     </>
   ),
@@ -72,7 +91,8 @@ const ART = {
   measure: (
     <>
       <path d="M60 60 C 44 36, 16 36, 16 60 C 16 84, 44 84, 60 60 C 76 36, 104 36, 104 60 C 104 84, 76 84, 60 60 Z" />
-      <circle cx="32" cy="42" r="3" />
+      {/* Loop: a dot travels the loop, round and round. */}
+      <circle cx="0" cy="0" r="3" className={styles.travel} />
     </>
   ),
 }

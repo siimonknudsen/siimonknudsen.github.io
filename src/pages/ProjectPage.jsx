@@ -191,8 +191,8 @@ function TextBlock({ label, body, index }) {
   return (
     <Reveal preset="fade-up" className={styles.block} data-section-index={index}>
       <p className={styles.blockLabel}>{label}</p>
-      {/* A blank line in the text starts a new paragraph (Simon, 2026-12-02:
-          2-3 lines, then a break), so long passages read in short pieces. */}
+      {/* A blank line in the text starts a new paragraph on a new line, with
+          no space between (Simon, 2026-12-03; was a 24px jump). */}
       <div className={styles.blockParas}>
         {body.split(/\n\s*\n/).map((para, i) => (
           <p key={i} className={styles.blockBody}>{para}</p>
