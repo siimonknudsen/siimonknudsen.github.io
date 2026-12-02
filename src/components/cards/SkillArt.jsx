@@ -215,13 +215,13 @@ const LINE_ABSTRACT = {
   // Focus brackets round a dot: zooming in on the real need (Simon's pick,
   // /skill-art Research 5, 2026-12-02). Hover: the brackets close in and the
   // ring widens.
-  // Pause motion (off for now): the brackets ease in a touch and back, like focus settling.
+  // Pause motion: the brackets ease in a touch and back, like focus settling.
   'User Research & Testing': (
     <>
-      <g {...idle('focus', { fx: 1, fy: 1, off: true })}><path d="M20 40 V20 H40" {...m({ tx: 12, ty: 12 })} /></g>
-      <g {...idle('focus', { fx: -1, fy: 1, off: true })}><path d="M80 20 H100 V40" {...m({ tx: -12, ty: 12 })} /></g>
-      <g {...idle('focus', { fx: -1, fy: -1, off: true })}><path d="M100 80 V100 H80" {...m({ tx: -12, ty: -12 })} /></g>
-      <g {...idle('focus', { fx: 1, fy: -1, off: true })}><path d="M40 100 H20 V80" {...m({ tx: 12, ty: -12 })} /></g>
+      <g {...idle('focus', { fx: 1, fy: 1 })}><path d="M20 40 V20 H40" {...m({ tx: 12, ty: 12 })} /></g>
+      <g {...idle('focus', { fx: -1, fy: 1 })}><path d="M80 20 H100 V40" {...m({ tx: -12, ty: 12 })} /></g>
+      <g {...idle('focus', { fx: -1, fy: -1 })}><path d="M100 80 V100 H80" {...m({ tx: -12, ty: -12 })} /></g>
+      <g {...idle('focus', { fx: 1, fy: -1 })}><path d="M40 100 H20 V80" {...m({ tx: 12, ty: -12 })} /></g>
       <circle cx="60" cy="60" r="10" {...m({ s: 1.6, d: 100 })} />
       <circle cx="60" cy="60" r="2" />
     </>
