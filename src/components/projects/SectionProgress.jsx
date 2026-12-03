@@ -48,6 +48,10 @@ function SectionProgress({ sections }) {
         return [top, Math.max(1, end - top)]
       })
       setSizes(spans.map(([, h]) => Math.round(h)))
+      // Refit the pill too: below 1024px it is hidden and measures 0.
+      if (label.current && text.current) {
+        label.current.style.width = `${text.current.offsetWidth + 16}px`
+      }
       update()
     }
     // On scroll only transforms are written, straight to the DOM; React
@@ -60,18 +64,23 @@ function SectionProgress({ sections }) {
       const line = window.scrollY + window.innerHeight * 0.4
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       let current = 0
-      spans.forEach(([top, h], i) => {
-        const p = atEnd ? 1 : Math.min(1, Math.max(0, (line - top) / h))
+      const ps = spans.map(([top, h], i) => {
         if (line >= top) current = i
+        return atEnd ? 1 : Math.min(1, Math.max(0, (line - top) / h))
+      })
+      // Read the boxes first, then write, so a scroll frame never forces an
+      // extra layout. Fill transforms don't move the segments.
+      const seg = fills.current[current]?.parentElement?.parentElement
+      const segBox = seg?.getBoundingClientRect()
+      const barTop = bar.current.getBoundingClientRect().top
+      ps.forEach((p, i) => {
         const el = fills.current[i]
         if (el) el.style.transform = `scaleY(${p})`
       })
       setActive(current)
-      // The name rides at the end of the fill of the current segment.
-      // Measured from the fill's drawn end, so the name sits exactly on it.
-      const fill = fills.current[current]
-      if (fill && label.current) {
-        const y = fill.getBoundingClientRect().bottom - bar.current.getBoundingClientRect().top
+      // The name sits exactly on the end of the current segment's fill.
+      if (segBox && label.current) {
+        const y = segBox.top - barTop + segBox.height * ps[current]
         label.current.style.transform = `translateY(${Math.round(y)}px) translateY(-50%)`
       }
     }
@@ -95,7 +104,8 @@ function SectionProgress({ sections }) {
     const el = document.querySelector(`[data-section-index="${i}"]`)
     if (!el) return
     const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: Math.max(0, top), behavior: still ? 'auto' : 'smooth' })
   }
 
   if (sections.length < 2) return null

@@ -117,15 +117,17 @@ function ProcessTimeline({ steps }) {
       const endY = last.top + last.height / 2
       // Fill the line from the first node down to the reading line.
       const fillTo = Math.min(endY, Math.max(startY, read))
-      list.style.setProperty('--fill-top', `${startY - listTop}px`)
-      list.style.setProperty('--fill-height', `${fillTo - startY}px`)
-      list.style.setProperty('--track-height', `${endY - startY}px`)
-      // Active = the last node the reading line has passed (the first by default).
+      // Active = the last node the reading line has passed (the first by
+      // default). All boxes are read before the writes below, so a scroll
+      // frame never forces an extra layout.
       let next = 0
       nodes.forEach((n, i) => {
         const r = n.getBoundingClientRect()
         if (r.top + r.height / 2 <= read + 1) next = i
       })
+      list.style.setProperty('--fill-top', `${startY - listTop}px`)
+      list.style.setProperty('--fill-height', `${fillTo - startY}px`)
+      list.style.setProperty('--track-height', `${endY - startY}px`)
       setActive(next)
     }
     const onScroll = () => {
