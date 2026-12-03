@@ -591,6 +591,16 @@
   transition: color var(--dur-fast) var(--ease-standard);
 }
 
+/* Hover → primary ink on every nav link (Simon, 2026-12-03: About and
+   Contact stayed grey; Projects and Archive only looked lit because their
+   dropdown opened). The colour utility is !important inside a layer, so the
+   token itself is swapped here. */
+@media (hover: hover) {
+  .trigger:hover {
+    --text-color-tertiary: var(--text-color-primary);
+  }
+}
+
 /* Keyboard focus — soft focus glow (no hard outline), matching the glass
    focus pattern. */
 .trigger:focus-visible {

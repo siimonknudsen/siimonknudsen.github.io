@@ -5,6 +5,7 @@ never fabricate his real data). Check this at session start; prune when done.
 
 ## Waiting on Simon
 
+- [ ] **Future idea: a funny 3D version of Simon** (2026-12-03). A playful 3D figure of him doing something funny, e.g. on the About page. Reference: astapable.com/about (DESIGN_KNOWLEDGE §6.1). Needs Simon: a 3D scan or model, and what he should be doing.
 - [ ] **Skill card pause motions: polish** (2026-12-03). Calm motion in the hold
   (5s) and rest (6s) pauses, via SkillArt `idle()` + SkillCard.module.css. On: AI,
   Frontend, Research. Off (`off: true`, settings kept): UI, Design Systems,

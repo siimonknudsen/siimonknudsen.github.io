@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
+import SectionProgress from '../components/projects/SectionProgress'
 import Media from '../components/Media'
 import { Reveal, Stagger } from '../components/motion'
 import usePageTitle from '../hooks/usePageTitle'
@@ -70,7 +71,7 @@ function ProjectPage() {
     if (notes[i]) body.push({ kind: 'note', note: notes[i], key: `note-${i}` })
   }
 
-  // Section map for the left-margin index: labels in page order. Each
+  // Section map for the progress bar: labels in page order. Each
   // section element below carries its position as data-section-index.
   const sections = ['Overview']
   const problemBody = content.problem || content.challenge
@@ -84,8 +85,10 @@ function ProjectPage() {
 
   return (
     <>
-      {/* The top progress bar and the left section index were removed
-          (Simon, 2026-12-02) while we pick a new way to show progress. */}
+      {/* Reading progress: a segmented bar at the right edge (Simon,
+          2026-12-03, after lukebaffait.fr). Replaces the top bar and the left
+          section index removed on 2026-12-02. */}
+      <SectionProgress sections={sections} />
       <article className={styles.page}>
         <div className={styles.container}>
           {/* Title, hero and the project's facts read as one opening unit

@@ -163,20 +163,21 @@ const LINE_ABSTRACT = {
   ),
   // Golden rectangles with their arcs: proportion (Simon's pick, /skill-art
   // UI 4, 2026-12-02). Motion in three beats (Simon, 2026-12-03): the whole
-  // drawing first widens to both sides (1.1x from the centre), then grows in
-  // height to top and bottom (1.15x, 700ms), then a straight diagonal draws
+  // drawing first widens to both sides (1.2x from the centre), then grows in
+  // height to top and bottom (1.3x, 700ms; Simon 2026-12-03: grow higher and
+  // wider, was 1.1x and 1.15x), then a straight diagonal draws
   // across the big left square (1500ms), from its top-right corner to its
   // bottom left. The diagonal sits outside the scaled groups, drawn straight
-  // onto where those corners land after both grows (x 73.2 / 7.2, y 25.5 /
-  // 94.5), so its measured length stays true. (Was: the right part slides out
+  // onto where those corners land after both grows (x 74.4 / 2.4, y 21 /
+  // 99), so its measured length stays true. (Was: the right part slides out
   // as the frame widens to the right, /motion-lab 34; before that a zoom
   // towards the spiral's eye and the subdivision turning over, "bad".)
   'UI Design': (
     <>
-      <g {...m({ sy: 1.15, o: '60px 60px', vb: true, d: 700 })}>
+      <g {...m({ sy: 1.3, o: '60px 60px', vb: true, d: 700 })}>
         {/* sy 1 and d 0 set on purpose: CSS custom properties inherit, so
             without them this group would also take the outer --sy / --d. */}
-        <g {...m({ sx: 1.1, sy: 1, o: '60px 60px', vb: true, d: 0 })}>
+        <g {...m({ sx: 1.2, sy: 1, o: '60px 60px', vb: true, d: 0 })}>
           <rect x="12" y="30" width="96" height="60" />
           <path d="M72 30 V90 M72 67 H108" />
           <path d="M72 90 A 60 60 0 0 1 12 30" />
@@ -187,7 +188,7 @@ const LINE_ABSTRACT = {
           </g>
         </g>
       </g>
-      <path d="M73.2 25.5 L7.2 94.5" data-draw="" style={{ '--d': '1500ms' }} />
+      <path d="M74.4 21 L2.4 99" data-draw="" style={{ '--d': '1500ms' }} />
     </>
   ),
   // A scale of circles resting on one line (Simon's pick, /skill-art Design

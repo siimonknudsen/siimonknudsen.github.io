@@ -4,11 +4,14 @@ import SkillArt from './SkillArt'
 import SkillGradient from './SkillGradient'
 import styles from './SkillCard.module.css'
 
-// Loop timing for the drawings: hold drawn, rest at the start, and the delay
-// between neighbouring cards' first loop.
+// Loop timing for the drawings: hold drawn, rest at the start. Each card
+// starts after a random delay up to LOOP_START_MAX, and every rest is up to
+// LOOP_JITTER longer or shorter, so which cards are drawn changes at random
+// (Simon, 2026-12-03; was a fixed 250ms step from card to card).
 const LOOP_HOLD = 5000
 const LOOP_REST = 6000
-const LOOP_STAGGER = 250
+const LOOP_START_MAX = 8000
+const LOOP_JITTER = 1500
 
 /**
  * SkillCard — one skill over its own SVG gradient (SkillGradient): the title at the top, a
@@ -34,8 +37,8 @@ function SkillCard({ title, description }) {
     parts.forEach((el) => el.style.setProperty('--dr', `${last - delay(el)}ms`))
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    // Cards start one after another, so the grid never moves in lockstep.
-    const offset = [...card.parentElement.children].indexOf(card) * LOOP_STAGGER
+    // A random start, so the grid never moves in lockstep.
+    const offset = Math.random() * LOOP_START_MAX
     let visible = false
     let looping = false
     let alive = true
@@ -59,9 +62,12 @@ function SkillCard({ title, description }) {
         if (!alive) break
         card.classList.remove(styles.hovered)
         await settle()
-        card.style.setProperty('--pause', `${LOOP_REST}ms`)
+        // A slightly different rest each time keeps the cards from settling
+        // into a fixed pattern.
+        const rest = Math.round(LOOP_REST + (Math.random() * 2 - 1) * LOOP_JITTER)
+        card.style.setProperty('--pause', `${rest}ms`)
         card.classList.add(styles.resting)
-        await wait(LOOP_REST)
+        await wait(rest)
         card.classList.remove(styles.resting)
       }
       looping = false

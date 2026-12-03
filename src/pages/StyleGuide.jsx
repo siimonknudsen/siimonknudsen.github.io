@@ -18,6 +18,7 @@ import Atmosphere from '../components/home/hero/Atmosphere'
 import Location from '../components/Location'
 import ThemeToggle from '../components/ThemeToggle'
 import { useTheme } from '../contexts/ThemeContext'
+import progress from '../components/projects/SectionProgress.module.css'
 import styles from './StyleGuide.module.css'
 
 /* ── Data ───────────────────────────────────────────────────────── */
@@ -1828,6 +1829,24 @@ function StyleGuide() {
                     { icon: 'explore', title: 'Explore and prototype', description: 'Several directions, the strongest tested as clickable prototypes.' },
                   ]}
                 />
+              </div>
+              <div>
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Section progress · project pages, right edge (after lukebaffait.fr)</p>
+                {/* A still copy of SectionProgress: the live one is fixed to
+                    the screen and reads the page's sections. Here the second
+                    section is half read. */}
+                <div className={styles.progressDemo}>
+                  <div className={styles.progressDemoBar}>
+                    {[[2, 1], [1, 1], [4, 0.5], [1, 0], [3, 0]].map(([grow, p], i) => (
+                      <span key={i} className={progress.segment} style={{ flexGrow: grow, cursor: 'default' }}>
+                        <span className={progress.track}>
+                          <span className={progress.fill} style={{ transform: `scaleY(${p})` }} />
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                  <span className={`${progress.label} ${styles.progressDemoLabel}`} style={{ transform: 'translateY(88px) translateY(-50%)' }}>Solution</span>
+                </div>
               </div>
             </ComponentSection>
 
