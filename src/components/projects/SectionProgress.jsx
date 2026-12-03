@@ -100,6 +100,14 @@ function SectionProgress({ sections }) {
     }
   }, [sections.length])
 
+  // The bar stands in for the browser's scrollbar here, so that one is
+  // hidden on project pages (Simon, 2026-12-03). Scrolling still works.
+  useEffect(() => {
+    if (sections.length < 2) return
+    document.documentElement.classList.add('no-scrollbar')
+    return () => document.documentElement.classList.remove('no-scrollbar')
+  }, [sections.length])
+
   const goTo = (i) => {
     const el = document.querySelector(`[data-section-index="${i}"]`)
     if (!el) return
