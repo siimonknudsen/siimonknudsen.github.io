@@ -15,55 +15,63 @@
   pointer-events: none;
 }
 
-.inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-20);
-}
-
-.word {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-book);
-  letter-spacing: var(--tracking-18);
-}
-
-/* Thin progress line that fills left → right */
-.track {
+/* Tick ring (Simon, 2026-12-02): 72 ticks, filled clockwise from the top. */
+.ring {
   position: relative;
-  width: 200px;
-  height: 1px;
-  overflow: hidden;
-  background: var(--glass-border);
+  width: min(320px, 72vw);
+  aspect-ratio: 1;
 }
 
-.fill {
+.ticks {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--text-color-primary);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: introFill 1300ms var(--ease-standard) forwards;
+  overflow: visible;
 }
 
-@keyframes introFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+.ticks line {
+  stroke: var(--text-color-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  /* Length and opacity are set per frame in IntroLoader.jsx (short + faint =
+     not loaded, long + full ink = loaded), so no CSS transition here. */
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.pct {
+  color: var(--text-color-primary);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-48);
+  letter-spacing: var(--tracking-48);
+  /* Digits keep one width, so the number doesn't wobble as it counts. */
+  font-variant-numeric: tabular-nums;
+}
+
+.word {
+  color: var(--text-color-tertiary);
+  font-size: var(--text-base);
+  font-variation-settings: "opsz" var(--opsz-text);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
 }
 
 /* Safety: under reduced motion the component unmounts immediately, but in case
-   it ever renders, show the filled state without animating. */
+   it ever renders, show it without animating. */
 @media (prefers-reduced-motion: reduce) {
   .overlay {
     transition: none;
-  }
-  .fill {
-    animation: none;
-    transform: scaleX(1);
   }
 }

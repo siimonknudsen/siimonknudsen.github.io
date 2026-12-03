@@ -99,7 +99,21 @@
 
 /* Logo tile — the flat tonal surface every content card uses; no border, no
    shadow. The mark sits centred with room to breathe. */
+.grid {
+  /* Base size for the even-weight logo sizing (.sized below). */
+  --logo-unit: 38px;
+}
+@media (min-width: 768px) {
+  .grid { --logo-unit: 60px; }
+}
+@media (min-width: 1024px) {
+  .grid { --logo-unit: 72px; }
+}
+
 .cell {
+  /* Square tiles: the marks no longer fill the tile, so the tile keeps its
+     own shape (it used to take the square logo canvas's height). */
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,6 +152,15 @@
    were hiding the frosted-glass cell). White suits dark mode; flip to dark for
    light mode so they read on the light glass. Theme-aware, like the rest of the
    glass system. */
+/* Even visual weight (2026-12-02): the PNGs are trimmed to the mark, and each
+   is sized from its aspect ratio (--ar) and ink density (--k), so a wide
+   wordmark and a square block read about the same size. */
+.logo.sized {
+  width: min(100%, calc(var(--logo-unit) * sqrt(var(--ar)) * var(--k)));
+  max-width: none;
+  max-height: calc(var(--logo-unit) * 1.15);
+}
+
 :global(html:not(.dark)) .logo {
   filter: invert(1);
 }

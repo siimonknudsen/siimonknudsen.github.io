@@ -27,6 +27,18 @@
   text-wrap: balance;
 }
 
+/* "How I work" sits centred over its timeline line (Simon, 2026-12-02);
+   on phones the line moves left, so the title does too. */
+.labelCentered {
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .labelCentered {
+    text-align: left;
+  }
+}
+
 /* ── Intro ──────────────────────────────────────────────────────────────────
    10 columns, 24px apart: the label on column 1, the portrait on 3–5, the bio
    on 7–10. */
@@ -489,6 +501,11 @@
   .portrait {
     max-width: 360px;
   }
+}
+
+/* Skills go 2-up below 1280 (Simon, 2026-12-02; was below 1024): under
+   ~290px a 4-up card runs its copy to 5 lines and the art hits the text. */
+@media (max-width: 1279px) {
   .skillsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -496,14 +513,15 @@
 
 @media (max-width: 640px) {
   .label {
-    margin-bottom: var(--space-24);
+    margin-bottom: var(--space-8); /* title to content on phones (Simon, 2026-12-02; was 24, then 16) */
   }
   /* One per row: at 2-up the copy was squeezed to a ~24-character measure and
      each card still stood 260px tall, so barely two fit a screen. Full width
      buys back the measure AND lets the card be much shorter. */
+  /* Skills stay 2-up on phones (Simon, 2026-12-02): the cards drop the
+     description and show just the art and the name. */
   .skillsGrid {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: var(--space-8);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   /* Phones: the dates drop under the company so the name keeps the width;
      the panel loses its tile indent and uses the full measure. */
@@ -530,6 +548,15 @@
     line-height: var(--leading-20);
     letter-spacing: var(--tracking-20);
   }
+  /* Role and industry at 18 on phones, like the dates (mobile review,
+     2026-12-02): four 20px lines made every row ~140px tall. The company
+     name stays 20 in primary, so it still leads. */
+  .roleMetaRow {
+    font-size: var(--text-lg);
+    font-variation-settings: "opsz" var(--opsz-18);
+    line-height: var(--leading-18);
+    letter-spacing: var(--tracking-18);
+  }
   .roleTime {
     grid-area: time;
     /* 18px on phones: the longest date range is 4px too wide at 20. */
@@ -551,14 +578,14 @@
   }
 }
 
-/* Phones: section titles step down to 32/35.2. */
+/* Phones: section titles step down to 24 (Simon, 2026-12-02; was 32). */
 @media (max-width: 640px) {
   .label {
-    font-family: var(--font-display);
-    font-variation-settings: "opsz" var(--opsz-display);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-32);
-    letter-spacing: var(--tracking-32);
+    font-family: inherit;
+    font-variation-settings: "opsz" var(--opsz-24);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-24);
+    letter-spacing: var(--tracking-24);
   }
 }
 
@@ -614,8 +641,81 @@
     left: var(--space-12);
     right: var(--space-12);
   }
-  /* Bottom padding matches the 12px side bleed on phones. */
+  /* Bottom padding matches the 12px side bleed on phones. 20px between the
+     header row and the story, and between its three parts (Simon,
+     2026-12-02; was 32 and 48). */
   .roleStory {
+    margin-top: var(--space-20);
     margin-bottom: var(--space-12);
+    row-gap: var(--space-20);
+  }
+}
+
+/* Phones (Simon, 2026-12-02): the Experience rows and everything inside an
+   open row at 16px (company, role, industry, dates, labels, text, tiles). */
+@media (max-width: 640px) {
+  .roleHeader .roleCompany,
+  .roleHeader .roleMetaRow,
+  .roleHeader .roleTime,
+  .roleStory dt,
+  .roleStory dd {
+    font-size: var(--text-base);
+    font-variation-settings: "opsz" var(--opsz-text);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
+  }
+}
+
+
+/* Phones (Simon, 2026-12-02): each row is just the company name over the
+   dates (16px, tertiary), no gap between them. Role and industry are hidden on phones; they still
+   show on wider screens. (Dates at 12, then 14, were tried first.) */
+@media (max-width: 640px) {
+  .roleHeader {
+    grid-template-areas:
+      'mark company toggle'
+      'mark time toggle';
+  }
+  .roleHeader .roleMetaRow {
+    display: none;
+  }
+  /* The 56px logo spans both rows, so each row is half its height; the
+     name sits at the bottom of the top row and the dates at the top of the
+     bottom row, no gap between them (Simon; 4px tried first), the pair
+     centred on the logo. */
+  .roleHeader {
+    row-gap: 0;
+  }
+  .roleHeader .roleCompany { align-self: end; }
+  .roleHeader .roleTime { align-self: start; }
+  /* Logo tile 48x48 on phones (Simon, 2026-12-02; 56 elsewhere). */
+  .roleHeader {
+    grid-template-columns: 48px minmax(0, 1fr) 32px;
+  }
+  .roleHeader .roleMark {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Wide screens (Simon, 2026-12-02): About the company and My
+   responsibilities sit side by side so the open panel uses the width. They
+   share the Key projects tiles' three columns (8px gaps): About takes the
+   first, responsibilities the second (Simon, 2026-12-02: 1/3, was the
+   other two), so both start and end on a tile's edges. Key projects spans
+   the full row below. */
+@media (min-width: 1024px) {
+  .roleStory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+  .roleStory > div {
+    max-width: none;
+  }
+  .roleStory > div:nth-child(2) {
+    grid-column: 2;
+  }
+  .roleStory > div:last-child {
+    grid-column: 1 / -1;
   }
 }

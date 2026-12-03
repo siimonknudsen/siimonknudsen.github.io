@@ -11,6 +11,8 @@
      the card (Simon, 2026-12-02; was Savee's 1152, which left 128px empty). */
   max-width: 1024px;
   margin: 0 auto;
+  /* Page scroll and pinch-zoom stay native; sideways moves are left for the swipe. */
+  touch-action: pan-y pinch-zoom;
   padding: 56px 64px;          /* Savee py-14 px-16 */
   border-radius: 32px;         /* Savee rounded-4xl */
   background: var(--surface-color-secondary);
@@ -152,6 +154,7 @@
 }
 
 .dot {
+  position: relative;
   display: flex;
   align-items: center;
   height: 20px;
@@ -159,6 +162,14 @@
   border: 0;
   background: none;
   cursor: pointer;
+}
+
+/* A 44px-tall invisible hit area (mobile review, 2026-12-02: the dots were
+   a 20px-tall target); the dots themselves don't move. */
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: -12px -2px;
 }
 
 .dot span {

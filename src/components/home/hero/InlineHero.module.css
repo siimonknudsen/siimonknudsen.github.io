@@ -261,6 +261,17 @@
 }
 
 @media (max-width: 680px) {
-  .hero { height: auto; min-height: 640px; padding-bottom: calc(160px + var(--fade-h)); }
+  /* 48px more room under the floating bar (mobile review, 2026-12-02): the
+     statement started 8px below it. */
+  /* Phones (Simon, 2026-12-02): the logos sit low, half-way into the fade at
+     the photo's bottom edge, and the statement is centred in the space
+     between the bar and the logos (it started 8px under the bar). */
+  .hero {
+    height: auto;
+    min-height: 640px;
+    padding-top: calc(var(--header-inset) + var(--header-bar) + var(--space-24));
+    padding-bottom: calc(var(--fade-h) / 2 + 27px + var(--space-24));
+  }
+  .footer { bottom: calc(var(--fade-h) / 2); }
   .statement { font-size: 32px; }
 }

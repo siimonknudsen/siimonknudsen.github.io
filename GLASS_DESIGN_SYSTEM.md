@@ -248,3 +248,5 @@ elements.** /about alone had **42 live blur surfaces** (21 of them logo cells) �
 **`LogoGrid .cell`** (×21) and **`ProjectTag`** were switched to a translucent `--glass-bg`
 tint + `--glass-border` edge **with no `backdrop-filter`** (they still read as glass; the
 `ProjectTag` blur was dead anyway, being nested inside a card). Net: 42 → 21 passes.
+
+**Cookie banner (2026-12-03):** uses the nav glass, copied from the header dropdown card (`--glass-nav`/`--glass-nav-dark`, 40px blur + the nav's tone filter, inset rim, white ink, no drop shadow, no sheen), not `.glass-panel`'s defaults.

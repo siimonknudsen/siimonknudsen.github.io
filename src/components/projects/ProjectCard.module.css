@@ -131,3 +131,37 @@
   line-height: var(--leading-16);
   letter-spacing: var(--tracking-16);
 }
+
+/* Phones (mobile review, 2026-12-02): at 14px three chips wrapped to two rows
+   and covered a third of the image; 12px keeps them on one row. */
+@media (max-width: 640px) {
+  .chip {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-xs);
+    line-height: 12px;
+    letter-spacing: var(--tracking-12);
+  }
+  .chips {
+    top: var(--space-8);
+    left: var(--space-8);
+  }
+}
+
+/* Phones (Simon, 2026-12-02): the 24px title and description took three
+   lines on a 335px card; 16px on phones (18 was tried first), the same as
+   the compact Archive cards. */
+@media (max-width: 640px) {
+  .title,
+  .desc {
+    font-size: var(--text-base);
+    font-variation-settings: "opsz" var(--opsz-text);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
+  }
+}
+
+/* Front-page cards (the large, non-compact ones): 8px image corners (Simon,
+   2026-12-02; was 4). Compact cards (Archive, related projects) keep 4px. */
+.card:not(.compact) .frame {
+  border-radius: var(--radius-md);
+}

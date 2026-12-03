@@ -16,14 +16,6 @@ const featuredProjects = allProjects.slice(0, 4)
 // more confident size; Projects/Archive size to content above this.
 const MIN_PANEL_WIDTH = 300
 
-const aboutSections = [
-  { label: 'About me', to: '/about#about-me' },
-  { label: 'Companies', to: '/about#companies' },
-  { label: 'Skills', to: '/about#skills' },
-  { label: 'Testimonials', to: '/#testimonials' },
-  { label: 'Pictures', to: '/about#pictures' },
-]
-
 /* ── Small building blocks ──────────────────────────────────────── */
 
 function ProjectThumb({ id, alt, noMedia = false }) {
@@ -183,132 +175,9 @@ function ArchiveMenu({ onNavigate }) {
   )
 }
 
-function AboutMenu({ onNavigate }) {
-  return (
-    <>
-      <div className={styles.aboutHeader}>
-        <span className={`bg-surface-color-tertiary ${styles.aboutAvatar}`}>
-          <img
-            src={AVATAR_SRC}
-                  onError={onAvatarError}
-            alt="Simon Knudsen"
-            className={styles.avatarImg}
-          />
-        </span>
-        <span className={styles.aboutName}>
-          <span className={`text-color-primary ${styles.aboutNameTitle}`}>Simon Knudsen</span>
-          <span className={`text-color-tertiary ${styles.aboutNameSub}`}>
-            Product Designer
-          </span>
-        </span>
-      </div>
-      <div className={`border-t border-glass ${styles.aboutList}`}>
-        {aboutSections.map((s) => (
-          <Button
-            key={s.to}
-            as={Link}
-            to={s.to}
-            onClick={onNavigate}
-            variant="ghost"
-            size="sm"
-            fullWidth
-            iconRight={<Chevron className={styles.aboutChevron} />}
-            className={styles.aboutItemBtn}
-          >
-            {s.label}
-          </Button>
-        ))}
-      </div>
-      <div className={`border-t border-glass ${styles.menuFooterSingle}`}>
-        <Button
-          as={Link}
-          to="/about"
-          onClick={onNavigate}
-          variant="ghost"
-          size="sm"
-          iconRight={<span aria-hidden="true">→</span>}
-          className={styles.footerCta}
-        >
-          Read full story
-        </Button>
-      </div>
-    </>
-  )
-}
-
-function ContactMenu({ onNavigate, active }) {
-  // Live local time, matching the header Location component ("HH:MM", 24h).
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    // Only tick while the panel is actually open — the body stays mounted
-    // (CSS-hidden) after close, so an always-on interval would re-render the
-    // menu every second forever in the background.
-    if (!active) return
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional one-shot refresh when the panel opens
-    setNow(new Date()) // refresh immediately on open
-    const timer = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(timer)
-  }, [active])
-  const time = now.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  })
-  return (
-    <>
-      {/* No "Contact me" header (Simon, 2026-12-02): the rows say it. */}
-      <div className={styles.contactList}>
-        <a
-          href="mailto:simonoverlund@hotmail.com"
-          onClick={onNavigate}
-          className={`glass-item ${styles.contactItem}`}
-        >
-          <span className={`bg-surface-color-tertiary ${styles.contactIcon}`}>
-            <svg className={`text-color-primary ${styles.contactIconSvg}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-          </span>
-          <span className={styles.contactMeta}>
-            <span className={`text-color-primary ${styles.contactMetaTitle}`}>Email me</span>
-            <span className={`text-color-tertiary ${styles.contactMetaSub}`}>
-              simonoverlund@hotmail.com
-            </span>
-          </span>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/simon-knudsen/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onNavigate}
-          className={`glass-item ${styles.contactItem}`}
-        >
-          <span className={`bg-surface-color-tertiary ${styles.contactIcon}`}>
-            <svg className={`text-color-primary ${styles.contactIconSvg}`} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
-            </svg>
-          </span>
-          <span className={styles.contactMeta}>
-            <span className={`text-color-primary ${styles.contactMetaTitle}`}>LinkedIn</span>
-            <span className={`text-color-tertiary ${styles.contactMetaSub}`}>
-              in/simon-knudsen
-            </span>
-          </span>
-        </a>
-      </div>
-      <div className={`border-t border-glass text-color-tertiary ${styles.contactStatus}`}>
-        <span className={styles.statusDot} />
-        Aarhus, Denmark · {time}
-      </div>
-    </>
-  )
-}
-
 const MENU_BODIES = {
   projects: ProjectsMenu,
   archive: ArchiveMenu,
-  about: AboutMenu,
-  contact: ContactMenu,
 }
 
 /* ── Header ─────────────────────────────────────────────────────── */
@@ -500,10 +369,10 @@ function Header() {
   const navItems = [
     { key: 'projects', label: 'Projects', to: '/', active: isActive('/') },
     { key: 'archive', label: 'Archive', to: '/archive', active: isActive('/archive') },
-    { key: 'about', label: 'About', to: '/about', active: isActive('/about') },
-    // Contact has no page of its own — the trigger only opens the dropdown
-    // (Email · LinkedIn). No `to` → rendered as a <button>, not a <Link>.
-    { key: 'contact', label: 'Contact', active: open && menuKey === 'contact' },
+    // About and Contact are plain links, no dropdown (Simon, 2026-12-02):
+    // About goes to the page, Contact opens an email.
+    { key: 'about', label: 'About', to: '/about', active: isActive('/about'), plain: true },
+    { key: 'contact', label: 'Contact', href: 'mailto:simonoverlund@hotmail.com', active: false, plain: true },
   ]
 
   // The sliding pill is the ONLY background highlight — the trigger itself has
@@ -559,16 +428,25 @@ function Header() {
             >
               {navItems.map((item) => {
                 const isOpenItem = open && menuKey === item.key
-                const shared = {
-                  ref: (el) => (triggerRefs.current[item.key] = el),
-                  onMouseEnter: () => openMenu(item.key),
-                  onFocus: () => openMenu(item.key),
-                  onBlur: scheduleClose,
-                  className: triggerClass(item.active, isOpenItem),
-                  'aria-haspopup': 'true',
-                  'aria-expanded': isOpenItem,
-                  'aria-current': item.active ? 'page' : undefined,
-                }
+                const shared = item.plain
+                  ? {
+                      // Plain link: hovering it closes any open dropdown.
+                      ref: (el) => (triggerRefs.current[item.key] = el),
+                      onMouseEnter: closeNow,
+                      onFocus: closeNow,
+                      className: triggerClass(item.active, false),
+                      'aria-current': item.active ? 'page' : undefined,
+                    }
+                  : {
+                      ref: (el) => (triggerRefs.current[item.key] = el),
+                      onMouseEnter: () => openMenu(item.key),
+                      onFocus: () => openMenu(item.key),
+                      onBlur: scheduleClose,
+                      className: triggerClass(item.active, isOpenItem),
+                      'aria-haspopup': 'true',
+                      'aria-expanded': isOpenItem,
+                      'aria-current': item.active ? 'page' : undefined,
+                    }
                 const rollLabel = (
                   <span className={styles.roll}>
                     <span className={styles.rollText}>{item.label}</span>
@@ -577,6 +455,13 @@ function Header() {
                     </span>
                   </span>
                 )
+                if (item.href) {
+                  return (
+                    <a key={item.key} href={item.href} {...shared}>
+                      {rollLabel}
+                    </a>
+                  )
+                }
                 return item.onClick ? (
                   <a key={item.key} href={item.to} onClick={item.onClick} {...shared}>
                     {rollLabel}
@@ -671,6 +556,21 @@ function Header() {
               {navItems.map((item) => {
                 // Projects / Archive / About / Contact → accordion that reveals
                 // the same cards/rows as the desktop dropdown for that key.
+                // About and Contact are plain links here too.
+                if (item.plain) {
+                  const cls = `glass-item ${styles.mobileItem} ${styles.mobileAccordionHeader} ${
+                    item.active ? 'text-color-primary' : 'text-color-tertiary'
+                  }`
+                  return (
+                    <div key={item.key} className={styles.mobileSection}>
+                      {item.href ? (
+                        <a href={item.href} onClick={closeMobileMenu} className={cls}>{item.label}</a>
+                      ) : (
+                        <Link to={item.to} onClick={closeMobileMenu} className={cls}>{item.label}</Link>
+                      )}
+                    </div>
+                  )
+                }
                 const Body = MENU_BODIES[item.key]
                 const expanded = mobileOpen === item.key
                 return (

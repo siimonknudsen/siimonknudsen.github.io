@@ -2,9 +2,8 @@ import { useParams } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
+import SectionProgress from '../components/projects/SectionProgress'
 import Media from '../components/Media'
-import ScrollProgress from '../components/ScrollProgress'
-import SectionIndex from '../components/projects/SectionIndex'
 import { Reveal, Stagger } from '../components/motion'
 import usePageTitle from '../hooks/usePageTitle'
 import { loadProjectContent, getDefaultProjectContent } from '../data/projectContentLoader'
@@ -72,7 +71,7 @@ function ProjectPage() {
     if (notes[i]) body.push({ kind: 'note', note: notes[i], key: `note-${i}` })
   }
 
-  // Section map for the left-margin index: labels in page order. Each
+  // Section map for the progress bar: labels in page order. Each
   // section element below carries its position as data-section-index.
   const sections = ['Overview']
   const problemBody = content.problem || content.challenge
@@ -86,9 +85,10 @@ function ProjectPage() {
 
   return (
     <>
-      <ScrollProgress />
-      <SectionIndex sections={sections} />
-
+      {/* Reading progress: a segmented bar at the right edge (Simon,
+          2026-12-03, after lukebaffait.fr). Replaces the top bar and the left
+          section index removed on 2026-12-02. */}
+      <SectionProgress sections={sections} />
       <article className={styles.page}>
         <div className={styles.container}>
           {/* Title, hero and the project's facts read as one opening unit
@@ -194,8 +194,8 @@ function TextBlock({ label, body, index }) {
   return (
     <Reveal preset="fade-up" className={styles.block} data-section-index={index}>
       <p className={styles.blockLabel}>{label}</p>
-      {/* A blank line in the text starts a new paragraph (Simon, 2026-12-02:
-          2-3 lines, then a break), so long passages read in short pieces. */}
+      {/* A blank line in the text starts a new paragraph on a new line, with
+          no space between (Simon, 2026-12-03; was a 24px jump). */}
       <div className={styles.blockParas}>
         {body.split(/\n\s*\n/).map((para, i) => (
           <p key={i} className={styles.blockBody}>{para}</p>

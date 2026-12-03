@@ -4,12 +4,16 @@ import { Reveal } from '../components/motion'
 import LogoGrid from '../components/grids/LogoGrid'
 import ImageGrid from '../components/grids/ImageGrid'
 import SkillCard from '../components/cards/SkillCard'
+import ProcessTimeline from '../components/about/ProcessTimeline'
 import LogoTile from '../components/LogoTile'
-import adserviceLogo from '../assets/logos/ad-service.png'
-import { LenusMark, BeefitLogo, ZliideLogo } from '../components/home/WorkedAtLogos'
+// Symbol marks (Simon, 2026-12-02), white-on-transparent masks made from
+// each company's own favicon on its site.
+import adtractionMark from '../assets/experience/adtraction-mark.png'
+import beefitMark from '../assets/experience/beefit-mark.png'
+// Zliide's "Z": its app icon from the archived zliide.com (the live site is down).
+import zliideMark from '../assets/experience/zliide-mark.png'
+import { LenusMark } from '../components/home/WorkedAtLogos'
 import { AVATAR_SRC, onAvatarError } from '../lib/avatar'
-import skill1 from '../assets/skills/skill-1.webp'
-import skill3 from '../assets/skills/skill-3.webp'
 import styles from './About.module.css'
 
 // Simon's own roles and dates, newest first. Each job opens to two parts
@@ -51,7 +55,7 @@ const EXPERIENCE = [
   {
     time: 'Aug 2024 — Jan 2025',
     company: 'Beefit',
-    tile: { Logo: BeefitLogo, scale: 1.35, bg: '#063ef9' },
+    tile: { maskSrc: beefitMark, scale: 1.1, bg: '#063ef9' },
     role: 'Product Designer',
     industry: 'Health & fitness software',
     about: 'Beefit made branded mobile apps for fitness coaches. Lenus later acquired it.',
@@ -69,7 +73,7 @@ const EXPERIENCE = [
   {
     time: 'May 2023 — Feb 2024',
     company: 'Zliide',
-    tile: { Logo: ZliideLogo, scale: 1.35, bg: '#0018ec' },
+    tile: { maskSrc: zliideMark, scale: 0.7, bg: '#0018ec' },
     role: 'Product Designer',
     industry: 'Fashion technology',
     about: 'Zliide made software for physical fashion stores.',
@@ -105,11 +109,12 @@ const EXPERIENCE = [
   },
   {
     time: 'Jul 2021 — Apr 2023',
-    company: 'Adservice',
-    tile: { maskSrc: adserviceLogo, scale: 1.6, bg: '#133361' },
+    // Adtraction acquired Adservice (Simon, 2026-12-02: show Adtraction).
+    company: 'Adtraction',
+    tile: { maskSrc: adtractionMark, scale: 0.9, bg: '#0d1e79' },
     role: 'Product Designer',
     industry: 'Affiliate marketing',
-    about: 'Adservice was an affiliate marketing platform that connected advertisers with publishers.',
+    about: 'Adtraction is an affiliate marketing network that connects advertisers with publishers. It acquired Adservice.',
     // My responsibilities: Simon's LinkedIn text, verbatim (git 5a95f8a).
     intro:
       'I designed across Adservice’s affiliate marketing platform, working on everything from public-facing websites to self-service tools and campaign work for major European telecom brands. I covered the full process, from user research and UX through UI design and front-end implementation.',
@@ -123,11 +128,6 @@ const EXPERIENCE = [
     ],
   },
 ]
-
-// Card backgrounds, cycled across the eight skills. For now only the two
-// darker ones, alternating (Simon, 2026-12-02): skill-2 and skill-4 were the
-// light ones the white title vanished on (files kept in src/assets/skills).
-const SKILL_BACKGROUNDS = [skill1, skill3]
 
 // Deliberately employer-agnostic: an About page outlives any one job, and a bio
 // that leads with the current role reads as a LinkedIn summary and dates itself
@@ -225,7 +225,7 @@ function About() {
       filename: path.split('/').pop()
     }))
     .sort((a, b) => a.filename.localeCompare(b.filename))
-    .map(item => item.url)
+    .map(item => ({ url: item.url, name: item.filename.replace(/\.\w+$/, '') }))
 
   // Automatically load all images from src/assets/about-images/ folder
   // Just add your images to that folder - no need to update this code!
@@ -261,35 +261,65 @@ function About() {
   const skills = [
     {
       title: 'UX Design',
-      description: 'Clear flows, so fewer people drop off.'
+      description: 'I map how people move through a product and remove the steps that stall them, so more people finish.'
     },
     {
       title: 'UI Design',
-      description: 'Clean screens people find easy to trust.'
+      description: 'Clear hierarchy, calm type and consistent details make screens easy to read, so people trust the product.'
     },
     {
       title: 'Design Systems',
-      description: 'Shared building blocks to ship faster.'
+      description: 'Shared components and tokens keep screens consistent, so teams ship faster and spend less time fixing drift.'
     },
     {
       title: 'Prototyping',
-      description: 'Testing ideas early, so less work is wasted.'
+      description: 'I test ideas as clickable prototypes before anything is built, so the team spends its effort on what works.'
     },
     {
       title: 'User Research & Testing',
-      description: 'Real user insight instead of guesswork.'
+      description: 'Interviews, usability tests and data show what people need, so decisions rest on evidence, not opinion.'
     },
     {
       title: 'AI Product Design',
-      description: 'AI features people actually trust and use.'
+      description: 'I design AI features that explain themselves and keep people in control, so they get trusted and used.'
     },
     {
       title: 'Data-Heavy Interfaces',
-      description: 'Dashboards that make data quick to act on.'
+      description: 'Dense data turned into clear tables, charts and dashboards, so people find what matters and act on it quickly.'
     },
     {
       title: 'Frontend Development',
-      description: 'I code my designs, so nothing gets lost.'
+      description: 'I build my own designs, so what ships matches the design and handoff takes far less time.'
+    }
+  ]
+
+  // How I work (Simon, 2026-12-02). DRAFT copy written from his skills and
+  // role history, for Simon to edit in his own words.
+  const process = [
+    {
+      icon: 'understand',
+      title: 'Understand',
+      description: 'I start with the people and the numbers: interviews, support tickets and data show where the product stalls.'
+    },
+    {
+      icon: 'define',
+      title: 'Define',
+      description: 'I turn what I learn into one clear problem and a measure of success the team agrees on.'
+    },
+    {
+      icon: 'explore',
+      title: 'Explore and prototype',
+      description: 'I sketch several directions and test the strongest as clickable prototypes with real users.'
+    },
+    {
+      icon: 'build',
+      title: 'Design and build',
+      description: 'I design the final screens in the design system and build the front end myself, so it ships as designed.'
+    },
+    {
+      icon: 'measure',
+      title: 'Measure and improve',
+      description: 'After launch I follow the data and feedback, and keep improving what matters most.'
     }
   ]
 
@@ -355,10 +385,19 @@ function About() {
                 key={index}
                 title={skill.title}
                 description={skill.description}
-                image={SKILL_BACKGROUNDS[index % SKILL_BACKGROUNDS.length]}
               />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How I work: the design process as a scroll-filled timeline */}
+      <section id="process" className={styles.section}>
+        <div className={styles.container}>
+          <ScrollAnimation>
+            <h2 className={`${styles.label} ${styles.labelCentered}`}>How I work</h2>
+          </ScrollAnimation>
+          <ProcessTimeline steps={process} />
         </div>
       </section>
 

@@ -9,7 +9,25 @@
   width: min(380px, calc(100vw - var(--page-gutter) * 2));
   padding: var(--space-28);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-xl);
+  /* The nav's glass, exactly as on its dropdown card (Simon, 2026-12-03:
+     "the same glass as the nav bar"): the nav tint, 40px blur with the
+     same tone filter, the light rim, white ink, no drop shadow or sheen.
+     Overrides .glass-panel. */
+  background-color: var(--glass-nav) !important;
+  background-image: none;
+  -webkit-backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
+  backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  --text-color-primary: var(--text-on-media);
+  --text-color-secondary: var(--transparent-light-64);
+  --text-color-tertiary: var(--transparent-light-48);
+  --text-color-quaternary: var(--transparent-light-32);
+  --glass-border: var(--transparent-light-16);
+  /* Accept stays a white pill with black text in both themes, as in dark. */
+  --surface-color-contrast-primary: var(--neutral-0);
+  --text-color-contrast-primary: var(--neutral-1000);
 
   /* Enter/exit motion baseline */
   opacity: 0;
@@ -36,6 +54,8 @@
 
 .title {
   margin: 0 0 var(--space-12);
+  /* Headings take their own colour, not --text-color-primary. */
+  color: var(--text-on-media);
 }
 
 .body {
@@ -61,9 +81,23 @@
   border: 1px solid var(--glass-border);
 }
 
+:global(html.dark) .card {
+  background-color: var(--glass-nav-dark) !important;
+  -webkit-backdrop-filter: blur(40px) brightness(0.75);
+  backdrop-filter: blur(40px) brightness(0.75);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
     will-change: auto;
+  }
+}
+
+/* Phones (mobile review, 2026-12-02): 28px padding made the card cover over a
+   quarter of the screen. */
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-20);
   }
 }

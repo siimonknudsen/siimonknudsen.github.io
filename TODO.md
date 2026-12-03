@@ -5,6 +5,13 @@ never fabricate his real data). Check this at session start; prune when done.
 
 ## Waiting on Simon
 
+- [ ] **Future idea: a funny 3D version of Simon** (2026-12-03). A playful 3D figure of him doing something funny, e.g. on the About page. Reference: astapable.com/about (DESIGN_KNOWLEDGE §6.1). Needs Simon: a 3D scan or model, and what he should be doing.
+- [ ] **Skill card pause motions: polish** (2026-12-03). Calm motion in the hold
+  (5s) and rest (6s) pauses, via SkillArt `idle()` + SkillCard.module.css. On: AI,
+  Frontend, Research. Off (`off: true`, settings kept): UI, Design Systems,
+  Prototyping, Data. UX's was removed (Simon didn't like it). Polish card by card.
+- [ ] **About "How I work" copy** is a draft written by Claude from his roles and
+  skills; Simon said "fine for now" (2026-12-03). Replace with his own words.
 - [ ] **CV PDF** — the About "Download CV" button links to `simon-knudsen-cv.pdf`,
   which doesn't exist in `public/` → live 404 for anyone clicking. Either drop the
   real PDF in `public/` (keep that exact filename) or remove the button.
