@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useReducedMotion } from './motion'
 import styles from './IntroLoader.module.css'
-
-const SEEN_KEY = 'intro-seen'
+import { INTRO_SEEN_KEY as SEEN_KEY, endIntro } from '../lib/intro'
 // Always exactly 3s on screen before the fade starts (Simon, 2026-12-02; was a
 // 1.5s minimum tied to real loading). The count runs 0→100 over COUNT_MS,
 // then a HOLD_MS pause at 100%: 2850 + 150 = 3000.
@@ -86,6 +85,11 @@ function IntroLoader() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Let the hero start its opening as the intro begins to fade.
+  useEffect(() => {
+    if (phase !== 'loading') endIntro()
+  }, [phase])
 
   // Lock scroll while the intro is visible; restore once it's done. The
   // component stays mounted (rendering null), so we key the restore on phase

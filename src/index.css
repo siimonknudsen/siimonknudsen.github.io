@@ -1317,3 +1317,14 @@ html:not(.dark) .grain {
 @media (prefers-reduced-motion: reduce) {
   .t-stagger-line { transition: none !important; }
 }
+
+/* Project pages: the browser's scrollbar is hidden, the section progress bar
+   stands in for it (SectionProgress.jsx, Simon 2026-12-03). Scrolling still
+   works by wheel, touch, keys and the bar's segments. */
+html.no-scrollbar {
+  scrollbar-width: none;
+}
+
+html.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

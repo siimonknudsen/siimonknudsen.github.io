@@ -5,19 +5,30 @@ import { TESTIMONIALS, HIGHLIGHT_ORDER } from '../data/testimonials'
 import InlineHero from '../components/home/hero/InlineHero'
 import WorkedAt from '../components/home/WorkedAt'
 import styles from './Home.module.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { cameViaWipe, WIPE_CLEAR_MS } from '../lib/pageNav'
+import { introPlaying } from '../lib/intro'
 
 function Home() {
   // Arrived by a page switch: hold the hero's entrance until the curtain wipe
   // has lifted (Simon, 2026-12-01). Frozen at mount.
   const [afterWipe] = useState(cameViaWipe)
+  // On a first visit the intro covers the page for 3s: the logo row mounts
+  // (and so plays its entrance) only once the intro starts to fade, like the
+  // hero's words, which pause under it (lib/intro.js).
+  const [introDone, setIntroDone] = useState(() => !introPlaying())
+  useEffect(() => {
+    if (introDone) return
+    const done = () => setIntroDone(true)
+    window.addEventListener('intro-done', done)
+    return () => window.removeEventListener('intro-done', done)
+  }, [introDone])
   return (
     <>
       {/* The hero from Figma 140:5298: photos inside the statement (2026-12-01).
           The previous halo hero and the hero labs were removed 2026-12-02
           (in git history if ever needed). The "Worked at" logos sit at the bottom of the photo. */}
-      <InlineHero afterWipe={afterWipe} footer={<WorkedAt revealDelay={1400 + (afterWipe ? WIPE_CLEAR_MS : 0)} onMedia />} />
+      <InlineHero afterWipe={afterWipe} footer={introDone ? <WorkedAt revealDelay={1400 + (afterWipe ? WIPE_CLEAR_MS : 0)} onMedia /> : null} />
 
       <section id="projects" className={styles.section}>
         <div className={styles.container}>

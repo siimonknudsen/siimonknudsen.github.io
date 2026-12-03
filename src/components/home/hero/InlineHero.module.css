@@ -145,6 +145,12 @@
   animation-delay: calc(1050ms + var(--i) * 35ms);
 }
 
+/* First visit: hold the words (and their delays) while the intro loader
+   covers the page, so the opening plays as it fades (lib/intro.js). */
+:global(html.intro-playing) .w {
+  animation-play-state: paused;
+}
+
 @keyframes heroRise {
   from { opacity: 0; transform: translateY(var(--stagger-distance)); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
