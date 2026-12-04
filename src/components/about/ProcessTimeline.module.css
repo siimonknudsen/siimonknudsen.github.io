@@ -229,23 +229,33 @@
 
   .track,
   .fill {
-    left: calc(var(--space-16) + 6px);
+    left: 6px;
   }
 
   .step {
     grid-template-columns: 12px minmax(0, 1fr);
+    /* The dot sits on the drawing's centre, so the line runs drawing to
+       drawing (Simon, 2026-12-05; tried it on the title). */
     grid-template-areas:
       "node art"
       ". text";
-    column-gap: var(--space-16);
-    row-gap: var(--space-16);
-    padding: var(--space-16);
+    /* 32px from the line to the content (Simon, 2026-12-05; was 16). */
+    column-gap: var(--space-32);
+    /* The drawing-to-title gap is set per drawing below. */
+    row-gap: 0;
+    /* No side padding, so the dot starts on the content's left edge, in line
+       with the section title (Simon, 2026-12-05; was 16 all round). */
+    padding: var(--space-16) 0;
   }
 
+  /* Centred on the 120px drawing (60 - half the 12px dot). Measured from the
+     top, since each drawing's bottom margin changes the row's height. */
   .step .node {
-    align-self: center;
+    align-self: start;
+    margin-top: 54px;
   }
 
+  /* Drawings left, on the text's edge (Simon, 2026-12-05; tried centred). */
   .artSide {
     justify-content: flex-start;
   }
@@ -254,6 +264,25 @@
     width: 120px;
     height: 120px;
   }
+
+  /* 32px from the bottom of each drawing's lines to its title (Simon,
+     2026-12-05; tried 48). The drawings leave different empty space at the bottom of
+     their 120px box, so each gets its own margin. */
+  .step[data-icon="understand"] .artSide { margin-bottom: 35px; }
+  .step[data-icon="define"] .artSide,
+  .step[data-icon="build"] .artSide { margin-bottom: 16px; }
+  /* Explore's squares turn, so their lowest corner moves 86-97 in the box:
+     32 at the middle of that swing (37 at rest, 27 at the widest turn). */
+  .step[data-icon="explore"] .artSide { margin-bottom: 4px; }
+  .step[data-icon="measure"] .artSide { margin-bottom: -10px; }
+
+  /* Each drawing's leftmost line sits on the text's left edge (Simon,
+     2026-12-05): pull each one left by the empty space inside its box. */
+  .step[data-icon="understand"] .art { margin-left: -18px; }
+  .step[data-icon="define"] .art { margin-left: -12px; }
+  .step[data-icon="explore"] .art { margin-left: -34px; }
+  .step[data-icon="build"] .art,
+  .step[data-icon="measure"] .art { margin-left: -16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

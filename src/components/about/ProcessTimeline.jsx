@@ -159,6 +159,7 @@ function ProcessTimeline({ steps }) {
       {steps.map((step, i) => (
         <li
           key={step.title}
+          data-icon={step.icon}
           className={`${styles.step} ${i <= active ? styles.reached : ''}`}
           aria-current={i === active ? 'step' : undefined}
         >
