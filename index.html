@@ -40,7 +40,9 @@
     <link rel="apple-touch-icon" sizes="256x256" href="/favicon/portfolio_favicon256.png" />
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <!-- The page ground before the CSS arrives: no white first frame. -->
+    <style>html{background:#fff}html.dark{background:#0a0a0a}</style>
     
     <!-- Font: Inter, one self-hosted variable file (weight + optical size; rsms, SIL OFL) -->
     <link rel="preload" href="/fonts/Inter-opsz-VF.woff2?v=1" as="font" type="font/woff2" crossorigin />
@@ -81,7 +83,16 @@
       // Every visit starts in dark mode, before first paint (no flash). The
       // old saved choice is cleared so it can't come back.
       (function() {
-        document.documentElement.classList.add('dark');
+        // ?theme=light: check light mode while the switch is hidden (2026-12-05).
+        if (!/[?&]theme=light\b/.test(location.search)) document.documentElement.classList.add('dark');
+        // Front page: fetch the hero photo first, with the font, so the
+        // opening never fades in on an empty frame (2026-12-05).
+        if (location.pathname === '/') {
+          var l = document.createElement('link');
+          l.rel = 'preload'; l.as = 'image'; l.href = '/hero-inline/bg.jpg';
+          l.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(l);
+        }
         try { localStorage.removeItem('theme'); } catch (e) {}
       })();
     </script>

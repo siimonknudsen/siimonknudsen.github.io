@@ -83,6 +83,10 @@
     width: max-content;
     column-gap: var(--marquee-gap);
     animation: marqueeScroll var(--marquee-speed) linear infinite;
+    /* Starts scrolling once the row has risen in (motion review,
+       2026-12-05): one motion at a time. --enter-delay comes from the
+       parent; 0 off the hero. */
+    animation-delay: calc(var(--enter-delay, 0ms) + 1100ms);
   }
 
   .duplicate {
@@ -339,7 +343,39 @@
   transition-delay: 0.56s;
 }
 
+/* On the hero: the same rise as the hero's words (InlineHero.module.css
+   heroRise), held while the intro plays. Ends at transform/filter none, so
+   the glass tooltips inside keep their blur. */
+.heroEnter {
+  /* Move and fade on separate curves, like the words (motion review,
+     2026-12-05). */
+  animation:
+    logoRiseMove 1100ms var(--stagger-ease) both,
+    logoRiseFocus 1100ms var(--ease-fade-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Held with the hero while the intro plays; the phone marquee too, so the
+   row isn't already scrolling under the loader. */
+:global(html.intro-playing) .heroEnter,
+:global(html.intro-playing) .logos {
+  animation-play-state: paused;
+}
+
+@keyframes logoRiseMove {
+  from { transform: translateY(var(--stagger-distance)); }
+  to { transform: none; }
+}
+
+@keyframes logoRiseFocus {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .heroEnter {
+    animation: none;
+  }
   .logos {
     animation: none;
   }

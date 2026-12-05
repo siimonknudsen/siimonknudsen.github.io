@@ -42,35 +42,8 @@
   );
 }
 
-/* Cursor light (Simon, 2026-12-02): a soft blurred light that follows the
-   pointer over the card's colour field. A fixed-size circle moved with
-   transform (set per frame in SkillCard.jsx), so moving it never repaints;
-   it fades in and out with opacity. Above the scrim, under the type.
-   Hover-capable pointers only. */
-.light {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 360px;
-  height: 360px;
-  border-radius: var(--radius-pill);
-  background: radial-gradient(
-    circle closest-side,
-    var(--transparent-light-16) 0%,
-    var(--transparent-light-8) 45%,
-    transparent 100%
-  );
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform;
-  transition: opacity var(--dur-slow) var(--ease-standard);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card.lit .light {
-    opacity: 1;
-  }
-}
+/* No cursor light (Simon, 2026-12-05: "remove the light on hover"; it was a
+   soft 360px light that followed the pointer, added 2026-12-02). */
 
 /* The middle space: the icon sits centred between title and description. */
 .iconSlot {

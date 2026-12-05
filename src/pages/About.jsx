@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import ExperiencePanel from '../components/about/ExperiencePanel'
 import ScrollAnimation from '../components/animations/ScrollAnimation'
 import { Reveal } from '../components/motion'
 import LogoGrid from '../components/grids/LogoGrid'
@@ -82,10 +83,14 @@ const EXPERIENCE = [
       'I designed across Zliide’s platform to improve the physical fashion retail experience, working on everything from the customer-facing app to the internal tools that stores and brands rely on. I owned this work end to end, from user research through UI design and developer handoff.',
     // Key projects: a plain title, then one sentence on what it was and what
     // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
+    // A third item lists the portfolio case studies (ids in data/projects.js)
+    // that belong to the project (Simon, 2026-12-05: "if we have any relevant
+    // projects, add them"); the tile shows the first one's image and links
+    // to each.
     projects: [
-      ['In-store ordering app', 'I designed the app that lets shoppers order an item that’s out of stock, right there in the store.'],
-      ['Zliide website', 'I designed Zliide’s own company website.'],
-      ['Store performance dashboard', 'I designed a dashboard that shows fashion brands and store staff how their stores are doing.'],
+      ['In-store ordering app', 'I designed the app that lets shoppers order an item that’s out of stock, right there in the store.', ['zliide-app']],
+      ['Zliide website', 'I designed Zliide’s own company website.', ['zliide-website']],
+      ['Store performance dashboard', 'I designed a dashboard that shows fashion brands and store staff how their stores are doing.', ['zliide-dashboard']],
       ['Internal dashboard', 'I designed the dashboard Zliide’s own team uses to follow the business and the product.'],
     ],
   },
@@ -121,10 +126,10 @@ const EXPERIENCE = [
     // Key projects: a plain title, then one sentence on what it was and what
     // I did. Facts from the LinkedIn highlights only (Simon, 2026-12-02).
     projects: [
-      ['Company websites', 'I designed Adservice’s website and the site for LeadPlatform, its lead generation product.'],
+      ['Company websites', 'I designed Adservice’s website and the site for LeadPlatform, its lead generation product.', ['adservice-website', 'leadplatform-website']],
       ['Self-service campaign tool', 'I designed a tool that lets advertisers set up and run their own affiliate campaigns.'],
-      ['Contest and comparison sites', 'I designed game-based contest sites for telecom campaigns, and price comparison sites for publishers.'],
-      ['Campaign sites', 'I designed campaign sites and marketing material for European telecom and media brands.'],
+      ['Contest and comparison sites', 'I designed game-based contest sites for telecom campaigns, and price comparison sites for publishers.', ['ekstrabladet-comparison', 'telia-campaign', 'talkmore-campaign']],
+      ['Campaign sites', 'I designed campaign sites and marketing material for European telecom and media brands.', ['benergy-campaign', 'aarstiderne-campaign']],
     ],
   },
 ]
@@ -175,31 +180,7 @@ function ExperienceRow({ job, open, onToggle }) {
 
       <div id={panelId} className={styles.rolePanel} inert={!open || undefined}>
         <div className={styles.rolePanelInner}>
-          <dl className={styles.roleStory}>
-            <div>
-              <dt>About the company</dt>
-              <dd>{job.about}</dd>
-            </div>
-            <div>
-              <dt>My responsibilities</dt>
-              <dd>
-                {job.intro}
-              </dd>
-            </div>
-            <div>
-              <dt>Key projects</dt>
-              <dd>
-                <ul className={styles.roleProjects}>
-                  {job.projects.map(([name, what]) => (
-                    <li key={name}>
-                      <span className={styles.roleProjectName}>{name}</span>
-                      <span className={styles.roleProjectWhat}>{what}</span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
+          <ExperiencePanel job={job} />
         </div>
       </div>
     </li>

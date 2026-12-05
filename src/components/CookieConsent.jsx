@@ -2,10 +2,16 @@ import { useEffect, useState } from 'react'
 import Button from './buttons/Button'
 import { useReducedMotion } from './motion'
 import { getConsent, setConsent, loadClarity } from '../lib/consent'
+import { introPlaying } from '../lib/intro'
 import styles from './CookieConsent.module.css'
 
-const APPEAR_MS = 1400 // let the intro loader finish before sliding in
-const EXIT_MS = 320 // keep in sync with .exit transition
+// Slide in once the front page's opening has played (Simon, 2026-12-05:
+// photo, words, logos at 2.3s, then the nav bar at 2.6s, about 90% in by
+// 3.05s), counted from when the intro loader leaves. 3.7s since the motion
+// review (2026-12-05; was 4.4s, which left a loose 1s gap after the nav;
+// before that 1400ms, in the middle of the opening).
+const APPEAR_MS = 3700
+const EXIT_MS = 150 // keep in sync with .exit transition (--dur-fast; was 320, so the card sat invisible for 170ms)
 
 /**
  * CookieConsent — a calm, on-brand consent card (bottom-left). Nothing is
@@ -21,8 +27,16 @@ function CookieConsent() {
   // Only surface the banner to visitors who haven't decided yet.
   useEffect(() => {
     if (getConsent()) return // already accepted or declined — stay silent
-    const t = setTimeout(() => setPhase('in'), reduced ? 0 : APPEAR_MS)
-    return () => clearTimeout(t)
+    let t
+    const start = () => {
+      t = setTimeout(() => setPhase('in'), reduced ? 0 : APPEAR_MS)
+    }
+    if (introPlaying()) window.addEventListener('intro-done', start, { once: true })
+    else start()
+    return () => {
+      window.removeEventListener('intro-done', start)
+      clearTimeout(t)
+    }
   }, [reduced])
 
   const dismiss = (choice) => {

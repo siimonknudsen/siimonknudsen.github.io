@@ -101,20 +101,23 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  /* The wide-screen row columns, shared by the header row and the open
-     story grid so both sit on the same lines (see .roleHeader). */
-  /* Column widths measured at 20px (2026-12-02): company 89 (+16 inset),
-     role 154, industry 221, dates 211; rounded up. */
+  /* Wide-screen row columns (Simon, 2026-12-05): four equal quarters with
+     8px between them, the same grid as the Key projects tiles in the open
+     panel, so company, role, industry and dates start on the tiles' left
+     edges. --q is one quarter. Quarter 1 = logo + 16px + company; quarter 4 =
+     dates + the +/- button at the right end. */
+  --q: calc((100% - 3 * var(--space-8)) / 4);
   --role-cols:
     56px
-    112px
-    minmax(var(--space-32), 1fr)
-    160px
-    minmax(var(--space-32), 1fr)
-    224px
-    minmax(var(--space-32), 1fr)
-    216px
-    48px;
+    var(--space-16)
+    calc(var(--q) - 56px - var(--space-16))
+    var(--space-8)
+    var(--q)
+    var(--space-8)
+    var(--q)
+    var(--space-8)
+    minmax(0, 1fr)
+    32px;
 }
 
 /* Every row bleeds 16px past the content edges (negative margin + matching
@@ -241,22 +244,17 @@
 /* Wide screens: logo + company | role | industry | dates + toggle, spaced
    evenly (see the column comment). The wrapper dissolves so role and
    industry become columns. */
-/* One-line row from 1280px (was 1100): at 24px it needs the room. Below
-   that the row stacks role · industry under the company. */
-@media (min-width: 1280px) {
+/* From 1360 (Simon, 2026-12-05; was 1280): in quarters, the longest dates
+   (about 251px at 24px) need a quarter of at least 291px. */
+@media (min-width: 1360px) {
   .roleHeader {
-    /* Balanced (Simon, 2026-12-02): each column is as wide as its longest
-       text (measured at 16/32px: company 131, role 127, industry 182, dates
-       151; the company track adds its 16px inset), and three equal 1fr spacers
-       share the rest,
-       so the empty space between company, role, industry and dates is the
-       same everywhere and every row lines up. */
+    /* Quarters on the tiles' grid (see --role-cols on .roles). */
     grid-template-columns: var(--role-cols);
-    grid-template-areas: 'mark company . role . industry . time toggle';
+    grid-template-areas: 'mark . company . role . industry . time toggle';
     column-gap: 0;
   }
   /* .roleHeader prefix: the base .roleCompany rule comes later in the file. */
-  .roleHeader .roleCompany { padding-left: var(--space-16); align-self: center; }
+  .roleHeader .roleCompany { align-self: center; }
   .roleMetaRow { display: contents; }
   .roleDot { display: none; }
   .roleRole,
@@ -271,9 +269,9 @@
   .roleRole { grid-area: role; }
   .roleIndustry { grid-area: industry; }
 
-  /* Dates sit right, next to the +/- button, as one group (Simon). */
-  .roleTime { justify-self: end; }
-  .roleToggle { margin-left: var(--space-16); }
+  /* Dates start on the fourth tile's left edge, like the other columns;
+     the +/- sits at the right end (Simon, 2026-12-05; dates were right-aligned). */
+  .roleTime { justify-self: start; }
 }
 
 .roleCompany {
@@ -358,6 +356,11 @@
 .rolePanelInner {
   overflow: hidden;
   min-height: 0;
+  /* Room for the tiles' focus ring (2px ring + 2px offset), which the
+     overflow clip cut off at the left and right (code review, 2026-12-05).
+     The negative margin keeps the content on the same lines. */
+  padding-inline: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+  margin-inline: calc(-1 * (var(--focus-ring-width) + var(--focus-ring-offset)));
   /* The content fades and un-blurs as the panel grows, and the reverse on
      close (transitions.dev accordion pattern). */
   opacity: 0;
@@ -367,108 +370,6 @@
     filter var(--dur-slow) var(--ease-decelerate);
   /* No indent: all panel text starts on the list's left edge, under the logo
      tile (Simon, 2026-11-25). */
-}
-
-.roleStory dd {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--text-color-tertiary);
-  /* 18 like its label (Simon, 2026-12-02: 16, 18, 20, 24, 20, 16, then 18): one size
-     across the open panel, hierarchy from grey alone. */
-  font-size: var(--text-lg); /* 18px (Simon, 2026-12-02: 24, 20, 16, then 18) */
-  font-variation-settings: "opsz" var(--opsz-18);
-  font-weight: var(--weight-book);
-  line-height: var(--leading-18);
-  letter-spacing: var(--tracking-18);
-  text-wrap: pretty; /* Simon tried balance, kept pretty */
-}
-
-
-/* The three-part story: a quiet grey label over each answer, both 18px, so the
-   eye can jump straight to "what I did" or "the result". */
-.roleStory {
-  /* Stacked on smaller screens. 32px from the header row, 56px below
-     (Simon, 2026-12-02). */
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-24);
-  /* 32px from the header row, 16px below (Simon, 2026-12-02; was 56): the
-     panel's bottom edge sits as close to the tiles as its side edges do. */
-  margin: var(--space-32) 0 var(--space-16);
-}
-
-.roleStory dd {
-  max-width: none; /* the column sets the measure now */
-  color: var(--text-color-tertiary); /* Simon, 2026-12-02: answers tertiary, labels primary */
-}
-
-/* Three rows at every width (Simon, 2026-12-02; was two columns on wide
-   screens): The company, What I did, The result, one under the other, held
-   to 2/3 of the row like the project pages' text. */
-.roleStory {
-  row-gap: var(--space-48); /* Simon, 2026-12-02: more air between the three parts (was 32) */
-}
-/* About + responsibilities at most 2/3 wide; the Key projects tiles use the
-   full row. */
-@media (min-width: 768px) {
-  .roleStory > div { max-width: calc(2 / 3 * 100%); }
-}
-
-/* Key projects (Simon, 2026-12-02): one short line per project, the name
-   in primary so the list scans, the explanation in the answer grey. */
-/* Shown as tiles (Simon, 2026-12-02, "soft fade" from a 10-variant round):
-   three columns on wider screens, one on phones. Each tile is a flat tonal
-   surface that fades one step darker towards the bottom, no border, no shadow. The name
-   sits on its own line in primary, the sentence below in tertiary. */
-.roleProjects {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8); /* Simon, 2026-12-02: tighter (was 16) */
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.roleProjects li {
-  padding: var(--space-12) var(--space-16); /* 12 top and bottom, 16 sides, at every width (Simon, 2026-12-02) */
-  border-radius: var(--radius-md);
-  /* Darker fade on the elevation ramp, surface-3 to surface-1 (dark #1e1e1e
-     to #0f0f0f), so the bottom stays just off the page black (Simon,
-     2026-12-02). Tried and dropped: secondary to transparent, tertiary to
-     secondary, and an 8% to 16% white wash. */
-  /* See-through white, 4% at the top fading to 2% (was 8 to 2), so the tile always reads
-     a step lighter than the open row's panel behind it (Simon, 2026-12-02).
-     Light mode is solid white (below). */
-  background: linear-gradient(to bottom, var(--transparent-light-4), var(--transparent-light-2));
-}
-/* Light mode: one solid standard surface (Simon, 2026-12-02), white tiles on
-   the open row's light grey panel. */
-:global(html:not(.dark)) .roleProjects li {
-  background: var(--surface-color-primary);
-}
-/* 16px between the "Key projects" label and the tiles (Simon, 2026-12-02;
-   the other labels keep their 4px). */
-.roleStory > div:last-child dt {
-  margin-bottom: var(--space-16);
-}
-.roleProjectName {
-  display: block;
-  margin-bottom: var(--space-8); /* title to sentence (Simon, 2026-12-02; was 0) */
-  color: var(--text-color-primary);
-}
-@media (min-width: 768px) {
-  .roleStory > div:last-child { max-width: none; } /* the tiles use the full row */
-  .roleProjects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-.roleStory dt {
-  margin-bottom: var(--space-4);
-  /* Labels primary, answers tertiary (Simon, 2026-12-02: reversed). */
-  color: var(--text-color-primary);
-  font-size: var(--text-lg); /* 18px (Simon, 2026-12-02: 24, 20, 16, then 18) */
-  font-variation-settings: "opsz" var(--opsz-18);
-  font-weight: var(--weight-book);
-  line-height: var(--leading-18);
-  letter-spacing: var(--tracking-18);
 }
 
 /* ── Skills ─────────────────────────────────────────────────────────────── */
@@ -590,22 +491,6 @@
 }
 
 
-/* Wide desktop: 24px column widths (Simon, 2026-12-02). Measured at 24px:
-   company 104 (+16), role 180, industry 258, dates 251; rounded up. */
-@media (min-width: 1280px) {
-  .roles {
-    --role-cols:
-      56px
-      128px
-      minmax(var(--space-32), 1fr)
-      192px
-      minmax(var(--space-32), 1fr)
-      272px
-      minmax(var(--space-32), 1fr)
-      256px
-      48px;
-  }
-}
 /* Company, role, industry and dates at 24px from tablet up (Simon,
    2026-12-02: tried reverting to 20, kept 24); phones keep 20. */
 @media (min-width: 641px) {
@@ -621,9 +506,9 @@
   }
 }
 
-/* Smaller screens (stacked row, below 1280px): role and industry each on
+/* Smaller screens (stacked row, below 1360px): role and industry each on
    their own line under the company, no dot between them (Simon, 2026-12-02). */
-@media (max-width: 1279px) {
+@media (max-width: 1359px) {
   .roleMetaRow {
     display: flex;
     flex-direction: column;
@@ -641,14 +526,6 @@
     left: var(--space-12);
     right: var(--space-12);
   }
-  /* Bottom padding matches the 12px side bleed on phones. 20px between the
-     header row and the story, and between its three parts (Simon,
-     2026-12-02; was 32 and 48). */
-  .roleStory {
-    margin-top: var(--space-20);
-    margin-bottom: var(--space-12);
-    row-gap: var(--space-20);
-  }
 }
 
 /* Phones (Simon, 2026-12-02): the Experience rows and everything inside an
@@ -656,9 +533,7 @@
 @media (max-width: 640px) {
   .roleHeader .roleCompany,
   .roleHeader .roleMetaRow,
-  .roleHeader .roleTime,
-  .roleStory dt,
-  .roleStory dd {
+  .roleHeader .roleTime {
     font-size: var(--text-base);
     font-variation-settings: "opsz" var(--opsz-text);
     line-height: var(--leading-16);
@@ -695,27 +570,5 @@
   .roleHeader .roleMark {
     width: 48px;
     height: 48px;
-  }
-}
-
-/* Wide screens (Simon, 2026-12-02): About the company and My
-   responsibilities sit side by side so the open panel uses the width. They
-   share the Key projects tiles' three columns (8px gaps): About takes the
-   first, responsibilities the second (Simon, 2026-12-02: 1/3, was the
-   other two), so both start and end on a tile's edges. Key projects spans
-   the full row below. */
-@media (min-width: 1024px) {
-  .roleStory {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--space-8);
-  }
-  .roleStory > div {
-    max-width: none;
-  }
-  .roleStory > div:nth-child(2) {
-    grid-column: 2;
-  }
-  .roleStory > div:last-child {
-    grid-column: 1 / -1;
   }
 }

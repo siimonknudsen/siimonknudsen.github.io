@@ -31,9 +31,8 @@
 
   /* Enter/exit motion baseline */
   opacity: 0;
-  transform: translateY(16px) scale(0.98);
+  transform: translateY(var(--stagger-distance)) scale(0.98);
   transform-origin: bottom left; /* grows from its own corner */
-  will-change: transform, opacity;
   transition:
     opacity var(--dur-base) var(--ease-decelerate),
     transform var(--dur-base) var(--ease-decelerate);
@@ -42,11 +41,26 @@
 .in {
   opacity: 1;
   transform: translateY(0) scale(1);
+  /* The card mounts already "in", so a transition never ran and it popped
+     on in one frame. A keyframe plays on mount (Apple-like pass,
+     2026-12-05): the same 12px rise and ease as the nav bar. */
+  /* Move and fade on separate curves, like the nav (motion review). */
+  animation:
+    cookieMove var(--dur-reveal) var(--stagger-ease) both,
+    cookieFade var(--dur-reveal) var(--ease-fade-out) both;
+}
+
+@keyframes cookieMove {
+  from { transform: translateY(var(--stagger-distance)) scale(0.98); }
+}
+
+@keyframes cookieFade {
+  from { opacity: 0; }
 }
 
 .exit {
   opacity: 0;
-  transform: translateY(16px) scale(0.98);
+  transform: translateY(var(--stagger-distance)) scale(0.98);
   transition:
     opacity var(--dur-fast) var(--ease-accelerate),
     transform var(--dur-fast) var(--ease-accelerate);
@@ -90,7 +104,9 @@
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
-    will-change: auto;
+  }
+  .in {
+    animation: none;
   }
 }
 
@@ -99,5 +115,25 @@
 @media (max-width: 640px) {
   .card {
     padding: var(--space-20);
+  }
+}
+
+/* Solid card when the visitor asks for less transparency or more contrast,
+   or the browser has no backdrop blur (code review, 2026-12-05): the card's
+   own glass beat the site's .glass fallbacks. Dark in both themes, because
+   the card keeps its white ink. --neutral-850 (#1e1e1e) is the closest
+   token to the glass fallback (#1c1c1e). */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .card,
+  :global(html.dark) .card {
+    background-color: var(--neutral-850) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  :global(html.dark) .card {
+    background-color: var(--neutral-850) !important;
   }
 }

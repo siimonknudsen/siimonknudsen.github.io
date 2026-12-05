@@ -13,6 +13,7 @@
      180px (was 240). 757 = bar bottom 80 + text area 650 + logo row 27. */
   --fade-h: 180px;
   --logo-gap: 24px;
+  --fade-lead: 160px;
   /* The fade must end on the page ground itself, which is App's mesh base
      (#ffffff light, #0a0a0a dark), not --surface-color-primary (#000 in
      dark), or a dark band shows at the seam. App keeps those values local,
@@ -46,45 +47,56 @@
   --fade-to: #0a0a0a;
 }
 
-.fadeBlur,
 .fadeColor {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: var(--fade-h);
+  /* The fade reaches up behind the logos by --fade-lead, so it spreads
+     over a longer distance (Simon, 2026-12-05: "smoother"). Only the fade
+     grows: the hero's layout still uses --fade-h. */
+  height: calc(var(--fade-h) + var(--fade-lead));
   z-index: 0;
   pointer-events: none;
 }
 
-.fadeBlur {
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 35%, #000 80%);
-  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 35%, #000 80%);
-}
+/* The bottom fade has no backdrop blur since the motion review (2026-12-05):
+   side-by-side screenshots with and without it were identical, because the
+   photo behind is already soft, and a full-width backdrop-filter costs on
+   every frame of the photo's settle. */
 
 .fadeColor {
-  /* An eased (ease-in-out) ramp in 16 stops: no visible start line, and
-     the photo thins out gradually instead of in a band. */
+  /* Smootherstep ramp (6t^5 - 15t^4 + 10t^3), 2026-12-05: it starts and
+     ends with no change in slope or curvature, so the eye finds no edge
+     where the fade begins or where it lands on the page (the old ease
+     ended its curve abruptly, which reads as a band). */
   background: linear-gradient(
     to bottom,
-    rgb(from var(--fade-to) r g b / 0) 0.0%,
-    rgb(from var(--fade-to) r g b / 0.013) 6.7%,
-    rgb(from var(--fade-to) r g b / 0.049) 13.3%,
-    rgb(from var(--fade-to) r g b / 0.104) 20.0%,
-    rgb(from var(--fade-to) r g b / 0.175) 26.7%,
-    rgb(from var(--fade-to) r g b / 0.259) 33.3%,
-    rgb(from var(--fade-to) r g b / 0.352) 40.0%,
-    rgb(from var(--fade-to) r g b / 0.45) 46.7%,
-    rgb(from var(--fade-to) r g b / 0.55) 53.3%,
-    rgb(from var(--fade-to) r g b / 0.648) 60.0%,
-    rgb(from var(--fade-to) r g b / 0.741) 66.7%,
-    rgb(from var(--fade-to) r g b / 0.825) 73.3%,
-    rgb(from var(--fade-to) r g b / 0.896) 80.0%,
-    rgb(from var(--fade-to) r g b / 0.951) 86.7%,
-    rgb(from var(--fade-to) r g b / 0.987) 93.3%,
-    rgb(from var(--fade-to) r g b / 1) 100.0%
+    rgb(from var(--fade-to) r g b / 0.0) 0.0%,
+    rgb(from var(--fade-to) r g b / 0.001) 4.2%,
+    rgb(from var(--fade-to) r g b / 0.005) 8.3%,
+    rgb(from var(--fade-to) r g b / 0.016) 12.5%,
+    rgb(from var(--fade-to) r g b / 0.035) 16.7%,
+    rgb(from var(--fade-to) r g b / 0.065) 20.8%,
+    rgb(from var(--fade-to) r g b / 0.104) 25.0%,
+    rgb(from var(--fade-to) r g b / 0.152) 29.2%,
+    rgb(from var(--fade-to) r g b / 0.21) 33.3%,
+    rgb(from var(--fade-to) r g b / 0.275) 37.5%,
+    rgb(from var(--fade-to) r g b / 0.347) 41.7%,
+    rgb(from var(--fade-to) r g b / 0.422) 45.8%,
+    rgb(from var(--fade-to) r g b / 0.5) 50.0%,
+    rgb(from var(--fade-to) r g b / 0.578) 54.2%,
+    rgb(from var(--fade-to) r g b / 0.653) 58.3%,
+    rgb(from var(--fade-to) r g b / 0.725) 62.5%,
+    rgb(from var(--fade-to) r g b / 0.79) 66.7%,
+    rgb(from var(--fade-to) r g b / 0.848) 70.8%,
+    rgb(from var(--fade-to) r g b / 0.896) 75.0%,
+    rgb(from var(--fade-to) r g b / 0.935) 79.2%,
+    rgb(from var(--fade-to) r g b / 0.965) 83.3%,
+    rgb(from var(--fade-to) r g b / 0.984) 87.5%,
+    rgb(from var(--fade-to) r g b / 0.995) 91.7%,
+    rgb(from var(--fade-to) r g b / 0.999) 95.8%,
+    rgb(from var(--fade-to) r g b / 1.0) 100.0%
   );
 }
 
@@ -99,11 +111,47 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Opening, first in the sequence (Simon, 2026-12-05: "very smoothly and
+     cinematic"): the photo fades up from the page ground while it settles
+     from a slight zoom, like a camera coming to rest. Two animations so the
+     fade (1.6s) ends well before the settle (4.5s). The blur layers above
+     it are static.
+     The settle is long and soft (4.5s on the standard ease, from 1.06;
+     Simon, 2026-12-05: "try this"), so the light seems to breathe in.
+     The background is an already-blurred photo, so it reads as light, not a
+     picture: a 2.8s focus pull (blur 40px to none) was tried and removed,
+     it barely showed and was the costliest animation in the opening.
+     Motion review (2026-12-05): the fade runs on the fade ease (12% at
+     0.1s, 58% at 0.6s; the even ease left about 0.5s of empty black after
+     the loader), and the settle on plain `ease` (half its travel at 1.3s,
+     not 0.9s while the photo was still dim). */
+  animation:
+    heroPhotoFade 1600ms var(--ease-fade-out) both,
+    heroPhotoSettle 4500ms ease both;
+  /* After a page switch the photo waits for the curtain (--wipe-clear is
+     set from WIPE_CLEAR_MS in InlineHero.jsx; 0 on a fresh load). */
+  animation-delay: var(--wipe-clear, 0ms);
+}
+
+@keyframes heroPhotoFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroPhotoSettle {
+  from { transform: scale(1.06); }
+  to { transform: none; }
 }
 
 /* The statement: one sentence that wraps inside a 920px column, lines
    balanced by the browser (Simon, 2026-12-01: 56px; max width 800px, then 920px). */
 .statement {
+  /* The words' rise and blur follow the type size (motion review,
+     2026-12-05): 12px / 8px at 56px, as before; 9.5 / 6.3px at 44px; 6.9 /
+     4.6px at 32px on phones, where the fixed 12 / 8 was almost twice as
+     strong. */
+  --rise: 0.215em;
+  --rise-blur: 0.143em;
   position: relative;
   z-index: 1;
   box-sizing: border-box;
@@ -127,33 +175,47 @@
 /* A chip and its word never split across lines. */
 .keep { white-space: nowrap; }
 
-/* Opening animation: each word/chip rises out of a soft blur in reading
-   order. Starts 150ms after load, 35ms apart, 700ms each (about 1.7s in all);
-   the logo row follows (WorkedAt revealDelay 1400 on Home). */
+/* Opening animation: each word/chip rises out of a soft blur, line by line
+   (timings below); the logo row follows (WorkedAt revealDelay 2300 on Home). */
 .w {
   display: inline-block;
   /* The hover push moves words with `translate` (free of the rise
      animation's transform): 250ms back, 400ms out while pushing. */
   transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1);
-  animation: heroRise 700ms var(--stagger-ease) both;
-  animation-delay: calc(150ms + var(--i) * 35ms);
-}
-
-/* Arrived by a page switch: start once the curtain wipe has lifted
-   (900ms later, WIPE_CLEAR_MS in lib/pageNav.js), never under it. */
-.afterWipe .w {
-  animation-delay: calc(1050ms + var(--i) * 35ms);
+  /* Second in the opening: 1100ms each, 50ms apart, starting 600ms in, as
+     the photo is half up (Simon, 2026-12-05, "cinematic"; was 700ms, 35ms
+     apart, from 150ms). */
+  /* Motion review (2026-12-05): the move and the fade run on separate
+     curves. The 0.215em rise lands quickly (stagger ease, 90% at 0.41s); the
+     fade and focus take their time (fade ease, 50% at 0.34s, 90% at 0.78s),
+     so a word glides in instead of popping. */
+  animation:
+    heroRiseMove 1100ms var(--stagger-ease) both,
+    heroRiseFocus 1100ms var(--ease-fade-out) both;
+  /* Line by line (motion review, 2026-12-05): each line starts 220ms after
+     the one above, and the words within a line 25ms apart. --line and --col
+     are set from the real line breaks in InlineHero.jsx (was one 50ms ripple
+     across all 24 pieces, which swept diagonally). --wipe-clear waits for
+     the curtain after a page switch. */
+  animation-delay: calc(600ms + var(--wipe-clear, 0ms) + var(--line, 0) * 220ms + var(--col, var(--i)) * 25ms);
 }
 
 /* First visit: hold the words (and their delays) while the intro loader
    covers the page, so the opening plays as it fades (lib/intro.js). */
-:global(html.intro-playing) .w {
+:global(html.intro-playing) .w,
+:global(html.intro-playing) .bg img {
   animation-play-state: paused;
 }
 
-@keyframes heroRise {
-  from { opacity: 0; transform: translateY(var(--stagger-distance)); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+@keyframes heroRiseMove {
+  from { transform: translateY(var(--rise)); }
+  to { transform: none; }
+}
+
+@keyframes heroRiseFocus {
+  /* 8px of blur at 56px (was 4): the words come into focus, not just into view. */
+  from { opacity: 0; filter: blur(var(--rise-blur)); }
+  to { opacity: 1; filter: none; }
 }
 
 [data-pushing] .w {
@@ -162,6 +224,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .w { animation: none; transition: none; }
+  .bg img { animation: none; }
 }
 
 /* On the photo the ink is white in both themes. */
@@ -273,6 +336,7 @@
      the photo's bottom edge, and the statement is centred in the space
      between the bar and the logos (it started 8px under the bar). */
   .hero {
+    --fade-lead: 80px; /* shorter lead on the shorter phone hero */
     height: auto;
     min-height: 640px;
     padding-top: calc(var(--header-inset) + var(--header-bar) + var(--space-24));

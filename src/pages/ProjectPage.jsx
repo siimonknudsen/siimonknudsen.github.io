@@ -206,7 +206,7 @@ function TextBlock({ label, body, index }) {
     )
   return (
     <Reveal preset="fade-up" className={styles.block} data-section-index={index}>
-      <div ref={ref} className={styles.blockInner}>
+      <div ref={ref} className={styles.blockInner} data-fill>
         <p className={styles.blockLabel}>{words(label, true)}</p>
         {/* A blank line in the text starts a new paragraph, 16px below. */}
         <div className={styles.blockParas}>
@@ -221,7 +221,7 @@ function TextBlock({ label, body, index }) {
 
 /**
  * Scroll fill: words go from a quiet tone to their reading tone as the block
- * passes a reading line at 70% of the screen, one word after another.
+ * passes a reading line at the middle of the screen, one word after another.
  * Reduced motion: everything is filled at once.
  */
 function useScrollFill(ref, text) {
@@ -233,13 +233,17 @@ function useScrollFill(ref, text) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let frame = 0
     // Scrubbed fill (Simon, 2026-12-05: word by word while scrolling, not a
-    // line at a time). While the block passes the reading line (70% of the
-    // screen) a fill front moves through its words in reading order; each
-    // word fades over the SOFT words behind the front, so it is a smooth
-    // wave tied to the scroll. A block is done the moment its last word
-    // reaches the line, and the next block's first word is always below
-    // that, so sections fill strictly one after another (Simon).
-    const SOFT = 6
+    // line at a time). It starts when the first word reaches the reading line
+    // (the middle of the screen; Simon: start later, 70% → 60% → 50%) and a
+    // fill front moves through the words in reading order; each word fades
+    // over the SOFT words behind the front, so it is a smooth wave tied to
+    // the scroll. The fill runs over the text's height plus LONGER (half
+    // the screen; Simon: last longer, a quarter then half; soft edge 6 then 10 words), but never past the space
+    // to the next text block, so the next block only starts once this one
+    // is full: sections fill strictly one after another (Simon).
+    const SOFT = 10
+    const START = 0.5
+    const LONGER = 0.5
     // Skip the writes while a block sits still at 0 or 1 (most blocks, most
     // frames), so a long page doesn't restyle every word on every frame.
     let lastP = -1
@@ -253,8 +257,12 @@ function useScrollFill(ref, text) {
       if (!still) {
         const first = words[0].getBoundingClientRect()
         const last = words[n - 1].getBoundingClientRect()
-        const line = window.innerHeight * 0.7
-        const span = Math.max(1, last.bottom - first.top)
+        const line = window.innerHeight * START
+        let extra = window.innerHeight * LONGER
+        const blocks = [...document.querySelectorAll('[data-fill]')]
+        const next = blocks[blocks.indexOf(el) + 1]?.querySelector('[data-w]')
+        if (next) extra = Math.min(extra, Math.max(0, next.getBoundingClientRect().top - last.bottom))
+        const span = Math.max(1, last.bottom - first.top + extra)
         p = Math.min(1, Math.max(0, (line - first.top) / span))
       }
       if (p === lastP && n === lastN) return
