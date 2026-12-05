@@ -5,13 +5,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-color-primary);
-  transition: opacity var(--dur-slow) var(--ease-standard);
+  /* The page's own ground (#0a0a0a dark, white light, App.module.css
+     --mesh-base; was pure black). No fade on it: when it goes, nothing
+     changes on screen. Only the ring appears and disappears, then the hero
+     opening plays (Simon, 2026-12-05). */
+  background: var(--neutral-0);
 }
 
-/* Fade the whole overlay out to reveal the site */
-.fade {
-  opacity: 0;
+:global(html.dark) .overlay {
+  background: #0a0a0a; /* = --mesh-base in App.module.css (no global token) */
+}
+
+/* Leaving: the ring fades out (below); the ground stays until it unmounts. */
+.leave {
   pointer-events: none;
 }
 
@@ -20,6 +26,24 @@
   position: relative;
   width: min(320px, 72vw);
   aspect-ratio: 1;
+  /* Appears after 500ms of blank black (BLANK_MS in IntroLoader.jsx; Simon,
+     2026-12-05): a slow fade up from 98% (backwards fill only, so it stays
+     hidden during the wait and can't override the exit below). Disappears:
+     fades and steps back to 97%, 600ms (RING_OUT_MS in IntroLoader.jsx). */
+  /* The fade ease (was decelerate: 90% visible after 0.3s, which popped). */
+  animation: ringIn var(--dur-reveal) var(--ease-fade-out) 500ms backwards;
+  transition:
+    opacity 600ms var(--motion-reveal-ease-opacity),
+    transform 600ms var(--motion-reveal-ease-opacity);
+}
+
+.leave .ring {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+@keyframes ringIn {
+  from { opacity: 0; transform: scale(0.98); }
 }
 
 .ticks {
@@ -59,6 +83,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The number is centred on its own and the % hangs off its right edge,
+   outside the centring (Simon, 2026-12-05: a fixed 3-digit box kept the %
+   still but left the number off centre until 100). */
+.digits {
+  position: relative;
+}
+
+.unit {
+  position: absolute;
+  left: 100%;
+  /* No top: it keeps its place on the line, so it sits on the digits'
+     baseline (Simon, 2026-12-05: top 0 lifted it above the numbers). */
+}
+
 .word {
   color: var(--text-color-tertiary);
   font-size: var(--text-base);
@@ -71,7 +109,9 @@
 /* Safety: under reduced motion the component unmounts immediately, but in case
    it ever renders, show it without animating. */
 @media (prefers-reduced-motion: reduce) {
-  .overlay {
+  .overlay,
+  .ring {
     transition: none;
+    animation: none;
   }
 }

@@ -379,6 +379,52 @@
   --glass-border: var(--transparent-light-16);
 }
 
+/* First arrival (Simon, 2026-12-05: "very smoothly and cinematic"): the bar
+   glides down 12px and fades in once, when the app loads. On the front page
+   it comes last, after the hero words and the logos (2.6s, below; Simon: "hero
+   text, logos, nav, then cookies"; was 1.9s, before the logos), so one thing
+   moves at a time; on other pages it comes in at 0.2s. The bar animates
+   itself, never a wrapper, so its own backdrop blur keeps working (a
+   wrapper's opacity or transform would switch it off). It pauses with the
+   hero while the intro loader is on screen. */
+.bar {
+  /* Move and fade on separate curves (motion review, 2026-12-05): the 12px
+     glide lands on the stagger ease, the fade takes the fade ease. */
+  animation:
+    navMove 1200ms var(--stagger-ease) both,
+    navFade 1200ms var(--ease-fade-out) both;
+  animation-delay: 200ms;
+}
+
+/* 2.6s on the front page (motion review, 2026-12-05; was 3s): it starts as
+   the logos are about 80% in, so the end of the opening stays tight. */
+:global(html.opens-home) .bar {
+  animation-delay: 2600ms;
+}
+
+:global(html.intro-playing) .bar {
+  animation-play-state: paused;
+}
+
+@keyframes navMove {
+  from { transform: translateY(-12px); }
+  to { transform: none; }
+}
+
+/* Hidden, not just transparent, while it waits (code review, 2026-12-05):
+   at opacity 0 the bar still took hover and Tab, so a dropdown could open
+   under an empty bar. Visibility flips at the first frame, so the fade
+   looks the same; under reduced motion the animation is off and it stays
+   visible. */
+@keyframes navFade {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none; }
+}
+
 :global(html.dark) .bar {
   --glass-border: var(--transparent-light-8);
 }
@@ -606,7 +652,7 @@
   transition: transform var(--dur-base) var(--ease-standard);
 }
 .triggerChevronOpen {
-  transform: rotate(180deg);
+  transform: rotate(-180deg);
 }
 @media (prefers-reduced-motion: reduce) {
   .triggerChevron {
@@ -632,12 +678,12 @@
     0 0 0 3px color-mix(in oklch, var(--focus-ring) 60%, transparent);
 }
 
-/* Text-roll on hover — same effect/timing as the buttons (easeInOutQuart /
-   GSAP power4.inOut): label rolls up, a duplicate rises from below. */
+/* Nav label box. The text roll on hover was removed (Simon, 2026-12-05):
+   the trigger only shifts colour now. The box keeps its old metrics so the
+   bar's layout is unchanged. */
 .roll {
   position: relative;
   display: inline-flex;
-  overflow: hidden;
   white-space: nowrap;
   vertical-align: bottom;
   /* Give the 4px padding below back, so the layout height is unchanged. */
@@ -645,34 +691,9 @@
 }
 .rollText {
   display: block;
-  /* Control type (see `.type-ui-14`). Each copy gets 4px above and below:
-     with only the 14px line, the "j" of Projects (anything below the line)
-     still peeked into the window after rolling up, as slivers just above
-     the new word (Simon, 2026-12-02). The travel is now 22px, so the
-     outgoing copy clears the window completely. */
   line-height: 14px;
   padding-block: 4px;
   letter-spacing: var(--tracking-14);
-  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-  will-change: transform;
-}
-.rollText:nth-child(2) {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  width: 100%;
-}
-.trigger:hover .rollText {
-  transform: translateY(-100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rollText {
-    transition: none;
-  }
-  .trigger:hover .rollText {
-    transform: none;
-  }
 }
 
 /* Right — utilities */

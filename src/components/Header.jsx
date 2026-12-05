@@ -4,6 +4,9 @@ import Button from './buttons/Button'
 import { AVATAR_SRC, onAvatarError } from '../lib/avatar'
 import Location from './Location'
 import ThemeToggle from './ThemeToggle'
+
+// The light/dark switch is hidden until light mode is ready (Simon, 2026-12-05).
+const SHOW_THEME_SWITCH = false
 import { allProjects, allArchiveProjects } from '../data/projects'
 import styles from './Header.module.css'
 
@@ -447,12 +450,11 @@ function Header() {
                       'aria-expanded': isOpenItem,
                       'aria-current': item.active ? 'page' : undefined,
                     }
+                // Plain text: no roll on hover (Simon, 2026-12-05), only the
+                // colour shift.
                 const rollLabel = (
                   <span className={styles.roll}>
                     <span className={styles.rollText}>{item.label}</span>
-                    <span className={styles.rollText} aria-hidden="true">
-                      {item.label}
-                    </span>
                   </span>
                 )
                 // Dropdown triggers carry a small chevron that turns up while
@@ -496,15 +498,21 @@ function Header() {
               <div className={styles.locationDesktop}>
                 <Location small />
               </div>
-              <span
-                className={styles.divider}
-                aria-hidden="true"
-              />
-              {/* Light/dark switch: tablet and desktop only (Simon, 2026-12-02);
-                  phones stay in the default dark theme. */}
-              <div className={styles.themeDesktop}>
-                <ThemeToggle />
-              </div>
+              {/* Light/dark switch: hidden for everyone until Simon is happy
+                  with light mode (2026-12-05); the site is dark only. Light
+                  can still be checked with ?theme=light. When it comes back:
+                  tablet and desktop only, phones stay dark (2026-12-02). */}
+              {SHOW_THEME_SWITCH && (
+                <>
+                  <span
+                    className={styles.divider}
+                    aria-hidden="true"
+                  />
+                  <div className={styles.themeDesktop}>
+                    <ThemeToggle />
+                  </div>
+                </>
+              )}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className={`glass-item text-color-tertiary hover:text-color-primary ${styles.menuButton}`}

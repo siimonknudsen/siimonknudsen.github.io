@@ -171,12 +171,12 @@
   margin: 0;
   /* Label primary, text tertiary (Simon, 2026-12-02: reversed). */
   color: var(--text-color-primary);
-  font-size: var(--text-2xl); /* 24px (Simon, 2026-12-02: 14, 18, then 24) */
+  font-size: var(--text-xl); /* 20px, the same as the text (Simon, 2026-12-05; was 24, before that 14 and 18) */
   max-width: 65ch; /* full width up to the standard 65-character line; its own left column from 768px (below) */
-  font-variation-settings: "opsz" var(--opsz-24);
+  font-variation-settings: "opsz" var(--opsz-20);
   font-weight: var(--weight-book);
-  line-height: var(--leading-24);
-  letter-spacing: var(--tracking-24);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
 }
 
 .blockBody {
@@ -294,22 +294,27 @@
   .frame { order: 1; }
   .detailsTop { order: 2; margin-top: 0; }
   .meta { order: 3; }
+  /* Title 36px and lead 18px on phones (Simon, 2026-12-05: "try 36px header
+     and 18px body", tried in DevTools; was 20 and 16). 36 has no token yet:
+     propose --text-36 if it stays. Display optical size, the 32 tracking. */
   .title {
-    font-family: inherit;
-    font-size: var(--text-xl);
-    font-variation-settings: "opsz" var(--opsz-20);
-    line-height: var(--leading-20);
-    letter-spacing: var(--tracking-20);
+    font-size: 36px;
+    font-variation-settings: "opsz" var(--opsz-display);
+    line-height: 1;
+    letter-spacing: var(--tracking-32);
   }
+  /* Then all other text 18px too (Simon: "try 18px for all the rest of the
+     text content on mobile"; Client / Year / Role and Problem / Solution
+     were 16). */
   .lead,
   .detailLabel,
   .detailValue,
   .blockLabel,
   .blockBody {
-    font-size: var(--text-base);
-    font-variation-settings: "opsz" var(--opsz-text);
-    line-height: var(--leading-16);
-    letter-spacing: var(--tracking-16);
+    font-size: var(--text-lg);
+    font-variation-settings: "opsz" var(--opsz-18);
+    line-height: var(--leading-18);
+    letter-spacing: var(--tracking-18);
   }
 }
 
@@ -353,7 +358,7 @@
    linear ease only smooths the jumps of a mouse wheel. */
 .w {
   --from: var(--text-color-quaternary);
-  --to: var(--text-color-secondary);
+  --to: var(--text-color-primary);
   color: color-mix(in srgb, var(--to) calc(var(--p, 0) * 100%), var(--from));
   transition: color var(--dur-quick) linear;
 }

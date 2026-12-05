@@ -9,9 +9,14 @@ export function ThemeProvider({ children }) {
   // Every visit starts in dark (Simon, 2026-12-02: "dark mode as the
   // standard always"). The switch still works while on the site, but the
   // choice is no longer remembered between visits.
+  // The switch is hidden and the site is dark for everyone (Simon,
+  // 2026-12-05) until light mode is ready. ?theme=light opens a page in
+  // light mode so it can still be checked while building.
   const [theme, setTheme] = useState(() => {
-    if (typeof document !== 'undefined') document.documentElement.classList.add('dark')
-    return 'dark'
+    if (typeof window === 'undefined') return 'dark'
+    const light = new URLSearchParams(window.location.search).get('theme') === 'light'
+    document.documentElement.classList.toggle('dark', !light)
+    return light ? 'light' : 'dark'
   })
 
   useEffect(() => {

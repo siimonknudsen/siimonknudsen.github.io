@@ -1,0 +1,269 @@
+.root {
+  display: grid;
+  /* More air above and below the two texts (Simon, 2026-12-05): 64px from
+     the row to the texts (was 32), 80px from the texts to the tiles (was 48). */
+  row-gap: var(--space-80);
+  margin: var(--space-64) 0 var(--space-16);
+}
+
+.story {
+  display: grid;
+  row-gap: var(--space-24);
+  margin: 0;
+}
+.story dt,
+.story dd {
+  margin: 0;
+  font-weight: var(--weight-book);
+  text-wrap: pretty;
+}
+/* Labels 24px, answers 18px (Simon, 2026-12-05; both were 20, before that 18). */
+.story dt {
+  font-size: var(--text-2xl);
+  font-variation-settings: "opsz" var(--opsz-24);
+  line-height: var(--leading-24);
+  letter-spacing: var(--tracking-24);
+}
+.story dd {
+  font-size: var(--text-lg);
+  font-variation-settings: "opsz" var(--opsz-18);
+  line-height: var(--leading-18);
+  letter-spacing: var(--tracking-18);
+}
+.story dt { margin-bottom: var(--space-4); color: var(--text-color-primary); }
+.story dd { color: var(--text-color-tertiary); }
+/* About the company and My responsibilities side by side, half the row
+   each (Simon, 2026-12-05). The 8px column gap matches the tiles' gap, so
+   the second text starts on the third tile's left edge. */
+@media (min-width: 768px) {
+  .story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+  /* More air between the two texts (Simon, 2026-12-05): the first one stops
+     64px short, so My responsibilities still starts on the third tile's
+     edge (like the project pages' label column). */
+  .story > div:first-child { padding-right: var(--space-64); }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 4 to a row on wide screens (Simon, 2026-12-05; the lab had 3). */
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* A square poster: flat tonal surface, content pinned to the bottom-left. */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  background: var(--surface-color-secondary);
+  /* No overflow clip: a very long name plus sentence grows the tile past
+     square instead of cutting text off. */
+  transition: background-color var(--dur-base) var(--ease-standard);
+}
+
+/* With a case study on this site (Simon, 2026-12-05): its photo fills the
+   tile, under a dark shade that deepens at the bottom so the white name
+   stays readable on any picture. On-media ink in both themes. */
+.media,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.media { object-fit: cover; }
+.shade {
+  background: linear-gradient(
+    to bottom,
+    var(--transparent-dark-16) 0%,
+    var(--transparent-dark-40) 45%,
+    var(--transparent-dark-80) 100%
+  );
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+/* Open, the sentence and links climb into the lighter top of the photo, so
+   the whole picture dims evenly behind them (opacity only). */
+.shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--transparent-dark-60);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+.tile[data-open] .shade::after,
+.tile:focus-within .shade::after { opacity: 1; }
+@media (hover: hover) {
+  .tile:hover .shade::after { opacity: 1; }
+}
+.hasMedia {
+  --text-color-primary: var(--text-on-media);
+  --text-color-tertiary: var(--transparent-light-64);
+}
+
+/* The tap target: an invisible button over the whole tile. */
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.hit:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Name over a collapsed row: opening the row pushes the name up calmly. The
+   text lets clicks through to the button; only the links take them. */
+.stack {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 0fr;
+  width: 100%;
+  pointer-events: none;
+  transition: grid-template-rows var(--dur-slow) var(--ease-standard);
+}
+
+.name {
+  color: var(--text-color-primary);
+  font-size: var(--text-3xl);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-32);
+  letter-spacing: var(--tracking-32);
+  text-wrap: balance;
+}
+
+.reveal {
+  min-height: 0;
+  overflow: hidden;
+}
+.what {
+  display: block;
+  padding-top: var(--space-12);
+  color: var(--text-color-tertiary);
+  font-size: var(--text-base);
+  font-variation-settings: "opsz" var(--opsz-text);
+  font-weight: var(--weight-book);
+  line-height: var(--leading-16);
+  letter-spacing: var(--tracking-16);
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    transform var(--dur-slow) var(--ease-decelerate);
+}
+
+/* One line per case study, the site's underlined link with an arrow (as
+   "View all projects" in the nav). */
+.links {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+  padding-top: var(--space-16);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text-color-primary);
+  pointer-events: auto;
+}
+.linkText {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.linkArrow { transition: translate var(--dur-base) var(--ease-standard); }
+.link:hover .linkArrow,
+.link:focus-visible .linkArrow { translate: 2px 0; }
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Open: tapped, keyboard focus anywhere in the tile, or hovered with a real
+   pointer. A plain tile steps one surface darker; a photo tile's shade
+   deepens a little so the sentence reads. */
+.tile[data-open],
+.tile:focus-within {
+  background: var(--surface-color-tertiary);
+}
+.tile[data-open] .stack,
+.tile:focus-within .stack {
+  grid-template-rows: auto 1fr;
+}
+.tile[data-open] .what,
+.tile:focus-within .what {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--dur-instant);
+}
+@media (hover: hover) {
+  .tile:hover { background: var(--surface-color-tertiary); }
+  .tile:hover .stack { grid-template-rows: auto 1fr; }
+  .tile:hover .what {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--dur-instant);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .shade,
+  .shade::after,
+  .stack,
+  .what,
+  .linkArrow { transition: none; }
+  .what { transform: none; }
+}
+
+/* Phones: the panel text at 16px like the rest of the open row, and wide
+   tiles instead of squares (a 343px square per project made a very long
+   list) with a 24px name. */
+@media (max-width: 640px) {
+  .root { row-gap: var(--space-32); margin: var(--space-20) 0 var(--space-12); }
+  .story { row-gap: var(--space-20); }
+  .story dt,
+  .story dd {
+    font-size: var(--text-base);
+    font-variation-settings: "opsz" var(--opsz-text);
+    line-height: var(--leading-16);
+    letter-spacing: var(--tracking-16);
+  }
+  .tile { aspect-ratio: 2 / 1; padding: var(--space-16); }
+  .name {
+    font-size: var(--text-2xl);
+    font-variation-settings: "opsz" var(--opsz-24);
+    line-height: var(--leading-24);
+    letter-spacing: var(--tracking-24);
+  }
+}

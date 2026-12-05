@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { WIPE_CLEAR_MS } from '../../../lib/pageNav'
 import styles from './InlineHero.module.css'
 
 /**
@@ -37,9 +38,10 @@ function Chip({ src, crop, tint, i, onEnter, onLeave }) {
 }
 
 /**
- * Opening animation: every word and chip rises 12px out of a soft blur, one
- * after another in reading order (35ms apart, 700ms each, the transitions.dev
- * Texts-reveal feel). `--i` is each piece's place in the sentence. A plain
+ * Opening animation: every word and chip rises 0.215em out of a soft blur,
+ * line by line (220ms per line, 25ms per word inside a line, 1.1s each;
+ * markLines sets --line and --col). `--i` is each piece's place in the
+ * sentence, the fallback before the lines are measured. A plain
  * function, not a component, so the numbering runs in source order.
  */
 function words(text, seq) {
@@ -79,6 +81,34 @@ function pushAround(h1, chip) {
   }
 }
 
+/**
+ * Line-by-line opening (motion review, 2026-12-05): number each piece by the
+ * line it actually sits on (--line) and its place in that line (--col), so
+ * the CSS can start each line 220ms after the one above. Measured from
+ * offsetTop (not moved by the rise animation); re-run on resize, because
+ * `text-wrap: balance` changes the breaks.
+ */
+function markLines(h1) {
+  if (!h1) return
+  const pieces = [...h1.querySelectorAll(`.${styles.w}`)]
+  const half = parseFloat(getComputedStyle(h1).fontSize) * 0.55
+  // Read every position first, then write (code review, 2026-12-05): a
+  // write between two reads made the browser recalculate styles 24 times.
+  const mids = pieces.map((el) => el.offsetTop + el.offsetHeight / 2)
+  let line = -1
+  let col = 0
+  let lineMid = -Infinity
+  pieces.forEach((el, n) => {
+    if (mids[n] > lineMid + half) {
+      line += 1
+      col = 0
+      lineMid = mids[n]
+    }
+    el.style.setProperty('--line', line)
+    el.style.setProperty('--col', col++)
+  })
+}
+
 function releaseAll(h1) {
   if (!h1) return
   delete h1.dataset.pushing
@@ -101,13 +131,42 @@ function InlineHero({ footer = null, afterWipe = false }) {
   const onEnter = (e) => e.pointerType === 'mouse' && pushAround(h1Ref.current, e.currentTarget)
   const onLeave = () => releaseAll(h1Ref.current)
   const hover = { onEnter, onLeave }
+
+  // Before the first paint, so the opening never starts on the fallback order.
+  useLayoutEffect(() => {
+    const h1 = h1Ref.current
+    if (!h1) return
+    markLines(h1)
+    // Only needed until the opening has played (code review, 2026-12-05):
+    // afterwards the line numbers change nothing, and iOS Safari fires
+    // resize every time its toolbar shows or hides while scrolling.
+    let done = false
+    const onResize = () => { if (!done) markLines(h1) }
+    const stop = () => {
+      done = true
+      window.removeEventListener('resize', onResize)
+      h1.removeEventListener('animationend', onEnd)
+    }
+    const onEnd = () => {
+      const rising = h1.getAnimations({ subtree: true }).filter((a) => a.animationName)
+      if (rising.every((a) => a.playState === 'finished')) stop()
+    }
+    window.addEventListener('resize', onResize)
+    h1.addEventListener('animationend', onEnd)
+    document.fonts?.ready.then(onResize)
+    return stop
+  }, [])
+
   return (
-    <section data-nav-media className={`${styles.hero} ${afterWipe ? styles.afterWipe : ''}`}>
+    <section
+      data-nav-media
+      className={styles.hero}
+      style={{ '--wipe-clear': `${afterWipe ? WIPE_CLEAR_MS : 0}ms` }}
+    >
       <div className={styles.bg} aria-hidden="true">
-        <img src={img('bg')} alt="" />
+        <img src={img('bg')} alt="" fetchPriority="high" />
       </div>
-      {/* Bottom fade into the page: blur then colour (InlineHero.module.css). */}
-      <span className={styles.fadeBlur} aria-hidden="true" />
+      {/* Bottom fade into the page (InlineHero.module.css). */}
       <span className={styles.fadeColor} aria-hidden="true" />
 
       {/* One flowing sentence, 56px in a 920px column (Simon, 2026-12-01).

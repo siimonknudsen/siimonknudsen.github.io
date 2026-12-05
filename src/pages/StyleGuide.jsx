@@ -56,7 +56,7 @@ const surfaces = [
 // card surface, so the contrast pill measures what you actually see.
 const texts = [
   { title: 'Text · Primary', token: '--text-color-primary', light: '#000000', dark: '#FFFFFF', cls: 'text-color-primary' },
-  { title: 'Text · Secondary · ink 72% in both modes (the project text fills in to it as you scroll)', token: '--text-color-secondary', light: '#454545', dark: '#BFBFBF', cls: 'text-color-secondary' },
+  { title: 'Text · Secondary · ink 72% in both modes', token: '--text-color-secondary', light: '#454545', dark: '#BFBFBF', cls: 'text-color-secondary' },
   { title: 'Text · Tertiary · ink 56% light / 48% dark', token: '--text-color-tertiary', light: '#6C6C6C', dark: '#868686', cls: 'text-color-tertiary' },
   { title: 'Text · Quaternary · ink 40% light / 32% dark', token: '--text-color-quaternary', light: '#939393', dark: '#616161', cls: 'text-color-quaternary' },
 ]
@@ -122,6 +122,7 @@ const easings = [
   { name: 'ease-decelerate', curve: '0.16, 1, 0.3, 1' },
   { name: 'ease-accelerate', curve: '0.3, 0, 1, 1' },
   { name: 'ease-emphasized', curve: '0.05, 0.7, 0.1, 1' },
+  { name: 'ease-fade-out', curve: '0, 0, 0.5, 1' },
   { name: 'ease-spring', curve: '0.34, 1.56, 0.64, 1' },
 ]
 

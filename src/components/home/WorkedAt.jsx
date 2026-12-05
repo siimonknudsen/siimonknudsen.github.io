@@ -29,7 +29,11 @@ function WorkedAt({ companies = COMPANIES, revealDelay = 0, onMedia = false }) {
           scroll-observer's trigger line on the first screen, so the old scroll
           trigger left it stuck invisible at load. `revealDelay` lets Home tail it
           onto the hero cascade (after the CTAs). */}
-      <Reveal preset="fade-up" immediate delay={revealDelay} className={styles.inner}>
+      {/* On the hero (onMedia) the row rises exactly like the hero's words: a
+          CSS keyframe, paused with them while the intro plays (Apple-like
+          pass, 2026-12-05; the Motion reveal moved 28px in half the time and
+          had to mount on the intro's last frame). */}
+      <Inner onMedia={onMedia} delay={revealDelay}>
         {/* On phones the row becomes a continuous marquee: the set is rendered
             twice so the track can loop seamlessly (the copy is decorative).
             On desktop the copy is display:none and the row just centres. */}
@@ -128,8 +132,23 @@ function WorkedAt({ companies = COMPANIES, revealDelay = 0, onMedia = false }) {
           </div>
         </div>
         </div>
-      </Reveal>
+      </Inner>
     </section>
+  )
+}
+
+function Inner({ onMedia, delay, children }) {
+  if (onMedia) {
+    return (
+      <div className={`${styles.inner} ${styles.heroEnter}`} style={{ '--enter-delay': `${delay}ms` }}>
+        {children}
+      </div>
+    )
+  }
+  return (
+    <Reveal preset="fade-up" immediate delay={delay} className={styles.inner}>
+      {children}
+    </Reveal>
   )
 }
 

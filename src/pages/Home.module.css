@@ -23,6 +23,16 @@
   scroll-margin-top: var(--header-height);
 }
 
+/* Phones: the hero box (640px, -180px margin) overlaps the Projects section,
+   and its photo and bottom fade painted over the "Projects" heading (motion
+   review, 2026-12-05). Its own layer puts the section above them. */
+@media (max-width: 680px) {
+  .section {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* Same section-heading role as About's `.label` and Archive's `.title`:
    48/48 medium (32 on phones), 32px above the content (Sana model, 2026-11-30). */
 /* Small caps label centred above the testimonial card (Simon, 2026-12-01:
