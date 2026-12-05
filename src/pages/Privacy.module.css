@@ -1,0 +1,34 @@
+/* Privacy page: one quiet reading column. The page shell owns the vertical
+   rhythm (App.jsx .pageShell), so this sets only the gutters and inner gaps. */
+.page {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+  max-width: calc(65ch + var(--page-gutter) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.title {
+  margin: 0;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.block p {
+  margin: 0;
+}
+
+.label {
+  margin: 0;
+}
+
+.link {
+  color: var(--text-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

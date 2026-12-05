@@ -19,12 +19,14 @@ const importArchive = () => import('./pages/Archive')
 const importAbout = () => import('./pages/About')
 const importStyleGuide = () => import('./pages/StyleGuide')
 const importNotFound = () => import('./pages/NotFound')
+const importPrivacy = () => import('./pages/Privacy')
 
 const ProjectPage = lazy(importProjectPage)
 const Archive = lazy(importArchive)
 const About = lazy(importAbout)
 const StyleGuide = lazy(importStyleGuide)
 const NotFound = lazy(importNotFound)
+const Privacy = ANALYTICS_ENABLED ? lazy(importPrivacy) : null
 
 // The routes a visitor is most likely to reach (nav + footer + project cards),
 // prefetched on idle. (NotFound is rare — left on
@@ -44,7 +46,7 @@ import Footer from './components/Footer'
 import IntroLoader from './components/IntroLoader'
 import CookieConsent from './components/CookieConsent'
 import ScrollToTop from './components/animations/ScrollToTop'
-import { initConsent } from './lib/consent'
+import { initConsent, ANALYTICS_ENABLED } from './lib/consent'
 import styles from './App.module.css'
 
 // Document titles for the static routes (project pages set their own).
@@ -116,6 +118,7 @@ function AnimatedRoutes() {
         <Route path="/style-guide" element={<StyleGuide />} />
         <Route path="/design-system" element={<StyleGuide />} />
         <Route path="/project/:id" element={<ProjectPage />} />
+        {ANALYTICS_ENABLED && <Route path="/privacy" element={<Privacy />} />}
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
@@ -179,7 +182,7 @@ function App() {
       {/* First-load intro loader — wordmark + filling line, once per session */}
       <IntroLoader />
       {/* Cookie consent — gates Microsoft Clarity (nothing loads until Accept) */}
-      <CookieConsent />
+      {ANALYTICS_ENABLED && <CookieConsent />}
     </Router>
     </LazyMotion>
   )

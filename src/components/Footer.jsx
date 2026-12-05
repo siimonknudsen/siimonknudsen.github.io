@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ANALYTICS_ENABLED } from '../lib/consent'
 import Avatar from './Avatar'
 import Location from './Location'
 import { Reveal } from './motion'
@@ -104,6 +105,14 @@ function Footer() {
         <div className={styles.bottom}>
           <p className={`type-caption text-color-tertiary ${styles.copyright}`}>
             © 2021-{new Date().getFullYear()} Simon Knudsen. All rights reserved.
+            {ANALYTICS_ENABLED && (
+              <>
+                {' '}
+                <Link to="/privacy" className={`focus-ring ${styles.link}`}>
+                  Privacy
+                </Link>
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -111,8 +120,15 @@ function Footer() {
       {/* Wordmark: the name at full-bleed scale, closing the page. Pale ink
           that fades out toward the bottom edge, where it is cropped (after
           cronicle.me). aria-hidden: the name is already in the column above
-          and the copyright line. */}
-      <Reveal as="p" preset="fade-up" className={styles.wordmark} aria-hidden="true">
+          and the copyright line. It triggers as soon as it enters the screen:
+          the page ends before it could reach the usual 15% line (2026-12-06). */}
+      <Reveal
+        as="p"
+        preset="fade-up"
+        rootMargin="0px"
+        className={styles.wordmark}
+        aria-hidden="true"
+      >
         Simon Knudsen
       </Reveal>
     </footer>

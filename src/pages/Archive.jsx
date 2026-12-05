@@ -1,5 +1,6 @@
 import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
+import { REVEAL_STAGGER_MS } from '../components/motion'
 import styles from './Archive.module.css'
 
 function Archive() {
@@ -17,7 +18,7 @@ function Archive() {
               title={project.title}
               description={project.summary ?? project.description}
               tags={project.tags}
-              delay={(index % 2) * 80}
+              delay={(index % 2) * REVEAL_STAGGER_MS}
               noMedia={project.noMedia}
               compact
             />

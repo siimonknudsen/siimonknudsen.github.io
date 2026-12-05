@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import ExperiencePanel from '../components/about/ExperiencePanel'
 import ScrollAnimation from '../components/animations/ScrollAnimation'
-import { Reveal } from '../components/motion'
+import { Reveal, REVEAL_STAGGER_MS } from '../components/motion'
 import LogoGrid from '../components/grids/LogoGrid'
 import ImageGrid from '../components/grids/ImageGrid'
 import SkillCard from '../components/cards/SkillCard'
@@ -313,7 +313,7 @@ function About() {
             <h1 className={styles.label}>About</h1>
           </Reveal>
 
-          <Reveal immediate delay={120} className={styles.portrait}>
+          <Reveal immediate delay={REVEAL_STAGGER_MS} className={styles.portrait}>
             <img
               src={AVATAR_SRC}
               onError={onAvatarError}
@@ -322,7 +322,7 @@ function About() {
             />
           </Reveal>
 
-          <Reveal immediate delay={240} className={styles.bio}>
+          <Reveal immediate delay={REVEAL_STAGGER_MS * 2} className={styles.bio}>
             {BIO.map((paragraph) => (
               <p key={paragraph} className={styles.bioText}>
                 {paragraph}
@@ -335,11 +335,13 @@ function About() {
       {/* Experience — label on top, full-width accordion of roles */}
       <section id="experience" className={styles.section}>
         <div className={styles.container}>
+          {/* Titles rise like Apple's section headlines, and the content
+              under them follows 150ms later (Simon, 2026-12-06). */}
           <ScrollAnimation>
             <h2 className={styles.label}>Experience</h2>
           </ScrollAnimation>
 
-          <ScrollAnimation>
+          <ScrollAnimation delay={REVEAL_STAGGER_MS}>
             <ul className={styles.roles}>
               {EXPERIENCE.map((job) => (
                 <ExperienceRow

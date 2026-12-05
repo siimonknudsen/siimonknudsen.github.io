@@ -176,7 +176,7 @@
 .keep { white-space: nowrap; }
 
 /* Opening animation: each word/chip rises out of a soft blur, line by line
-   (timings below); the logo row follows (WorkedAt revealDelay 2300 on Home). */
+   (timings below); the logo row follows (WorkedAt revealDelay 1800 on Home). */
 .w {
   display: inline-block;
   /* The hover push moves words with `translate` (free of the rise

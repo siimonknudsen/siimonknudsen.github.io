@@ -1439,7 +1439,7 @@ function StyleGuide() {
                     ))}
                   </Stagger>
                   <span className={`type-caption text-color-tertiary ${styles.motionCaption}`}>
-                    fade · fade-up · scale-in · stagger · hover-lift · press · scroll-reveal · page-transition — tap Play to replay
+                    scroll reveal for text and images: 30px rise 0.7s · fade 0.9s · easeInOutQuad · 150ms apart · at 85% of the screen · each piece 150ms after the one above · the project hero stays still. Tap Play to replay
                   </span>
                 </div>
 
@@ -1832,20 +1832,11 @@ function StyleGuide() {
                 />
               </div>
               <div>
-                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Project long text · label left, text in the right half, each word fills in as you scroll</p>
-                {/* A still copy of the project-page scroll fill, caught part
-                    way through: filled words, a soft 6-word edge, then the
-                    quieter words still ahead. */}
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Project long text · label left (primary), text in the right half (tertiary), label then text rise in 150ms apart</p>
                 <div className={styles.fillDemo}>
                   <p className={styles.fillDemoLabel}>Problem</p>
                   <p className={styles.fillDemoBody}>
-                    {'The existing ordering flow left shoppers stranded when an item was out of stock, sending revenue out the door.'
-                      .split(' ')
-                      .map((w, i) => (
-                        <span key={i} className={styles.fillDemoWord} style={{ '--p': Math.min(1, Math.max(0, (10 - i) / 6)) }}>
-                          {w}{' '}
-                        </span>
-                      ))}
+                    The existing ordering flow left shoppers stranded when an item was out of stock, sending revenue out the door.
                   </p>
                 </div>
               </div>

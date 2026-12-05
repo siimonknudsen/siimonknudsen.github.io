@@ -381,7 +381,7 @@
 
 /* First arrival (Simon, 2026-12-05: "very smoothly and cinematic"): the bar
    glides down 12px and fades in once, when the app loads. On the front page
-   it comes last, after the hero words and the logos (2.6s, below; Simon: "hero
+   it comes last, after the hero words and the logos (2.0s, below; Simon: "hero
    text, logos, nav, then cookies"; was 1.9s, before the logos), so one thing
    moves at a time; on other pages it comes in at 0.2s. The bar animates
    itself, never a wrapper, so its own backdrop blur keeps working (a
@@ -396,10 +396,11 @@
   animation-delay: 200ms;
 }
 
-/* 2.6s on the front page (motion review, 2026-12-05; was 3s): it starts as
-   the logos are about 80% in, so the end of the opening stays tight. */
+/* 2.0s on the front page (Simon, 2026-12-06: "a bit too long pause"; was
+   2.6s, before that 3s): 200ms after the logos start, so it follows them
+   with no gap. */
 :global(html.opens-home) .bar {
-  animation-delay: 2600ms;
+  animation-delay: 2000ms;
 }
 
 :global(html.intro-playing) .bar {

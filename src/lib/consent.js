@@ -24,6 +24,12 @@ const CLARITY_PROJECT_ID =
 
 export const CONSENT_KEY = 'cookie-consent' // 'accepted' | 'declined'
 
+// Analytics switch (Simon, 2026-12-06: "remove the cookies banner ... but
+// save the design for now"). While false: no cookie banner, Clarity never
+// loads, and the Privacy page and its footer link are hidden. The banner's
+// design (Pentagram's card) stays in CookieConsent.* to switch back on.
+export const ANALYTICS_ENABLED = false
+
 /** Read the stored choice, or null if the visitor hasn't decided yet. */
 export function getConsent() {
   if (typeof window === 'undefined') return null
@@ -85,7 +91,51 @@ export function loadClarity() {
   }
 }
 
-/** On app start: if the visitor previously accepted, resume tracking. */
+// The Privacy page's "Change cookie choice" button opens the banner again.
+export const CONSENT_OPEN_EVENT = 'open-cookie-consent'
+
+/** Forget the stored choice and show the banner again (Privacy page). */
+export function reopenConsent() {
+  try {
+    localStorage.removeItem(CONSENT_KEY)
+  } catch {
+    /* storage blocked: the banner still opens */
+  }
+  window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))
+}
+
+/**
+ * Taking consent back must be as easy as giving it (GDPR, 2026-12-06): tell
+ * Clarity consent is gone (its consent API stops tracking and clears its
+ * cookies) and remove its first-party cookies ourselves as well.
+ */
+export function withdrawClarity() {
+  try {
+    if (window.clarity) window.clarity('consent', false)
+  } catch {
+    /* clarity not loaded */
+  }
+  const host = window.location.hostname
+  for (const name of ['_clck', '_clsk', 'CLID']) {
+    document.cookie = `${name}=; Max-Age=0; path=/`
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=${host}`
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${host}`
+  }
+}
+
+/** On app start: if the visitor previously accepted, resume tracking.
+ * While analytics is parked, clean up instead. */
 export function initConsent() {
+  if (!ANALYTICS_ENABLED) {
+    // Parked: clear what an earlier visit may have left (Clarity's cookies
+    // and the stored choice). Cookie removal only, no network call.
+    withdrawClarity()
+    try {
+      localStorage.removeItem(CONSENT_KEY)
+    } catch {
+      /* storage blocked: nothing stored */
+    }
+    return
+  }
   if (getConsent() === 'accepted') loadClarity()
 }

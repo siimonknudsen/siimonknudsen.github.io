@@ -191,16 +191,12 @@ function IntroLoader() {
           ))}
         </svg>
         <div className={styles.label}>
-          {/* The number is centred on its own; the % hangs off its right
-              edge (CSS .unit), so it doesn't pull the number off centre.
+          {/* The number and % are centred together on the ring.
               The number holds
               at 99 until the last tick is 90% grown, so 100% lands as the
               ring completes, one clean beat (motion review, 2026-12-05). */}
           <span className={styles.pct} aria-hidden="true">
-            <span className={styles.digits}>
-              {Math.min(Math.round(pct), grows[TICKS - 1] >= 0.9 ? 100 : 99)}
-              <span className={styles.unit}>%</span>
-            </span>
+            {Math.min(Math.round(pct), grows[TICKS - 1] >= 0.9 ? 100 : 99)}%
           </span>
           <span className={styles.word}>Loading</span>
         </div>

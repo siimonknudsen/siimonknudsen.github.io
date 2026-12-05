@@ -359,9 +359,10 @@ exposed as `duration-*` and `ease-*` Tailwind utilities.
 | `duration-slow` | 450 | large overlays, complex morphs |
 | `duration-slower` | 600 | hero choreography, large transitions |
 
-> **Scroll-reveals are NOT duration-based anymore** — they use a **Framer Motion
-> spring** (Motion / `motion/react`), tuned once in `src/components/motion/revealMotion.js`
-> (Calm: stiffness 55 / damping 18 / mass 1, 28px travel, 90ms stagger). See
+> **Scroll-reveals use Apple's numbers** (2026-12-06, measured on apple.com): tuned once in
+> `src/components/motion/revealMotion.js`: 30px rise over 0.7s, fade over 0.9s, both
+> easeInOutQuad `cubic-bezier(0.455, 0.03, 0.515, 0.955)`, 150ms stagger (was a spring,
+> stiffness 55 / damping 18, 28px, 90ms). See
 > DESIGN_KNOWLEDGE §4.11 for the library decision + §4.9 for the best-practices.
 
 Rule: duration scales with travel/size; keep most UI ≤300ms; **exits ~20% faster
@@ -384,7 +385,7 @@ stagger siblings ~50–80ms) · spatial consistency (animate from a logical orig
 
 Stagger steps are tokenised: `--stagger-1 90 · -2 180 · -3 270 · -4 360` (ms) — used
 by the legacy `.fx-stagger` CSS utility. The Framer Motion `<Stagger>` cascades its
-children with its own 90ms step (`REVEAL_STAGGER_MS` in `revealMotion.js`).
+children with its own 150ms step (`REVEAL_STAGGER_MS` in `revealMotion.js`).
 
 ### Patterns
 - **Hover** 150ms ease-out, transform/opacity/colour only; gate behind
@@ -392,8 +393,14 @@ children with its own 90ms step (`REVEAL_STAGGER_MS` in `revealMotion.js`).
 - **Press** ~100ms, slight `scale(0.97)`.
 - **Focus-visible** instant ring — never suppressed by reduced-motion.
 - **Dropdowns/overlays** 200ms; fade + small rise; origin near trigger.
-- **Scroll-reveal** fade + 28px rise on a **Framer Motion spring** (Calm preset),
-  trigger ~28% in view (`useReveal` IntersectionObserver), once; stagger siblings.
+- **Scroll-reveal** (body text and images, one shared reveal) fade 0.9s + 30px rise 0.7s,
+  easeInOutQuad, once, when the top passes 85% of the screen (`useReveal` rootMargin -15%);
+  siblings 150ms apart (rows of cards and photo tiles step by `REVEAL_STAGGER_MS` per column).
+  **Titles rise too, and what follows cascades 150ms behind** (title → lead → facts; a
+  project block's label → its text); only the full-width project hero image stays still
+  (2026-12-06). Project text has no scroll fill any more: it arrives at its reading
+  colour with the reveal alone, like Apple's copy (2026-12-06). A picture inside a card or `<Reveal>` moves with it: `<Media>` only fades
+  in as its file arrives, with no scale of its own (was a 1.03 → 1 zoom).
   Glass surfaces must BE the reveal element (never wrapped) so their frost survives —
   see GLASS §8. Components: `<Reveal>` / `<Stagger>` (`<ScrollAnimation>` aliases `<Reveal>`).
 - **First-load entrance** (above-the-fold heroes / trust rows) — use `<Reveal immediate>`,
@@ -406,7 +413,7 @@ children with its own 90ms step (`REVEAL_STAGGER_MS` in `revealMotion.js`).
   words, `delayMs` = start offset, `durationMs` = per-word rise duration (defaults to
   `--dur-slow`; the cinematic Home hero overrides to **900ms / 120ms step**), `whenInView`
   = wait for scroll vs. play on mount.
-- **Front-page first arrival** (2026-12-05): first visit: 500ms blank black, loader ring fades in 900ms, count 0→100 over 2.4s (sine), each tick grows short→long over 900ms, number holds at 99 until the last tick is 90% grown, ring fades out 600ms once the last tick is 97% grown (and the photo + fonts are ready), then the hero starts (about 4.1s). Hero: photo fade 1.6s + settle `1.06→1` over 4.5s (`ease`) at 0s · words rise 0.215em out of a 0.143em blur (12px / 8px at 56px), 1.1s each, from 0.6s, line by line: 220ms per line, 25ms per word in a line · logos rise like the words at 2.3s · nav bar glides down 12px + fades, 1.2s, at 2.6s (0.2s on other pages and on a reload in the same tab) · cookie banner at 3.7s. Every move is on `--stagger-ease`, every fade on `--ease-fade-out` (ring in included); paused while the intro plays, off under reduced motion. The bottom fade has no backdrop blur (no visible difference).
+- **Front-page first arrival** (2026-12-05): first visit: 500ms blank black, loader ring fades in 900ms, count 0→100 over 2.4s (sine), each tick grows short→long over 900ms, number holds at 99 until the last tick is 90% grown, ring fades out 600ms once the last tick is 97% grown (and the photo + fonts are ready), then the hero starts (about 4.1s). Hero: photo fade 1.6s + settle `1.06→1` over 4.5s (`ease`) at 0s · words rise 0.215em out of a 0.143em blur (12px / 8px at 56px), 1.1s each, from 0.6s, line by line: 220ms per line, 25ms per word in a line · logos rise like the words at 1.8s, while the last line is coming in · nav bar glides down 12px + fades, 1.2s, at 2.0s (0.2s on other pages and on a reload in the same tab) · cookie banner at 3.1s (parked 2026-12-06, off) (all three 0.5-0.6s earlier since 2026-12-06). Every move is on `--stagger-ease`, every fade on `--ease-fade-out` (ring in included); paused while the intro plays, off under reduced motion. The bottom fade has no backdrop blur (no visible difference).
 - **Media reveal** scale `1.03→1` + fade, ~600ms emphasized; hover lift/zoom on cards.
 - **Route transitions** (roadmap) 300–450ms; outgoing accelerate, incoming decelerate.
 - **Theme switch** — calm full-page **colour cross-fade** via the View Transitions API
@@ -463,7 +470,7 @@ Status of current components and the highest-value upgrades toward the 2026 look
 | **ProjectCard** | ✅ `Media` + hover **zoom + lift** | — |
 | **TestimonialCard / SkillCard** | ✅ Rounded, bordered, hover lift | Optional glass surface |
 | **SkillCard motion** (About) | ✅ Drawing loops while on screen: in on a soft spring (1400ms, about 1% overshoot), hold 5s, out as the exact reverse (same length, reversed curve and stagger), rest 6s (± up to 1.5s at random); each card starts after a random 0-8s, so drawn and undrawn cards mix. No hover effect (the cursor light was removed 2026-12-05). Each pause (hold 5s, rest 6s) can run a slow motion of the drawing's own (`data-idle`); on for now only on AI Product Design (turn), Frontend Development (hover) and User Research (brackets ease in), UI, Design Systems, Prototyping and Data are switched off with `off: true`; UX has none. Design Systems circles run in a rhythm (own start + length via `--dur`, 900-1700ms). Off under reduced motion | Done (UI Design: widen, then height, then diagonal) |
-| **Project long text** (project pages) | ✅ Problem / Solution / process notes: label and text both 20px (16 on phones), 16px between paragraphs. From 768px the label sits at the left edge and the text fills the right half; on phones the label sits above and the text runs full width. Each word fills in from a quieter tone as you scroll (body quaternary → primary, label tertiary → primary), one word after another, scrubbed by the scroll | Done |
+| **Project long text** (project pages) | ✅ Problem / Solution / process notes: label and text both 20px (16 on phones), 16px between paragraphs. From 768px the label sits at the left edge and the text fills the right half; on phones the label sits above and the text runs full width. Label primary, text tertiary (2026-12-06). Label then text rise in with the shared reveal, 150ms apart; the word-by-word scroll fill was removed 2026-12-06 | Done |
 | **SectionProgress** (project pages) | ✅ A 2px bar fixed at the right edge (1024px+), from under the header to 48px above the bottom: one segment per section (Overview, Problem, Solution, each process note, Projects), each as long as its section, 4px apart. Fills solid from the top as you read (reading line at 40% of the screen); what is ahead stays at 32%. The current section's name (14px) sits 16px left of the bar, centred exactly on the end of the fill, in a glass pill like the project cards' chips (`--transparent-dark-40` + 20px blur, white text; its own fixed element, outside the blended bar). A new name swaps in with a 4px blurred rise (250ms) while the pill's width glides to fit. Both are portaled to `<body>` so the blend sees the real page in both themes. The bar is drawn in white with `mix-blend-mode: difference`, so it is white on dark, black on light and flips over images. Click a segment to scroll to that section. After lukebaffait.fr | Done |
 | **ProcessTimeline** (About, "How I work") | ✅ Drawing left, text right of a thin line that fills with ink on scroll; reached steps' drawings and dots turn from faint to ink | Real copy from Simon |
 | **TestimonialSpotlight** | ✅ Front-page testimonials (2026-12-01): a 1:1 copy of savee.com's testimonial card, measured live at 1440: card max 1152 wide, 56/64 padding, **32px radius (off the 8px rule, kept on Simon's ask)**, `--surface-color-secondary` in dark; in light a white card on the white page with Savee's soft shadow `0 32px 80px -16px` at 10% black (off the flat-card rule, Simon's ask); quote `clamp(1.5rem, 2.6vw, 2.5rem)` (37.44px at 1440) at 1.15 leading, max 896 wide, min 4.6em tall; 40px between quote, name row and dots; 56px round placeholder avatar, name 16/22 (500) + role 16/22 tertiary; dots 6px in a 20px row, 6px apart; the active pill is 24px (Savee 16) and fills left to right over 8s like a timer, and its end switches the quote. Cross-fades 300ms, keeps running on hover, pauses on keyboard focus (fill and switch freeze together), no fill and no auto-advance under reduced motion. | Shown on the Design System page under Cards |
@@ -472,7 +479,7 @@ Status of current components and the highest-value upgrades toward the 2026 look
 | **Route transitions** | ✅ Gentle fade-in on navigation (`.page-enter`, keyed by path) | Optional: shared-element morphs |
 | **ExperienceTimeline** | ⚪ Tokenised colours; currently unused | Migrate text → type roles if re-introduced |
 | **Typography** | ✅ Semantic role classes; pages + components migrated | Header chrome keeps a few fine-tuned sizes |
-| **Reveal / Stagger / ScrollAnimation** | ✅ Framer Motion spring (`revealMotion.js`); `<ScrollAnimation>` now aliases `<Reveal>` | — |
+| **Reveal / Stagger / ScrollAnimation** | ✅ Apple tween: 30px / 0.7s rise, 0.9s fade, 150ms stagger (`revealMotion.js`); `<ScrollAnimation>` aliases `<Reveal>` | — |
 | **Modal / Lightbox** | ✅ Enter+exit via Motion `AnimatePresence` | Modal not yet wired into a page |
 | **Hero background** | ✅ Own WebGL shader (`ShaderBackground`) + CSS fallback; **cursor-reactive** (swirl + bloom follows pointer, reduced-motion-safe) | — |
 | **ThemeToggle** | ✅ Segmented control + View-Transitions reveal | — |

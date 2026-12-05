@@ -181,6 +181,8 @@
 
 .blockBody {
   margin: 0;
+  /* Tertiary, under the primary label (Simon, 2026-12-06: "all the project
+     body text tertiary"). No scroll fill any more; it arrives with the reveal. */
   color: var(--text-color-tertiary);
   font-size: var(--text-xl); /* 20px (Simon, 2026-12-05; was 24, before that 14 and 18) */
   max-width: 65ch; /* full width up to the standard 65-character line; the right half from 768px (below) */
@@ -318,7 +320,7 @@
   }
 }
 
-/* ── Scroll fill (Simon, 2026-12-05) ─────────────────────────────────────
+/* ── Text blocks ─────────────────────────────────────────────────────────
    Label above the text on phones; the grid below moves it into its own
    column from 768px. */
 .blockInner {
@@ -353,16 +355,4 @@
   }
 }
 
-/* Each word's --p (0-1) is set from the scroll position, one word after
-   another. Body quaternary → secondary, label tertiary → primary. A short
-   linear ease only smooths the jumps of a mouse wheel. */
-.w {
-  --from: var(--text-color-quaternary);
-  --to: var(--text-color-primary);
-  color: color-mix(in srgb, var(--to) calc(var(--p, 0) * 100%), var(--from));
-  transition: color var(--dur-quick) linear;
-}
-.w.strong {
-  --from: var(--text-color-tertiary);
-  --to: var(--text-color-primary);
-}
+

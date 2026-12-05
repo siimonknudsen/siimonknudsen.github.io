@@ -5,6 +5,17 @@ never fabricate his real data). Check this at session start; prune when done.
 
 ## Waiting on Simon
 
+- [ ] **Project pages: new text-section setup** (2026-12-06, proposed in
+  `PROJECT_PAGE_RESEARCH.md` §7). Keep the label-left / text-right block, and change the
+  sections to: Problem (2-3 sentences, "I" in the first line) → 2-4 **Decisions** (what I
+  chose, what I dropped and why; one rejected option shown next to the chosen one) →
+  **Outcome** (2-3 sentences, a real number can sit large) → **Reflection** (1-2
+  sentences) → Projects grid. Optional: short sentence labels instead of "Problem" /
+  "Solution", a small tertiary caption under each full-width image, and Team + Duration or
+  Live in the facts row. **Needs Simon's real results and decisions per project, never
+  invented.** Check NDA and client permission before publishing figures; no health claims
+  or client data in screenshots.
+
 - [ ] **Project pages: section label over the text** (2026-12-05). The section-progress
   label (right edge, 1024px+) passes over the line ends of the right-half text for a
   moment; long step names reach ~210px in. Simon chose no margin. Options if it bothers

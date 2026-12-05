@@ -7,6 +7,7 @@ import { m, AnimatePresence, useReducedMotion } from 'motion/react'
 import Media from '../Media'
 import useCursorLabel from '../../hooks/useCursorLabel'
 import Reveal from '../motion/Reveal'
+import { REVEAL_STAGGER_MS } from '../motion/revealMotion'
 import styles from './ImageGrid.module.css'
 
 /**
@@ -26,7 +27,7 @@ function GalleryTile({ image, index, columns, aspect, onOpen }) {
     <Reveal
       as="button"
       preset="fade-up"
-      delay={(index % columns) * 80}
+      delay={(index % columns) * REVEAL_STAGGER_MS}
       type="button"
       onClick={() => onOpen(index)}
       aria-label={`Open image ${index + 1}`}

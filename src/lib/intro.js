@@ -25,11 +25,11 @@ let playing = (() => {
 if (playing) document.documentElement.classList.add('intro-playing')
 
 // Whether the app opened on the front page. Decided once, at boot, so the nav
-// bar's late entrance (2.6s, after the hero; Header.module.css) never changes
+// bar's late entrance (2.0s, after the hero; Header.module.css) never changes
 // mid-way when the visitor switches page early: it used to follow whether the
 // hero was mounted, so the bar could vanish and glide in again, or pop in.
 // A reload in the same tab (intro already seen) keeps the quick 0.2s nav, so
-// the bar isn't hidden for 2.6s every time (motion review, 2026-12-05).
+// the bar isn't hidden for 2.0s every time (motion review, 2026-12-05).
 if (typeof window !== 'undefined' && playing && window.location.pathname === import.meta.env.BASE_URL && !window.location.hash) {
   document.documentElement.classList.add('opens-home')
 }
