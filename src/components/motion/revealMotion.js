@@ -1,28 +1,34 @@
 // ── Reveal motion config — the SINGLE source of truth for scroll-reveal feel ──
-// Framer Motion (the library now called `motion`) spring, tuned to Simon's
-// "Calm" preset: soft, no overshoot, glides in and settles. Change it here and
-// every <Reveal>/<Stagger> across the site updates. See DESIGN_KNOWLEDGE §4 for
+// Motion (Framer) tweens. Change it here and every <Reveal>/<Stagger> across
+// the site updates. See DESIGN_KNOWLEDGE §4 for
 // the appearance-motion best practices this encodes.
 
-// Well-damped spring (no bounce — bounce reads "attention-grabbing", against the
-// calm DNA). stiffness↔damping balance is what makes it feel calm.
-// Drives OPACITY — the slow, perceived duration of the reveal.
-export const REVEAL_SPRING = { type: 'spring', stiffness: 55, damping: 18, mass: 1 }
+// Apple's reveal (Simon, 2026-12-06, from the apple.com/dk/iphone-duo
+// analysis: "one shared scroll reveal ... using Apple's numbers"). Every
+// <Reveal>/<Stagger> on the site uses it, so the site reads as one system:
+//   - rise 30px over 0.7s, fade in over 0.9s, both on easeInOutQuad
+//     (cubic-bezier(0.455, 0.03, 0.515, 0.955), the standard fit of the
+//     math curve Apple's engine uses)
+//   - the fade outlasts the move, so the text has settled before it is solid
+//   - 0.15s between staggered items; plays once, never on scroll back
+// Before: a calm opacity spring (stiffness 55, damping 18), a 0.5s glide and
+// 28px of travel, 90ms apart.
+export const REVEAL_EASE = [0.455, 0.03, 0.515, 0.955]
 
-// The positional glide (y / scale) settles QUICKLY on this tween — decoupled from
-// the slow opacity spring above. Why: a non-zero transform suppresses
-// `backdrop-filter` (an animating element becomes its own backdrop-root), so if
-// the glide rode the slow spring the FROST on glass cards would be dead for ~1s
-// and only "pop in" once it settled. Landing the transform fast — while the card
-// is still mostly faded-out — keeps the frost present for the visible part of the
-// reveal, while opacity keeps the calm slow fade. Eased so it still glides softly.
-export const REVEAL_SHIFT = { type: 'tween', duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+// Opacity: the slower, perceived length of the reveal.
+export const REVEAL_FADE = { type: 'tween', duration: 0.9, ease: REVEAL_EASE }
 
-// How far a fade-up element glides while fading in (px). Paired with opacity.
-export const REVEAL_TRAVEL = 28
+// The move (y / scale) lands sooner than the fade. A transform that is still
+// running also switches off backdrop-filter on that element (it becomes its
+// own backdrop root), so ending the move first keeps any glass frosted for
+// the visible part of the reveal.
+export const REVEAL_SHIFT = { type: 'tween', duration: 0.7, ease: REVEAL_EASE }
 
-// Gap between staggered siblings (ms). Calm cascade; capped for long lists.
-export const REVEAL_STAGGER_MS = 90
+// How far a fade-up element rises while fading in (px).
+export const REVEAL_TRAVEL = 30
+
+// Gap between staggered siblings (ms).
+export const REVEAL_STAGGER_MS = 150
 
 // Variant sets per preset. `hidden` → `shown`, driven by the IntersectionObserver
 // (useReveal). Only transform + opacity animate (GPU-cheap, 60fps).

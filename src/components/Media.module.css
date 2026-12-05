@@ -18,19 +18,18 @@
   object-fit: cover;
 }
 
-/* reveal: fade + subtle scale */
+/* reveal: a plain fade as the file arrives. No scale: the picture moves
+   with its card or <Reveal>, never on its own (Simon, 2026-12-06). */
 .reveal {
-  transition-property: opacity, transform;
+  transition-property: opacity;
   transition-duration: var(--dur-slower);
   transition-timing-function: var(--ease-decelerate);
 }
 
 .revealHidden {
   opacity: 0;
-  transform: scale(1.03);
 }
 
 .revealShown {
   opacity: 1;
-  transform: scale(1);
 }

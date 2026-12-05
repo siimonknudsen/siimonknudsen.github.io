@@ -1,6 +1,6 @@
 import { m, useReducedMotion } from 'motion/react'
 import useReveal from './useReveal'
-import { REVEAL_SPRING, REVEAL_SHIFT, REVEAL_VARIANTS } from './revealMotion'
+import { REVEAL_FADE, REVEAL_SHIFT, REVEAL_VARIANTS } from './revealMotion'
 
 // Resolve `as` to a Motion component. A string → built-in `m.<tag>`. A custom
 // element (e.g. react-router <Link>) must be passed as an ALREADY-motion
@@ -16,11 +16,12 @@ function resolveMotion(as) {
 }
 
 /**
- * <Reveal> — declarative scroll-reveal. Framer Motion spring (the calm preset in
- * revealMotion.js) animated from `hidden`→`shown`, triggered by our tuned
+ * <Reveal> — declarative scroll-reveal. Apple's timed reveal (revealMotion.js) animated from `hidden`→`shown`, triggered by our tuned
  * IntersectionObserver (useReveal). Keeping the observer (not Motion's
  * whileInView) preserves the exact, already-dialled-in trigger position.
- * preset: 'fade-up' | 'fade' | 'scale-in'. Optional `delay` (ms) — also how
+ * preset: 'fade-up' | 'fade' | 'scale-in'. Optional `rootMargin` overrides the
+ * trigger line (for content at the very bottom that can never reach it).
+ * Optional `delay` (ms) — also how
  * <Stagger> cascades its children. Polymorphic via `as` (renders m[as]).
  * Reduced motion: starts shown, no movement.
  */
@@ -30,13 +31,14 @@ export default function Reveal({
   delay,
   once = true,
   immediate = false,
+  rootMargin,
   className = '',
   style,
   children,
   ...props
 }) {
   const reduce = useReducedMotion()
-  const { ref, isVisible } = useReveal({ once })
+  const { ref, isVisible } = useReveal(rootMargin ? { once, rootMargin } : { once })
   // `immediate` = animate on MOUNT (a timed entrance), not on scroll-intersection.
   // Use it for above-the-fold first-load content — a hero cascade, the trust row
   // beneath it — that's already on screen at load. The scroll observer's tuned
@@ -47,13 +49,11 @@ export default function Reveal({
   const MComp = resolveMotion(as)
   const variants = REVEAL_VARIANTS[preset] || REVEAL_VARIANTS['fade-up']
   const d = delay != null ? delay / 1000 : 0
-  // Opacity on the slow calm spring; the y/scale glide on a quick tween so the
-  // transform settles fast and stops suppressing `backdrop-filter` (keeps glass
-  // cards frosted for the visible part of the reveal — see REVEAL_SHIFT).
+  // Apple's reveal (revealMotion.js): the fade over 0.9s, the move over 0.7s.
   const transition = reduce
     ? { duration: 0 }
     : {
-        ...REVEAL_SPRING,
+        ...REVEAL_FADE,
         delay: d,
         y: { ...REVEAL_SHIFT, delay: d },
         scale: { ...REVEAL_SHIFT, delay: d },
@@ -67,7 +67,7 @@ export default function Reveal({
       // No scroll observer needed when `immediate` — it plays on mount.
       ref={immediate ? undefined : ref}
       // Reduced motion: render shown immediately so content never depends on
-      // motion to be visible. Otherwise start hidden and spring in on reveal
+      // motion to be visible. Otherwise start hidden and fade up on reveal
       // (on scroll-intersection, or on mount when `immediate`).
       initial={reduce ? 'shown' : 'hidden'}
       animate={reduce || shouldShow ? 'shown' : 'hidden'}

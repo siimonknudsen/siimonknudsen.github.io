@@ -2119,6 +2119,6 @@
 .fillDemoLabel {
   color: var(--text-color-primary);
 }
-.fillDemoWord {
-  color: color-mix(in srgb, var(--text-color-primary) calc(var(--p, 0) * 100%), var(--text-color-quaternary));
+.fillDemoBody {
+  color: var(--text-color-tertiary);
 }

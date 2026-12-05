@@ -1,10 +1,10 @@
 import { useParams } from 'react-router-dom'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
 import SectionProgress from '../components/projects/SectionProgress'
 import Media from '../components/Media'
-import { Reveal, Stagger } from '../components/motion'
+import { Reveal, REVEAL_STAGGER_MS } from '../components/motion'
 import usePageTitle from '../hooks/usePageTitle'
 import { loadProjectContent, getDefaultProjectContent } from '../data/projectContentLoader'
 import styles from './ProjectPage.module.css'
@@ -95,17 +95,19 @@ function ProjectPage() {
               (64px apart), then the narrative blocks space out to 128. */}
           <div className={styles.opening}>
             <header className={styles.intro} data-section-index={0}>
+              {/* Title, lead and facts rise one after another, 150ms
+                  apart, like Apple's headline lockups (Simon, 2026-12-06). */}
               <Reveal preset="fade-up">
                 <h1 className={styles.title}>{title}</h1>
               </Reveal>
-              <Reveal preset="fade-up" delay={60}>
+              <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS}>
                 <p className={styles.lead}>{content.description || project.description}</p>
               </Reveal>
             </header>
 
             {/* Client / Year / Role sit above the hero image (Simon, 2026-12-02). */}
             {details.length > 0 && (
-              <Reveal preset="fade-up" delay={90} className={styles.detailsTop}>
+              <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS * 2} className={styles.detailsTop}>
                 <dl className={styles.details}>
                   {details.map((detail) => (
                     <div key={detail.label} className={styles.detail}>
@@ -117,7 +119,9 @@ function ProjectPage() {
               </Reveal>
             )}
 
-            <Reveal preset="fade-up" delay={120} className={styles.frame}>
+            {/* The full-width hero stays still, like Apple's big media
+                (Simon, 2026-12-06); the images further down rise in. */}
+            <div className={styles.frame}>
               <Media
                 src={content.heroImage || `/projects/${id}/images/hero`}
                 alt={title}
@@ -125,7 +129,7 @@ function ProjectPage() {
                 rounded="none"
                 priority
               />
-            </Reveal>
+            </div>
 
             <div className={styles.meta}>
               {problemBody && <TextBlock label="Problem" body={problemBody} index={problemIndex} />}
@@ -145,9 +149,11 @@ function ProjectPage() {
           )}
 
           {content.appScreens && content.appScreens.length > 0 && (
-            <Stagger className={styles.screens}>
+            <div className={styles.screens}>
+              {/* Each row steps 150ms per column (3 across), like the other
+                  grids; a running count made the 9th screen wait 1.2s. */}
               {content.appScreens.map((screen, index) => (
-                <Reveal key={index} preset="fade-up">
+                <Reveal key={index} preset="fade-up" delay={(index % 3) * REVEAL_STAGGER_MS}>
                   <Media
                     src={screen.src}
                     alt={`${title} — app screen ${index + 1}`}
@@ -157,7 +163,7 @@ function ProjectPage() {
                   />
                 </Reveal>
               ))}
-            </Stagger>
+            </div>
           )}
 
           <div className={styles.rule} />
@@ -172,7 +178,7 @@ function ProjectPage() {
                   title={other.title}
                   description={other.summary ?? other.description}
                   tags={other.tags}
-                  delay={(index % 2) * 80}
+                  delay={(index % 2) * REVEAL_STAGGER_MS}
                   noMedia={other.noMedia}
                   compact
                 />
@@ -187,112 +193,26 @@ function ProjectPage() {
 
 /**
  * A labelled block of prose: the label in a left column, the text in the
- * right half (768px+), each word filling in as you scroll (Simon,
- * 2026-12-05, picked in the text lab).
+ * right half (768px+). It only uses the shared reveal, like Apple's copy
+ * (Simon, 2026-12-06: the word-by-word scroll fill was removed).
  */
 function TextBlock({ label, body, index }) {
-  const ref = useRef(null)
-  useScrollFill(ref, body)
   if (!body) return null
-  // One span per word, so the fill can move through the text word by word.
-  // Plain inline spans with the spaces kept as text: copy-paste and most
-  // screen readers read it as one run (a hidden duplicate for screen
-  // readers was tried and dropped: copying then doubled the text).
-  const words = (t, strong) =>
-    t.split(/(\s+)/).map((w, i) =>
-      /^\s+$/.test(w) || !w ? w : (
-        <span key={i} data-w className={`${styles.w} ${strong ? styles.strong : ''}`}>{w}</span>
-      ),
-    )
   return (
-    <Reveal preset="fade-up" className={styles.block} data-section-index={index}>
-      <div ref={ref} className={styles.blockInner} data-fill>
-        <p className={styles.blockLabel}>{words(label, true)}</p>
+    <div className={styles.block} data-section-index={index}>
+      {/* Label first, then the text 150ms later, like Apple's lockups
+          (Simon, 2026-12-06; the block used to rise as one piece). */}
+      <div className={styles.blockInner}>
+        <Reveal as="p" preset="fade-up" className={styles.blockLabel}>{label}</Reveal>
         {/* A blank line in the text starts a new paragraph, 16px below. */}
-        <div className={styles.blockParas}>
+        <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS} className={styles.blockParas}>
           {body.split(/\n\s*\n/).map((para, i) => (
-            <p key={i} className={styles.blockBody}>{words(para, false)}</p>
+            <p key={i} className={styles.blockBody}>{para}</p>
           ))}
-        </div>
+        </Reveal>
       </div>
-    </Reveal>
+    </div>
   )
-}
-
-/**
- * Scroll fill: words go from a quiet tone to their reading tone as the block
- * passes a reading line at the middle of the screen, one word after another.
- * Reduced motion: everything is filled at once.
- */
-function useScrollFill(ref, text) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    // Words are looked up on every update: the project's text loads after
-    // the first render and replaces the spans.
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let frame = 0
-    // Scrubbed fill (Simon, 2026-12-05: word by word while scrolling, not a
-    // line at a time). It starts when the first word reaches the reading line
-    // (the middle of the screen; Simon: start later, 70% → 60% → 50%) and a
-    // fill front moves through the words in reading order; each word fades
-    // over the SOFT words behind the front, so it is a smooth wave tied to
-    // the scroll. The fill runs over the text's height plus LONGER (half
-    // the screen; Simon: last longer, a quarter then half; soft edge 6 then 10 words), but never past the space
-    // to the next text block, so the next block only starts once this one
-    // is full: sections fill strictly one after another (Simon).
-    const SOFT = 10
-    const START = 0.5
-    const LONGER = 0.5
-    // Skip the writes while a block sits still at 0 or 1 (most blocks, most
-    // frames), so a long page doesn't restyle every word on every frame.
-    let lastP = -1
-    let lastN = 0
-    const update = () => {
-      frame = 0
-      const words = [...el.querySelectorAll('[data-w]')]
-      const n = words.length
-      if (!n) return
-      let p = 1
-      if (!still) {
-        const first = words[0].getBoundingClientRect()
-        const last = words[n - 1].getBoundingClientRect()
-        const line = window.innerHeight * START
-        let extra = window.innerHeight * LONGER
-        const blocks = [...document.querySelectorAll('[data-fill]')]
-        const next = blocks[blocks.indexOf(el) + 1]?.querySelector('[data-w]')
-        if (next) extra = Math.min(extra, Math.max(0, next.getBoundingClientRect().top - last.bottom))
-        const span = Math.max(1, last.bottom - first.top + extra)
-        p = Math.min(1, Math.max(0, (line - first.top) / span))
-      }
-      if (p === lastP && n === lastN) return
-      lastP = p
-      lastN = n
-      const front = p * (n + SOFT)
-      words.forEach((w, i) => {
-        const t = Math.min(1, Math.max(0, (front - i) / SOFT))
-        const v = (Math.round(t * 100) / 100).toString()
-        if (w.style.getPropertyValue('--p') !== v) w.style.setProperty('--p', v)
-      })
-    }
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
-    update()
-    // Fill again when React swaps in new words. A plain re-render keeps the
-    // spans and their --p, so it needs nothing.
-    const mo = new MutationObserver(onScroll)
-    mo.observe(el, { childList: true, subtree: true, characterData: true })
-    // The fade-up reveal moves the block while it settles (inline styles from
-    // Motion), so measure again as it moves, or the fill can sit behind.
-    if (el.parentElement) mo.observe(el.parentElement, { attributes: true, attributeFilter: ['style'] })
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      mo.disconnect()
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [ref, text])
 }
 
 export default ProjectPage

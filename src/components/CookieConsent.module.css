@@ -1,30 +1,28 @@
-/* Consent card — bottom-left, on the glass-panel overlay surface so it reads
-   over any background (incl. the shader hero) while staying legible. Sits
-   below the intro loader (z-intro 2000) but above all other chrome. */
+/* Consent card: bottom-right, Pentagram's smoked glass (Simon, 2026-12-06,
+   from pentagram.com; was the nav's light-rimmed glass, bottom-left, 380px).
+   A dark grey at 75% with a 20px blur, so the page shows through softly
+   but the white text always reads; no rim, no shadow. The site's 8px radius
+   stays (Pentagram's is larger). Sits below the intro loader (z-intro 2000)
+   but above all other chrome. */
 .card {
   position: fixed;
-  left: var(--page-gutter);
-  bottom: var(--page-gutter);
+  /* Pentagram's measured sizes at 1440 (Simon, 2026-12-06: "the same font
+     size and spacings"): 440 wide, 20px from the corner, 24px padding. */
+  right: var(--space-20);
+  bottom: var(--space-20);
   z-index: var(--z-toast);
-  width: min(380px, calc(100vw - var(--page-gutter) * 2));
-  padding: var(--space-28);
+  width: min(440px, calc(100vw - var(--space-20) * 2));
+  padding: var(--space-24);
   border-radius: var(--radius-2xl);
-  /* The nav's glass, exactly as on its dropdown card (Simon, 2026-12-03:
-     "the same glass as the nav bar"): the nav tint, 40px blur with the
-     same tone filter, the light rim, white ink, no drop shadow or sheen.
-     Overrides .glass-panel. */
-  background-color: var(--glass-nav) !important;
+  background-color: color-mix(in srgb, var(--neutral-850) 75%, transparent) !important;
   background-image: none;
-  -webkit-backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
-  backdrop-filter: blur(40px) brightness(0.9) contrast(0.7);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.32),
-    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: none;
   --text-color-primary: var(--text-on-media);
   --text-color-secondary: var(--transparent-light-64);
   --text-color-tertiary: var(--transparent-light-48);
   --text-color-quaternary: var(--transparent-light-32);
-  --glass-border: var(--transparent-light-16);
   /* Accept stays a white pill with black text in both themes, as in dark. */
   --surface-color-contrast-primary: var(--neutral-0);
   --text-color-contrast-primary: var(--neutral-1000);
@@ -32,7 +30,7 @@
   /* Enter/exit motion baseline */
   opacity: 0;
   transform: translateY(var(--stagger-distance)) scale(0.98);
-  transform-origin: bottom left; /* grows from its own corner */
+  transform-origin: bottom right; /* grows from its own corner */
   transition:
     opacity var(--dur-base) var(--ease-decelerate),
     transform var(--dur-base) var(--ease-decelerate);
@@ -67,38 +65,54 @@
 }
 
 .title {
-  margin: 0 0 var(--space-12);
+  /* 18px title, 20px above the text, as Pentagram (was 0, before that 24). */
+  margin: 0 0 var(--space-20);
   /* Headings take their own colour, not --text-color-primary. */
   color: var(--text-on-media);
 }
 
 .body {
-  margin: 0 0 var(--space-24);
-  color: var(--text-color-tertiary);
+  /* 16px text; 28px down to the buttons, as Pentagram (20 + 8). */
+  margin: 0 0 var(--space-28);
+  color: var(--text-color-secondary);
   text-wrap: pretty;
 }
 
 .actions {
   display: flex;
-  gap: var(--space-12);
+  gap: var(--space-8);
 }
 
-/* Pill buttons to match the friendly consent style; both share equal width. */
-.pill {
+/* The site's own buttons, equal width like Pentagram's; Decline is the
+   borderless ghost (Simon: "decline without borders"). */
+.btn {
+  /* The buttons share the row, 44px tall with 16px labels, as Pentagram's. */
   flex: 1 1 0;
-  border-radius: var(--radius-pill) !important;
+  height: 44px;
+  font-size: var(--text-base);
 }
 
-/* Decline = ghost pill (transparent fill + soft glass edge instead of a hard
-   hairline border). */
+/* The ghost's label is tertiary (48%) by default; here it reads full white
+   like Pentagram's (the token is overridden, see CLAUDE.md 7c). */
 .decline {
-  border: 1px solid var(--glass-border);
+  --text-color-tertiary: var(--text-on-media);
+  /* A light fill, still no border (code review, 2026-12-06): Decline should
+     be as easy to see as Accept (EU regulators' guidance). Hover one step up. */
+  background-color: var(--transparent-light-12);
+  --glass-item-active: var(--transparent-light-24);
 }
 
-:global(html.dark) .card {
-  background-color: var(--glass-nav-dark) !important;
-  -webkit-backdrop-filter: blur(40px) brightness(0.75);
-  backdrop-filter: blur(40px) brightness(0.75);
+/* The Privacy link at the end of the text: underlined, full white. */
+.more {
+  color: var(--text-on-media);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-sm);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--text-on-media);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
