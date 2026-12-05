@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { allArchiveProjects } from '../data/projects'
 import ProjectCard from '../components/projects/ProjectCard'
 import SectionProgress from '../components/projects/SectionProgress'
@@ -186,23 +186,105 @@ function ProjectPage() {
 }
 
 /**
- * A labelled block of prose — quiet label above, the copy itself in primary
- * text.
+ * A labelled block of prose: the label in a left column, the text in the
+ * right half (768px+), each word filling in as you scroll (Simon,
+ * 2026-12-05, picked in the text lab).
  */
 function TextBlock({ label, body, index }) {
+  const ref = useRef(null)
+  useScrollFill(ref, body)
   if (!body) return null
+  // One span per word, so the fill can move through the text word by word.
+  // Plain inline spans with the spaces kept as text: copy-paste and most
+  // screen readers read it as one run (a hidden duplicate for screen
+  // readers was tried and dropped: copying then doubled the text).
+  const words = (t, strong) =>
+    t.split(/(\s+)/).map((w, i) =>
+      /^\s+$/.test(w) || !w ? w : (
+        <span key={i} data-w className={`${styles.w} ${strong ? styles.strong : ''}`}>{w}</span>
+      ),
+    )
   return (
     <Reveal preset="fade-up" className={styles.block} data-section-index={index}>
-      <p className={styles.blockLabel}>{label}</p>
-      {/* A blank line in the text starts a new paragraph on a new line, with
-          no space between (Simon, 2026-12-03; was a 24px jump). */}
-      <div className={styles.blockParas}>
-        {body.split(/\n\s*\n/).map((para, i) => (
-          <p key={i} className={styles.blockBody}>{para}</p>
-        ))}
+      <div ref={ref} className={styles.blockInner}>
+        <p className={styles.blockLabel}>{words(label, true)}</p>
+        {/* A blank line in the text starts a new paragraph, 16px below. */}
+        <div className={styles.blockParas}>
+          {body.split(/\n\s*\n/).map((para, i) => (
+            <p key={i} className={styles.blockBody}>{words(para, false)}</p>
+          ))}
+        </div>
       </div>
     </Reveal>
   )
+}
+
+/**
+ * Scroll fill: words go from a quiet tone to their reading tone as the block
+ * passes a reading line at 70% of the screen, one word after another.
+ * Reduced motion: everything is filled at once.
+ */
+function useScrollFill(ref, text) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    // Words are looked up on every update: the project's text loads after
+    // the first render and replaces the spans.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+    // Scrubbed fill (Simon, 2026-12-05: word by word while scrolling, not a
+    // line at a time). While the block passes the reading line (70% of the
+    // screen) a fill front moves through its words in reading order; each
+    // word fades over the SOFT words behind the front, so it is a smooth
+    // wave tied to the scroll. A block is done the moment its last word
+    // reaches the line, and the next block's first word is always below
+    // that, so sections fill strictly one after another (Simon).
+    const SOFT = 6
+    // Skip the writes while a block sits still at 0 or 1 (most blocks, most
+    // frames), so a long page doesn't restyle every word on every frame.
+    let lastP = -1
+    let lastN = 0
+    const update = () => {
+      frame = 0
+      const words = [...el.querySelectorAll('[data-w]')]
+      const n = words.length
+      if (!n) return
+      let p = 1
+      if (!still) {
+        const first = words[0].getBoundingClientRect()
+        const last = words[n - 1].getBoundingClientRect()
+        const line = window.innerHeight * 0.7
+        const span = Math.max(1, last.bottom - first.top)
+        p = Math.min(1, Math.max(0, (line - first.top) / span))
+      }
+      if (p === lastP && n === lastN) return
+      lastP = p
+      lastN = n
+      const front = p * (n + SOFT)
+      words.forEach((w, i) => {
+        const t = Math.min(1, Math.max(0, (front - i) / SOFT))
+        const v = (Math.round(t * 100) / 100).toString()
+        if (w.style.getPropertyValue('--p') !== v) w.style.setProperty('--p', v)
+      })
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    // Fill again when React swaps in new words. A plain re-render keeps the
+    // spans and their --p, so it needs nothing.
+    const mo = new MutationObserver(onScroll)
+    mo.observe(el, { childList: true, subtree: true, characterData: true })
+    // The fade-up reveal moves the block while it settles (inline styles from
+    // Motion), so measure again as it moves, or the fill can sit behind.
+    if (el.parentElement) mo.observe(el.parentElement, { attributes: true, attributeFilter: ['style'] })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      mo.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [ref, text])
 }
 
 export default ProjectPage

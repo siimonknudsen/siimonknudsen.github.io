@@ -58,7 +58,7 @@
   color: var(--text-color-primary);
   font-family: var(--font-display);
   font-variation-settings: "opsz" var(--opsz-display);
-  /* 48px (Simon, 2026-12-02; was 32). */
+  /* 48px (Simon, 2026-12-02; was 32; 64 tried 2026-12-05). */
   font-size: var(--text-4xl);
   font-weight: var(--weight-display);
   line-height: var(--leading-48);
@@ -69,15 +69,15 @@
 .lead {
   margin: 0;
   color: var(--text-color-tertiary);
-  /* 24px lead (Simon, 2026-12-02; was 16, then 20): the type-lead role. */
+  /* 24px lead (Simon, 2026-12-02; was 16, then 20; 32 tried 2026-12-05). */
   font-size: var(--text-2xl);
   font-variation-settings: "opsz" var(--opsz-24);
   font-weight: var(--weight-book);
   line-height: var(--leading-24);
   letter-spacing: var(--tracking-24);
-  /* At most 2/3 of the page width, like Problem / Solution (Simon,
-     2026-12-02; was 65ch, before that the 3-of-7 column). */
-  max-width: calc(2 / 3 * 100%);
+  /* Full width up to the standard 65-character line, like Problem /
+     Solution; half the page from 1280px (below). */
+  max-width: 65ch;
   /* Not balanced: balance shortens the lines, so the lead never reached its
      2/3 width (Simon, 2026-12-02). */
   text-wrap: pretty;
@@ -129,23 +129,25 @@
   /* Label primary, value tertiary (Simon, 2026-12-02: reversed, like the
      Problem / Solution blocks). */
   color: var(--text-color-primary);
-  /* 24px (Simon, 2026-12-02; 14, 18, then 24), like the lead and Problem / Solution. */
-  font-size: var(--text-2xl);
-  font-variation-settings: "opsz" var(--opsz-24);
+  /* 20px (Simon, 2026-12-05; was 24, before that 14 and 18), like the
+     Problem / Solution text. */
+  font-size: var(--text-xl);
+  font-variation-settings: "opsz" var(--opsz-20);
   font-weight: var(--weight-book);
-  line-height: var(--leading-24);
-  letter-spacing: var(--tracking-24);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
 }
 
 .detailValue {
   margin: 0;
   color: var(--text-color-tertiary);
-  /* 24px (Simon, 2026-12-02; 14, 18, then 24), like the lead and Problem / Solution. */
-  font-size: var(--text-2xl);
-  font-variation-settings: "opsz" var(--opsz-24);
+  /* 20px (Simon, 2026-12-05; was 24, before that 14 and 18), like the
+     Problem / Solution text. */
+  font-size: var(--text-xl);
+  font-variation-settings: "opsz" var(--opsz-20);
   font-weight: var(--weight-book);
-  line-height: var(--leading-24);
-  letter-spacing: var(--tracking-24);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
 }
 
 /* ── Prose blocks ───────────────────────────────────────────────────────── */
@@ -160,9 +162,9 @@
 .blockParas {
   display: flex;
   flex-direction: column;
-  /* No space between paragraphs (Simon, 2026-12-03; was 24px): each
-     paragraph still starts on a new line. */
-  gap: 0;
+  /* 16px between paragraphs (Simon, 2026-12-05; was 0, before that 24):
+     44 of 46 reference pages leave space between paragraphs. */
+  gap: var(--space-16);
 }
 
 .blockLabel {
@@ -170,7 +172,7 @@
   /* Label primary, text tertiary (Simon, 2026-12-02: reversed). */
   color: var(--text-color-primary);
   font-size: var(--text-2xl); /* 24px (Simon, 2026-12-02: 14, 18, then 24) */
-  max-width: calc(2 / 3 * 100%); /* at most 2/3 of the page width (Simon, 2026-12-02; was 65ch, before that 3 of 7 columns) */
+  max-width: 65ch; /* full width up to the standard 65-character line; its own left column from 768px (below) */
   font-variation-settings: "opsz" var(--opsz-24);
   font-weight: var(--weight-book);
   line-height: var(--leading-24);
@@ -180,12 +182,12 @@
 .blockBody {
   margin: 0;
   color: var(--text-color-tertiary);
-  font-size: var(--text-2xl); /* 24px (Simon, 2026-12-02: 14, 18, then 24) */
-  max-width: calc(2 / 3 * 100%); /* at most 2/3 of the page width (Simon, 2026-12-02; was 65ch, before that 3 of 7 columns) */
-  font-variation-settings: "opsz" var(--opsz-24);
+  font-size: var(--text-xl); /* 20px (Simon, 2026-12-05; was 24, before that 14 and 18) */
+  max-width: 65ch; /* full width up to the standard 65-character line; the right half from 768px (below) */
+  font-variation-settings: "opsz" var(--opsz-20);
   font-weight: var(--weight-book);
-  line-height: var(--leading-24);
-  letter-spacing: var(--tracking-24);
+  line-height: var(--leading-20);
+  letter-spacing: var(--tracking-20);
   text-wrap: pretty; /* Simon, 2026-12-02: balance was tried, back to pretty */
 }
 
@@ -242,6 +244,15 @@
     --measure: calc(3 / 7 * 100%);
   }
 }
+
+/* Wide screens: text at most half the page (Simon, 2026-12-05; tried 65ch,
+   then from 1024px). Below 1280: full width up to 65ch. */
+@media (min-width: 1280px) {
+  .lead {
+    max-width: 50%;
+  }
+}
+
 
 @media (max-width: 767px) {
   .container,
@@ -300,4 +311,53 @@
     line-height: var(--leading-16);
     letter-spacing: var(--tracking-16);
   }
+}
+
+/* ── Scroll fill (Simon, 2026-12-05) ─────────────────────────────────────
+   Label above the text on phones; the grid below moves it into its own
+   column from 768px. */
+.blockInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* From 768px the label sits at the left edge and the text fills the right
+   half of the page, starting exactly on its middle (Simon, 2026-12-05,
+   picked in the text lab, after Lundgren+Lindqvist; "keep the 2 column
+   setup until it becomes too small", then "have it go below 1024").
+   Phones put the label above and the text full width. Kept after the base
+   rule above so the grid wins. */
+@media (min-width: 768px) {
+  .blockInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0; /* the text starts exactly on the page's middle */
+    align-items: start;
+  }
+  /* Runs to the right edge (Simon, 2026-12-05: tried stopping 80 and 128
+     short of it to keep clear of the section-progress label). */
+  .blockLabel,
+  .blockBody {
+    max-width: none;
+  }
+  /* At least 64px between a long label and the text (Simon, 2026-12-05).
+     Taken from the label's side, so the text still starts on the middle. */
+  .blockLabel {
+    padding-right: var(--space-64);
+  }
+}
+
+/* Each word's --p (0-1) is set from the scroll position, one word after
+   another. Body quaternary → secondary, label tertiary → primary. A short
+   linear ease only smooths the jumps of a mouse wheel. */
+.w {
+  --from: var(--text-color-quaternary);
+  --to: var(--text-color-secondary);
+  color: color-mix(in srgb, var(--to) calc(var(--p, 0) * 100%), var(--from));
+  transition: color var(--dur-quick) linear;
+}
+.w.strong {
+  --from: var(--text-color-tertiary);
+  --to: var(--text-color-primary);
 }

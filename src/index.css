@@ -54,6 +54,7 @@
   --transparent-light-48: rgba(255, 255, 255, 0.48);
   --transparent-light-60: rgba(255, 255, 255, 0.60);
   --transparent-light-64: rgba(255, 255, 255, 0.64);
+  --transparent-light-72: rgba(255, 255, 255, 0.72);
   --transparent-light-80: rgba(255, 255, 255, 0.80);
   --transparent-light-90: rgba(255, 255, 255, 0.90);
   --transparent-dark-2:   rgba(0, 0, 0, 0.02);
@@ -312,10 +313,11 @@ html.dark {
   /* Text = white ink at falling opacity (Simon, 2026-12-01): the live site's
      hierarchy (secondary #a3a3a3 = white @ 64% on black) made with opacity,
      and tertiary now sits BELOW secondary (it was brighter before).
-     AA on #0a0a0a: 64% about 8:1, 48% about 4.9:1; 32% about 2.8:1 (dates,
-     eyebrows only). */
+     AA on #0a0a0a: 72% about 10:1, 48% about 4.9:1; 32% about 2.8:1
+     (dates, eyebrows only). Secondary 72% like light mode (Simon,
+     2026-12-05: 64% read too dim as the project text's filled tone). */
   --text-color-primary: var(--neutral-0);
-  --text-color-secondary: var(--transparent-light-64);
+  --text-color-secondary: var(--transparent-light-72);
   --text-color-tertiary: var(--transparent-light-48);
   --text-color-quaternary: var(--transparent-light-32);
   --border-color-primary: var(--neutral-850);

@@ -5,6 +5,11 @@ never fabricate his real data). Check this at session start; prune when done.
 
 ## Waiting on Simon
 
+- [ ] **Project pages: section label over the text** (2026-12-05). The section-progress
+  label (right edge, 1024px+) passes over the line ends of the right-half text for a
+  moment; long step names reach ~210px in. Simon chose no margin. Options if it bothers
+  him later: wrap long labels to two lines, or fade the label while it sits over text.
+
 - [ ] **Future idea: a funny 3D version of Simon** (2026-12-03). A playful 3D figure of him doing something funny, e.g. on the About page. Reference: astapable.com/about (DESIGN_KNOWLEDGE §6.1). Needs Simon: a 3D scan or model, and what he should be doing.
 - [ ] **Skill card pause motions: polish** (2026-12-03). Calm motion in the hold
   (5s) and rest (6s) pauses, via SkillArt `idle()` + SkillCard.module.css. On: AI,
