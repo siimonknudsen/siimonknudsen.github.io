@@ -119,7 +119,9 @@ the benefit of the doubt.
 7b. **CSS source-order trap:** two single-class rules with equal specificity → the *later* one
     wins. A `.hidden { display:none }` defined before `.chip { display:inline-flex }` never hides
     anything. Use a compound selector (`.chip.hidden`) to win regardless of order. (The phantom
-    "+1" archive-tag bug.)
+    "+1" archive-tag bug.) Same trap with media queries: a base `.x { display:flex }` placed
+    *after* `@media (...) { .x { display:grid } }` wins at every width (project text grid, 2026-12-05).
+    Put the media rule after the base rule.
 7c. **CSS override traps (2026-12-02, cost real round trips):** (a) colour utilities like
     `text-color-primary` are `!important` *inside a cascade layer*, which beats any plain
     `!important` you write → override the **token variable** on the element instead

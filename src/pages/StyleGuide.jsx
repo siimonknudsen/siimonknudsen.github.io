@@ -56,7 +56,7 @@ const surfaces = [
 // card surface, so the contrast pill measures what you actually see.
 const texts = [
   { title: 'Text · Primary', token: '--text-color-primary', light: '#000000', dark: '#FFFFFF', cls: 'text-color-primary' },
-  { title: 'Text · Secondary · ink 72% light / 64% dark (kept, not used: the site pairs primary + tertiary)', token: '--text-color-secondary', light: '#454545', dark: '#ABABAB', cls: 'text-color-secondary' },
+  { title: 'Text · Secondary · ink 72% in both modes (the project text fills in to it as you scroll)', token: '--text-color-secondary', light: '#454545', dark: '#BFBFBF', cls: 'text-color-secondary' },
   { title: 'Text · Tertiary · ink 56% light / 48% dark', token: '--text-color-tertiary', light: '#6C6C6C', dark: '#868686', cls: 'text-color-tertiary' },
   { title: 'Text · Quaternary · ink 40% light / 32% dark', token: '--text-color-quaternary', light: '#939393', dark: '#616161', cls: 'text-color-quaternary' },
 ]
@@ -1829,6 +1829,24 @@ function StyleGuide() {
                     { icon: 'explore', title: 'Explore and prototype', description: 'Several directions, the strongest tested as clickable prototypes.' },
                   ]}
                 />
+              </div>
+              <div>
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Project long text · label left, text in the right half, each word fills in as you scroll</p>
+                {/* A still copy of the project-page scroll fill, caught part
+                    way through: filled words, a soft 6-word edge, then the
+                    quieter words still ahead. */}
+                <div className={styles.fillDemo}>
+                  <p className={styles.fillDemoLabel}>Problem</p>
+                  <p className={styles.fillDemoBody}>
+                    {'The existing ordering flow left shoppers stranded when an item was out of stock, sending revenue out the door.'
+                      .split(' ')
+                      .map((w, i) => (
+                        <span key={i} className={styles.fillDemoWord} style={{ '--p': Math.min(1, Math.max(0, (10 - i) / 6)) }}>
+                          {w}{' '}
+                        </span>
+                      ))}
+                  </p>
+                </div>
               </div>
               <div>
                 <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Section progress · project pages, right edge (after lukebaffait.fr)</p>

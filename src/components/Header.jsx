@@ -442,7 +442,7 @@ function Header() {
                       onMouseEnter: () => openMenu(item.key),
                       onFocus: () => openMenu(item.key),
                       onBlur: scheduleClose,
-                      className: triggerClass(item.active, isOpenItem),
+                      className: `${triggerClass(item.active, isOpenItem)} ${styles.triggerWithChevron}`,
                       'aria-haspopup': 'true',
                       'aria-expanded': isOpenItem,
                       'aria-current': item.active ? 'page' : undefined,
@@ -455,25 +455,37 @@ function Header() {
                     </span>
                   </span>
                 )
+                // Dropdown triggers carry a small chevron that turns up while
+                // their menu is open (Simon, 2026-12-05, after Sana Labs).
+                const label = item.plain ? (
+                  rollLabel
+                ) : (
+                  <>
+                    {rollLabel}
+                    <Chevron
+                      className={`${styles.triggerChevron} ${isOpenItem ? styles.triggerChevronOpen : ''}`}
+                    />
+                  </>
+                )
                 if (item.href) {
                   return (
                     <a key={item.key} href={item.href} {...shared}>
-                      {rollLabel}
+                      {label}
                     </a>
                   )
                 }
                 return item.onClick ? (
                   <a key={item.key} href={item.to} onClick={item.onClick} {...shared}>
-                    {rollLabel}
+                    {label}
                   </a>
                 ) : item.to ? (
                   <Link key={item.key} to={item.to} {...shared}>
-                    {rollLabel}
+                    {label}
                   </Link>
                 ) : (
                   // Trigger-only (Contact) — opens the dropdown, never navigates.
                   <button key={item.key} type="button" onClick={() => openMenu(item.key)} {...shared}>
-                    {rollLabel}
+                    {label}
                   </button>
                 )
               })}

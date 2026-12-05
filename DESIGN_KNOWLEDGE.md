@@ -352,6 +352,9 @@ Quick map from principle → our implementation (keeps the knowledge actionable)
 - Mood / adjectives: confident, atmospheric, premium, editorial — big type, lots of room, gradients used as light rather than decoration
 - Anti-patterns to avoid: anything that reads as "AI-generated / templated" (e.g. numbered `01 — Section` eyebrows — removed), boxed-in hero cards when the content can stand on the background
 
+  - **sanalabs.com** — nav + long text: dropdown triggers carry a small chevron that turns up when open; body text fills in from a quiet grey as you scroll. Category: nav, typography/motion. (Simon, 2026-12-05; both adopted.)
+  - **lundgrenlindqvist.se** project pages — long text: label/meta at the left, the prose set in the right half of the page. Category: case-study typography. (2026-12-05; adopted for project pages.)
+
 ### 6.2 Per-section references
 | Section | Reference (link) | What to borrow | Notes |
 |---|---|---|---|
@@ -572,6 +575,9 @@ A one-paragraph north star to sanity-check any new design against:
 | **Colour in hover/cursor effects, 2026-12-02** | A hero cursor light in warm amber (from the photo). "lets not use a color, only white, greys or dark." | No hue anywhere, effects included. Monochrome only (§6.7). |
 | **Hover effects that touch an area, 2026-12-02** | Cursor light reaching several words, then several lines. "only one line", then "just a word at a time", then removed. | Interaction effects stay tightly scoped (one element at a time) and quiet; when in doubt, leave them out. |
 | **Tone filters that grey a photo, 2026-12-02** | `contrast(0.7)` behind the nav made the hero photo read grey. | Keep photos clean behind glass; only tone/darken behind plain light pages, where text contrast needs it. |
+| **Scroll text fill that lights a line at a time, 2026-12-05** | Words lit when they crossed a fixed line, so a whole line lit at once; then a 450ms quick-start fade. "not smooth enough", "each word animated smoothly during the scrolling, not sentence by sentence" | Scrub the fill with the scroll, word by word with a soft edge; never let the next section start before the one above is done |
+| **Bigger project title and lead, 2026-12-05** | Title 64 / lead 32 on project pages. "redo the title and description to what we had before" | Keep 48 / 24 there |
+| **A right margin to dodge the progress label, 2026-12-05** | Stopped the right-half text 80 or 128px short of the edge so the section label never overlapped. "remove the margin?" | Let the text run to the edge; the label passing over line ends is accepted |
 
 ### 6.9 Priority hierarchy — where the beauty actually comes from (Simon's weighting)
 > Simon's own ranking of what makes a design beautiful. Use it to **allocate effort and

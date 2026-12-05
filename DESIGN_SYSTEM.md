@@ -76,7 +76,7 @@ Sources: [M3 tokens](https://m3.material.io/foundations/design-tokens) ·
 | `surface-color-secondary` | neutral-100 | neutral-900 |
 | `surface-color-tertiary` | neutral-200 | neutral-800 |
 | `text-color-primary` | neutral-1000 | neutral-0 |
-| `text-color-secondary` | black @ 72% | white @ 64% |
+| `text-color-secondary` | black @ 72% | white @ 72% (was 64%, 2026-12-05) |
 | `text-color-tertiary` | black @ 56% | white @ 48% |
 | `border-color-on-primary` | neutral-200 | neutral-850 |
 | `border-color-secondary` | neutral-300 | neutral-700 |
@@ -181,7 +181,7 @@ leading so their padding owns the box.
 (`--tracking-caps`, `--tracking-overline`).
 
 **Grey text = the ink at lower opacity (2026-12-01, Simon: the live site's hierarchy, made
-with opacity instead of grey hexes):** `--text-color-secondary` 72% light / 64% dark (lead and
+with opacity instead of grey hexes):** `--text-color-secondary` 72% in both modes (dark was 64% until 2026-12-05, Simon: too dim as the project text's filled tone) (lead and
 body copy), `--text-color-tertiary` 56% / 48% (meta), `--text-color-quaternary` 40% / 32%
 (eyebrows, dates). Light needs a bit more ink than dark to hold AA on white. Tertiary is now always
 dimmer than secondary (on the live site dark tertiary was brighter). Built on the `--transparent-dark-*` / `--transparent-light-*`
@@ -455,12 +455,13 @@ Status of current components and the highest-value upgrades toward the 2026 look
 
 | Component | Status | Recommended variants / optimisations |
 |---|---|---|
-| **Header / nav** | ✅ Glass, dropdowns, segmented theme | Done. Optional: active-route underline animation |
+| **Header / nav** | ✅ Glass, dropdowns (Projects and Archive carry a 12px chevron, 6px after the label, that turns up while open), segmented theme | Done. Optional: active-route underline animation |
 | **Button** | ✅ Variants (primary/secondary/accent/glass/ghost/**outline**), **`iconOnly`**, sm/md/lg (32/40/48px), icon slots, loading, `fullWidth`, polymorphic `as`, focus ring, colour-only `:active` press | Optional: link variant |
 | **ProjectTag / chip** | ✅ Tokenised (`type-caption`) | Optional outline / active variants |
 | **ProjectCard** | ✅ `Media` + hover **zoom + lift** | — |
 | **TestimonialCard / SkillCard** | ✅ Rounded, bordered, hover lift | Optional glass surface |
 | **SkillCard motion** (About) | ✅ Drawing loops while on screen: in on a soft spring (1400ms, about 1% overshoot), hold 5s, out as the exact reverse (same length, reversed curve and stagger), rest 6s (± up to 1.5s at random); each card starts after a random 0-8s, so drawn and undrawn cards mix; a soft cursor light follows the pointer on hover (transform + opacity only). Each pause (hold 5s, rest 6s) can run a slow motion of the drawing's own (`data-idle`); on for now only on AI Product Design (turn), Frontend Development (hover) and User Research (brackets ease in), UI, Design Systems, Prototyping and Data are switched off with `off: true`; UX has none. Design Systems circles run in a rhythm (own start + length via `--dur`, 900-1700ms). Off under reduced motion | Done (UI Design: widen, then height, then diagonal) |
+| **Project long text** (project pages) | ✅ Problem / Solution / process notes: 20px text, 16px between paragraphs. From 768px the label sits at the left edge and the text fills the right half; on phones the label sits above and the text runs full width. Each word fills in from a quieter tone as you scroll (body quaternary → secondary, label tertiary → primary), one word after another, scrubbed by the scroll | Done |
 | **SectionProgress** (project pages) | ✅ A 2px bar fixed at the right edge (1024px+), from under the header to 48px above the bottom: one segment per section (Overview, Problem, Solution, each process note, Projects), each as long as its section, 4px apart. Fills solid from the top as you read (reading line at 40% of the screen); what is ahead stays at 32%. The current section's name (14px) sits 16px left of the bar, centred exactly on the end of the fill, in a glass pill like the project cards' chips (`--transparent-dark-40` + 20px blur, white text; its own fixed element, outside the blended bar). A new name swaps in with a 4px blurred rise (250ms) while the pill's width glides to fit. Both are portaled to `<body>` so the blend sees the real page in both themes. The bar is drawn in white with `mix-blend-mode: difference`, so it is white on dark, black on light and flips over images. Click a segment to scroll to that section. After lukebaffait.fr | Done |
 | **ProcessTimeline** (About, "How I work") | ✅ Drawing left, text right of a thin line that fills with ink on scroll; reached steps' drawings and dots turn from faint to ink | Real copy from Simon |
 | **TestimonialSpotlight** | ✅ Front-page testimonials (2026-12-01): a 1:1 copy of savee.com's testimonial card, measured live at 1440: card max 1152 wide, 56/64 padding, **32px radius (off the 8px rule, kept on Simon's ask)**, `--surface-color-secondary` in dark; in light a white card on the white page with Savee's soft shadow `0 32px 80px -16px` at 10% black (off the flat-card rule, Simon's ask); quote `clamp(1.5rem, 2.6vw, 2.5rem)` (37.44px at 1440) at 1.15 leading, max 896 wide, min 4.6em tall; 40px between quote, name row and dots; 56px round placeholder avatar, name 16/22 (500) + role 16/22 tertiary; dots 6px in a 20px row, 6px apart; the active pill is 24px (Savee 16) and fills left to right over 8s like a timer, and its end switches the quote. Cross-fades 300ms, keeps running on hover, pauses on keyboard focus (fill and switch freeze together), no fill and no auto-advance under reduced motion. | Shown on the Design System page under Cards |
