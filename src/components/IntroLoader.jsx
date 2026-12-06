@@ -5,47 +5,32 @@ import { INTRO_SEEN_KEY as SEEN_KEY, endIntro, introPlaying } from '../lib/intro
 
 // The intro is its own scene, then the hero (Simon, 2026-12-05: "an appear and
 // disappear for the load and then the appearance of the hero after"):
-//   0. a blank black screen for BLANK_MS (Simon, 2026-12-05: "start with a
-//      blank black screen, and then have the loading appear and start")
-//   1. the ring fades in (IntroLoader.module.css, ringIn, delayed the same)
-//   2. the count runs 0→100 over COUNT_MS; each tick takes GROW_MS to grow
-//      from short to long once the count passes it, so at 100% the last ticks
-//      are still growing ("the last line is still animating to full")
-//   3. once the last tick looks full (97% grown: the last 3% is under a
-//      pixel) and the hero photo + fonts are ready, a HOLD_MS beat, then the
-//      ring fades out over RING_OUT_MS (motion review, 2026-12-05: waiting
-//      for exactly 100% left the ring frozen for about 0.5s)
+//   0. a blank black screen for BLANK_MS
+//   1. the name and its line fade in (IntroLoader.module.css, groupIn)
+//   2. the line fills left to right over FILL_MS
+//   3. once it is full and the hero photo + fonts are ready, a HOLD_MS beat,
+//      then the name and line fade out over OUT_MS
 //   4. the overlay (the page's own ground colour) goes, and only then does
 //      the hero opening start (endIntro).
-// About 500 + 2220 + 620 + 200 + 600 ≈ 4.1s before the hero starts (was 3s,
-// with the hero starting under the fading loader).
-const BLANK_MS = 500 // keep in sync with the ringIn delay in the CSS
-const COUNT_MS = 2400
-const GROW_MS = 900
+// About 500 + 2400 + 200 + 600 ≈ 3.7s before the hero starts.
+const BLANK_MS = 500 // keep in sync with the groupIn delay in the CSS
+const FILL_MS = 2400
 const HOLD_MS = 200
-const RING_OUT_MS = 600 // keep in sync with .leave .ring in the CSS
+const OUT_MS = 600 // keep in sync with .leave .group in the CSS
 // The hero photo the opening starts on. The loader waits for it to decode (and
-// for the fonts), at most READY_CAP_MS once the ring looks full, so the photo never pops
-// in during its fade on a slow phone.
+// for the fonts), at most READY_CAP_MS once the line is full, so the photo
+// never pops in during its fade on a slow phone.
 const BG_SRC = `${import.meta.env.BASE_URL}hero-inline/bg.jpg`
 const READY_CAP_MS = 1500
-const TICKS = 72
-// Tick geometry in the 320 viewBox: every tick starts at the same inner
-// radius (y 48) and grows outward from SHORT to LONG.
-const INNER_Y = 48
-const SHORT = 14
-const LONG = 36
 
-// Ease-out: quick start, gentle landing (no bounce). Used for each tick's grow.
-const easeOut = (t) => 1 - Math.pow(1 - t, 3)
-// Even pace for the count itself: no long crawl near 100.
+// Even pace for the fill: no long crawl at the end.
 const easeInOut = (t) => 0.5 - Math.cos(Math.PI * t) / 2
 
 /**
- * IntroLoader — first-load intro (Simon, 2026-12-02, after a tick-ring
- * reference): a ring of 72 short ticks fills clockwise from the top while a
- * percentage counts up in the middle. Loaded ticks are long and full ink;
- * not-yet-loaded ticks are short and faint. Monochrome, no brand hue.
+ * IntroLoader — first-load intro: "Simon Knudsen" with a thin line under it
+ * that fills from left to right (Simon, 2026-12-06: back to the first loader,
+ * after nekohealth.com; the 72-tick ring with a percentage, 2026-12-02 to
+ * 2026-12-06, is retired). Monochrome, no brand hue.
  *
  * Runs on a fixed clock, not on real loading (plus the capped wait for the
  * hero photo). Shows once per browser session, locks scroll while visible,
@@ -53,12 +38,11 @@ const easeInOut = (t) => 0.5 - Math.cos(Math.PI * t) / 2
  */
 function IntroLoader() {
   const reduced = useReducedMotion()
-  // 'loading' → 'leaving' (ring fades out) → 'gone' (unmounted, hero starts)
+  // 'loading' → 'leaving' (name and line fade out) → 'gone' (unmounted, hero starts)
   // Decided before the first frame (lib/intro.js knows: seen this session,
   // or reduced motion), so a reduced-motion visitor never sees a flash of it.
   const [phase, setPhase] = useState(() => (introPlaying() ? 'loading' : 'gone'))
-  const [pct, setPct] = useState(0)
-  const [grows, setGrows] = useState(() => new Array(TICKS).fill(0))
+  const [fill, setFill] = useState(0)
 
   useEffect(() => {
     if (phase === 'gone') return
@@ -86,8 +70,8 @@ function IntroLoader() {
 
     // The loader runs on its own clock: it only advances while frames are
     // drawn, at most 50ms per frame. A tab opened in the background, or one
-    // switched away from mid-count, picks up where it left off instead of
-    // jumping to 100% with all the ticks growing at once.
+    // switched away mid-fill, picks up where it left off instead of jumping
+    // to a full line.
     let clock = 0
     let last = null
     let raf = 0
@@ -96,8 +80,6 @@ function IntroLoader() {
     let capTimer = 0
     let cancelled = false
     let exitQueued = false
-    // When the count passed each tick (ms from start), so each grows on its own clock.
-    const passed = new Array(TICKS).fill(null)
 
     const tick = (now) => {
       if (cancelled) return
@@ -108,20 +90,12 @@ function IntroLoader() {
         raf = requestAnimationFrame(tick)
         return
       }
-      const value = 100 * easeInOut(Math.min(1, t / COUNT_MS))
-      const front = (value / 100) * TICKS
-      const next = passed.map((p, i) => {
-        if (p === null && front > i) passed[i] = p = t
-        return p === null ? 0 : easeOut(Math.min(1, (t - p) / GROW_MS))
-      })
-      setPct(value)
-      setGrows(next)
-      if (next[TICKS - 1] >= 0.97 && !exitQueued) {
-        // The ring looks full: queue the exit for when the photo and fonts
-        // are ready (usually already), waiting at most READY_CAP_MS. The cap
-        // starts here, on the loader's own clock (code review, 2026-12-05: it
-        // used to start at mount on the wall clock, so a tab opened in the
-        // background had used it up before the ring had drawn a frame).
+      const value = easeInOut(Math.min(1, t / FILL_MS))
+      setFill(value)
+      if (value >= 1 && !exitQueued) {
+        // The line is full: queue the exit for when the photo and fonts are
+        // ready (usually already), waiting at most READY_CAP_MS, counted from
+        // here on the loader's own clock.
         exitQueued = true
         Promise.race([
           assetsReady,
@@ -129,12 +103,11 @@ function IntroLoader() {
         ]).then(() => {
           if (cancelled) return
           leaveTimer = setTimeout(() => setPhase('leaving'), HOLD_MS)
-          goneTimer = setTimeout(() => setPhase('gone'), HOLD_MS + RING_OUT_MS)
+          goneTimer = setTimeout(() => setPhase('gone'), HOLD_MS + OUT_MS)
         })
+        // Stop drawing frames once the line is full.
+        return
       }
-      // Stop drawing frames once the last tick is fully grown, instead of
-      // re-rendering 72 lines while waiting.
-      if (next[TICKS - 1] >= 1) return
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -157,7 +130,7 @@ function IntroLoader() {
   // While the loader is up: no scrolling, and the page under it can't be
   // reached with the keyboard (inert). Both lift in the same frame the
   // overlay goes, when everything under it is still at opacity 0, so the
-  // scrollbar coming back (Windows) never nudges the ring sideways.
+  // scrollbar coming back (Windows) never nudges the name sideways.
   // Keyed on phase (the component stays mounted as null).
   useEffect(() => {
     const up = phase !== 'gone'
@@ -176,47 +149,21 @@ function IntroLoader() {
   if (phase === 'gone') return null
 
   return (
-    // Readable by screen readers (code review, 2026-12-05): the page under
-    // it is inert while it is up, so "Loading" is the one thing they find,
-    // instead of an empty page. The ticks and the number, which changes every
-    // frame, stay hidden from them.
+    // Readable by screen readers: the page under it is inert while it is up,
+    // so "Loading" is the one thing they find. The name and line are hidden
+    // from them.
     <div
       className={`${styles.overlay} ${phase === 'leaving' ? styles.leave : ''}`}
       role="status"
     >
-      <div className={styles.ring}>
-        <svg className={styles.ticks} viewBox="0 0 320 320" aria-hidden="true">
-          {grows.map((g, i) => (
-            <TickLine key={i} i={i} grow={g} />
-          ))}
-        </svg>
-        <div className={styles.label}>
-          {/* The number and % are centred together on the ring.
-              The number holds
-              at 99 until the last tick is 90% grown, so 100% lands as the
-              ring completes, one clean beat (motion review, 2026-12-05). */}
-          <span className={styles.pct} aria-hidden="true">
-            {Math.min(Math.round(pct), grows[TICKS - 1] >= 0.9 ? 100 : 99)}%
-          </span>
-          <span className={styles.word}>Loading</span>
-        </div>
+      <span className={styles.srOnly}>Loading</span>
+      <div className={styles.group} aria-hidden="true">
+        <span className={styles.name}>Simon Knudsen</span>
+        <span className={styles.track}>
+          <span className={styles.fill} style={{ transform: `scaleX(${fill})` }} />
+        </span>
       </div>
     </div>
-  )
-}
-
-// One tick: `grow` 0 = short and faint (not loaded), 1 = long and full ink.
-function TickLine({ i, grow }) {
-  const len = SHORT + (LONG - SHORT) * grow
-  return (
-    <line
-      x1="160"
-      y1={INNER_Y - len}
-      x2="160"
-      y2={INNER_Y}
-      strokeOpacity={0.16 + 0.84 * grow}
-      transform={`rotate(${(i * 360) / TICKS} 160 160)`}
-    />
   )
 }
 

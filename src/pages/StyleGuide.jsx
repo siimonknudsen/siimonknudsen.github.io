@@ -1439,7 +1439,7 @@ function StyleGuide() {
                     ))}
                   </Stagger>
                   <span className={`type-caption text-color-tertiary ${styles.motionCaption}`}>
-                    scroll reveal for text and images: 30px rise 0.7s · fade 0.9s · easeInOutQuad · 150ms apart · at 85% of the screen · each piece 150ms after the one above · the project hero stays still. Tap Play to replay
+                    scroll reveal for text and images: 30px rise 0.7s · fade 0.9s · easeInOutQuad · 150ms apart · at 85% of the screen · a title and its text together, what follows 150ms after · the project hero stays still. Tap Play to replay
                   </span>
                 </div>
 
@@ -1832,7 +1832,7 @@ function StyleGuide() {
                 />
               </div>
               <div>
-                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Project long text · label left (primary), text in the right half (tertiary), label then text rise in 150ms apart</p>
+                <p className={`font-mono text-color-tertiary ${styles.cardLabel}`}>Project long text · label left (primary), text in the right half (tertiary), label and text rise in together</p>
                 <div className={styles.fillDemo}>
                   <p className={styles.fillDemoLabel}>Problem</p>
                   <p className={styles.fillDemoBody}>

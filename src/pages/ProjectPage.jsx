@@ -95,19 +95,19 @@ function ProjectPage() {
               (64px apart), then the narrative blocks space out to 128. */}
           <div className={styles.opening}>
             <header className={styles.intro} data-section-index={0}>
-              {/* Title, lead and facts rise one after another, 150ms
-                  apart, like Apple's headline lockups (Simon, 2026-12-06). */}
+              {/* Title and lead rise together; the facts follow 150ms
+                  later (Simon, 2026-12-06: a title and its text move as one). */}
               <Reveal preset="fade-up">
                 <h1 className={styles.title}>{title}</h1>
               </Reveal>
-              <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS}>
+              <Reveal preset="fade-up">
                 <p className={styles.lead}>{content.description || project.description}</p>
               </Reveal>
             </header>
 
             {/* Client / Year / Role sit above the hero image (Simon, 2026-12-02). */}
             {details.length > 0 && (
-              <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS * 2} className={styles.detailsTop}>
+              <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS} className={styles.detailsTop}>
                 <dl className={styles.details}>
                   {details.map((detail) => (
                     <div key={detail.label} className={styles.detail}>
@@ -200,12 +200,12 @@ function TextBlock({ label, body, index }) {
   if (!body) return null
   return (
     <div className={styles.block} data-section-index={index}>
-      {/* Label first, then the text 150ms later, like Apple's lockups
-          (Simon, 2026-12-06; the block used to rise as one piece). */}
+      {/* Label and text rise together (Simon, 2026-12-06: "animate those
+          together, not one by one"; the text followed 150ms later). */}
       <div className={styles.blockInner}>
         <Reveal as="p" preset="fade-up" className={styles.blockLabel}>{label}</Reveal>
         {/* A blank line in the text starts a new paragraph, 16px below. */}
-        <Reveal preset="fade-up" delay={REVEAL_STAGGER_MS} className={styles.blockParas}>
+        <Reveal preset="fade-up" className={styles.blockParas}>
           {body.split(/\n\s*\n/).map((para, i) => (
             <p key={i} className={styles.blockBody}>{para}</p>
           ))}

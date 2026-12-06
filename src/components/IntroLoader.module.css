@@ -6,9 +6,9 @@
   align-items: center;
   justify-content: center;
   /* The page's own ground (#0a0a0a dark, white light, App.module.css
-     --mesh-base; was pure black). No fade on it: when it goes, nothing
-     changes on screen. Only the ring appears and disappears, then the hero
-     opening plays (Simon, 2026-12-05). */
+     --mesh-base). No fade on it: when it goes, nothing changes on screen.
+     Only the name and line appear and disappear, then the hero opening
+     plays (Simon, 2026-12-05). */
   background: var(--neutral-0);
 }
 
@@ -16,91 +16,77 @@
   background: #0a0a0a; /* = --mesh-base in App.module.css (no global token) */
 }
 
-/* Leaving: the ring fades out (below); the ground stays until it unmounts. */
+/* Leaving: the name and line fade out (below); the ground stays until it unmounts. */
 .leave {
   pointer-events: none;
 }
 
-/* Tick ring (Simon, 2026-12-02): 72 ticks, filled clockwise from the top. */
-.ring {
-  position: relative;
-  width: min(320px, 72vw);
-  aspect-ratio: 1;
-  /* Appears after 500ms of blank black (BLANK_MS in IntroLoader.jsx; Simon,
-     2026-12-05): a slow fade up from 98% (backwards fill only, so it stays
-     hidden during the wait and can't override the exit below). Disappears:
-     fades and steps back to 97%, 600ms (RING_OUT_MS in IntroLoader.jsx). */
-  /* The fade ease (was decelerate: 90% visible after 0.3s, which popped). */
-  animation: ringIn var(--dur-reveal) var(--ease-fade-out) 500ms backwards;
+/* "Simon Knudsen" with a thin line under it that fills left to right
+   (Simon, 2026-12-06: back to the first loader, 2026-12-02 and before). */
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-20);
+  /* Appears after 500ms of blank black (BLANK_MS in IntroLoader.jsx): a slow
+     fade up from 98% (backwards fill only, so it stays hidden during the wait
+     and can't override the exit below). Disappears: fades and steps back to
+     97%, 600ms (OUT_MS in IntroLoader.jsx). */
+  animation: groupIn var(--dur-reveal) var(--ease-fade-out) 500ms backwards;
   transition:
     opacity 600ms var(--motion-reveal-ease-opacity),
     transform 600ms var(--motion-reveal-ease-opacity);
 }
 
-.leave .ring {
+.leave .group {
   opacity: 0;
   transform: scale(0.97);
 }
 
-@keyframes ringIn {
+@keyframes groupIn {
   from { opacity: 0; transform: scale(0.98); }
 }
 
-.ticks {
+.name {
+  color: var(--text-color-primary);
+  font-size: var(--text-lg);
+  font-variation-settings: "opsz" var(--opsz-18);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-18);
+  letter-spacing: var(--tracking-18);
+}
+
+/* The line: a faint track, filled in primary ink. Its scale is set per frame
+   in IntroLoader.jsx, so no CSS transition here. */
+.track {
+  position: relative;
+  width: 200px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--glass-border);
+}
+
+.fill {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  background: var(--text-color-primary);
+  transform-origin: left center;
 }
 
-.ticks line {
-  stroke: var(--text-color-primary);
-  stroke-width: 3;
-  stroke-linecap: round;
-  /* Length and opacity are set per frame in IntroLoader.jsx (short + faint =
-     not loaded, long + full ink = loaded), so no CSS transition here. */
-}
-
-.label {
+.srOnly {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.pct {
-  color: var(--text-color-primary);
-  font-family: var(--font-display);
-  font-variation-settings: "opsz" var(--opsz-display);
-  font-size: var(--text-4xl);
-  font-weight: var(--weight-book);
-  line-height: var(--leading-48);
-  letter-spacing: var(--tracking-48);
-  /* Digits keep one width, so the number doesn't wobble as it counts. */
-  font-variant-numeric: tabular-nums;
-}
-
-.word {
-  /* The number sits on the ring's exact centre (Simon, 2026-12-06: "center
-     the loading number"); "Loading" hangs 4px below it instead of pushing
-     the pair up as a group (the number sat 12px above centre). */
-  position: absolute;
-  top: calc(50% + var(--leading-48) / 2 + var(--space-4));
-  color: var(--text-color-tertiary);
-  font-size: var(--text-base);
-  font-variation-settings: "opsz" var(--opsz-text);
-  font-weight: var(--weight-book);
-  line-height: var(--leading-16);
-  letter-spacing: var(--tracking-16);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Safety: under reduced motion the component unmounts immediately, but in case
    it ever renders, show it without animating. */
 @media (prefers-reduced-motion: reduce) {
-  .overlay,
-  .ring {
+  .group {
     transition: none;
     animation: none;
   }

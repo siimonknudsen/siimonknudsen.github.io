@@ -115,7 +115,13 @@
    mid-sweep and avoids a jarring colour flash. */
 .wipe {
   position: fixed;
-  inset: 0;
+  /* Full device height on phones (Simon, 2026-12-06: "doesn't fill 100% of
+     the height"): inset 0 follows the small viewport (browser bars shown),
+     leaving the strip behind Safari's bottom bar uncovered. 100lvh is the
+     screen with the bars hidden, so the curtain always covers it all. */
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
   z-index: 1500; /* above header (50) + content; below the intro loader (2000) */
   pointer-events: none;
   background: var(--surface-color-secondary);

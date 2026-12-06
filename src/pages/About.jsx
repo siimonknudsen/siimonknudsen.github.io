@@ -322,7 +322,7 @@ function About() {
             />
           </Reveal>
 
-          <Reveal immediate delay={REVEAL_STAGGER_MS * 2} className={styles.bio}>
+          <Reveal immediate className={styles.bio}>
             {BIO.map((paragraph) => (
               <p key={paragraph} className={styles.bioText}>
                 {paragraph}
