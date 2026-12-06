@@ -149,7 +149,13 @@ function InlineHero({ footer = null, afterWipe = false }) {
     }
     const onEnd = () => {
       const rising = h1.getAnimations({ subtree: true }).filter((a) => a.animationName)
-      if (rising.every((a) => a.playState === 'finished')) stop()
+      if (rising.every((a) => a.playState === 'finished')) {
+        // Drop the finished animations (CSS [data-settled]): iOS Safari kept
+        // some words as the blurred bitmap from the focus animation even
+        // though it ends on `filter: none` (Simon, 2026-12-06).
+        h1.dataset.settled = ''
+        stop()
+      }
     }
     window.addEventListener('resize', onResize)
     h1.addEventListener('animationend', onEnd)
