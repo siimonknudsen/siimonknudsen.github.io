@@ -61,7 +61,15 @@
   .stage { position: relative; background: var(--panel); border-radius: var(--r); padding: 40px 32px; overflow: hidden; }
 
   /* side by side */
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+  .cmp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .cmp-head label { font: 500 13px 'BDO'; color: var(--text-2); display: flex; gap: 8px; align-items: center; }
+  .sub { font: 500 13px 'BDO'; color: var(--text-3); margin: 24px 0 12px; }
+  .disp { display: flex; flex-direction: column; gap: 8px; }
+  .disp .row { background: var(--panel); border-radius: var(--r); padding: 20px 24px 28px; min-width: 0; }
+  .disp .row .tag { font: 500 12px 'BDO'; color: var(--text-3); margin-bottom: 12px; }
+  .disp .row .d { font-size: 64px; line-height: 68px; letter-spacing: -0.04em; }
+  .disp .row .d .dim, .col .p .dim { color: var(--text-2); }
   .col { background: var(--panel); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .col .tag { font: 500 12px 'BDO'; color: var(--text-3); }
   .col .h { font-size: 32px; line-height: 1.1; }
@@ -83,7 +91,35 @@
   td.d.close { color: #3fbf6f; }
 
   /* glyph grid */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  .pick { display: flex; gap: 8px; align-items: center; font: 500 13px 'BDO'; color: var(--text-3); }
+  .pick select { background: var(--panel-2); color: var(--text); border: 0; border-radius: 6px; padding: 8px 10px; font: 500 13px 'BDO'; max-width: 240px; }
+  .glist { display: flex; flex-direction: column; gap: 6px; }
+  .edwrap { background: var(--panel); border-radius: var(--r); outline: none; display: flex; flex-direction: column; overflow: hidden; }
+  .edwrap:focus-visible { box-shadow: 0 0 0 1px var(--text-3); }
+  .edwrap.full { position: fixed; inset: 0; z-index: 100; border-radius: 0; }
+  .edbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 10px 12px; font: 500 13px 'BDO'; color: var(--text-2); border-bottom: 1px solid var(--panel-2); }
+  .edbar label { display: flex; gap: 6px; align-items: center; margin-right: 6px; }
+  .edbar .sep { width: 1px; height: 20px; background: var(--panel-2); margin: 0 6px; }
+  .eb { background: var(--panel-2); color: var(--text); border: 0; border-radius: 6px; padding: 7px 10px; font: 500 13px 'BDO'; cursor: pointer; }
+  .eb:disabled { opacity: 0.35; cursor: default; }
+  .edchar { width: 48px; background: var(--panel-2); color: var(--text); border: 0; border-radius: 6px; padding: 7px 8px; font: 500 15px 'BDO'; text-align: center; }
+  .edinfo { display: flex; gap: 12px; align-items: center; }
+  .edinfo b { color: var(--text); }
+  .edinfo input { width: 58px; background: var(--panel-2); color: var(--text); border: 0; border-radius: 6px; padding: 6px 6px; font: 500 13px 'BDO'; }
+  .edhelp { padding: 10px 12px; font: 500 12px/1.6 'BDO'; color: var(--text-3); border-top: 1px solid var(--panel-2); }
+  .edhelp b { color: var(--text-2); }
+  .editor { height: 640px; position: relative; overflow: hidden; }
+  .edwrap.full .editor { flex: 1; height: auto; }
+  .editor svg { display: block; touch-action: none; user-select: none; }
+  .editor .note { position: absolute; left: 24px; top: 20px; font: 500 13px 'BDO'; color: var(--text-3); }
+  .grow { display: grid; grid-template-columns: 56px repeat(var(--gc, 3), minmax(0, 1fr)); gap: 6px; }
+  .grow > div { background: var(--panel); border-radius: 6px; height: 150px; position: relative; overflow: hidden; }
+  .grow > .gl { background: none; display: flex; align-items: center; justify-content: center; font: 500 14px 'BDO'; color: var(--text-3); }
+  .ghead select { background: var(--panel-2); color: var(--text); border: 0; border-radius: 6px; padding: 8px 10px; font: 500 13px 'BDO'; min-width: 0; }
+  .ghead .gp { display: flex; gap: 6px; min-width: 0; }
+  .ghead .gp .gf { flex: 1 1 auto; min-width: 120px; }
+  .ghead .gp .gw { flex: 0 0 84px; }
+  .ghead { display: grid; grid-template-columns: 56px repeat(var(--gc, 3), minmax(0, 1fr)); gap: 6px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; font: 500 12px 'BDO'; color: var(--text-3); }
   .cell { position: relative; background: var(--panel); border-radius: 6px; height: 120px; }
   .cell small { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: var(--text-3); }
 
@@ -101,17 +137,33 @@
 
     <div class="group">
       <div class="label">Our font</div>
-      <div class="field"><div class="row">Name</div><input type="text" id="family" value="Tuned Grotesk"></div>
+      <div class="field"><div class="row">Name</div><input type="text" id="family" value="SK Sans"></div>
       <div class="field"><div class="row">Width <b id="v-width"></b></div><input type="range" id="width" min="85" max="115" step="0.5"></div>
       <div class="field"><div class="row">Letter spacing <b id="v-tracking"></b></div><input type="range" id="tracking" min="-40" max="40" step="1"></div>
-      <div class="field"><div class="row">Lowercase height <b id="v-xheight"></b></div><input type="range" id="xheight" min="92" max="110" step="0.5"></div>
+      <div class="field"><div class="row">Lowercase height <b id="v-xheight"></b></div><input type="range" id="xheight" min="85" max="110" step="0.5"></div>
+      <div class="field"><div class="row">Lowercase width <b id="v-width_lc"></b></div><input type="range" id="width_lc" min="85" max="110" step="0.5"></div>
+      <div class="field"><div class="row">Capital width <b id="v-width_uc"></b></div><input type="range" id="width_uc" min="85" max="110" step="0.5"></div>
+      <div class="field"><div class="row">Ascender height <b id="v-ascender"></b></div><input type="range" id="ascender" min="85" max="110" step="0.5"></div>
+      <div class="field"><div class="row">Descender depth <b id="v-descender"></b></div><input type="range" id="descender" min="85" max="120" step="0.5"></div>
+      <div class="field"><div class="row">Overshoot, lowercase <b id="v-overshoot_lc"></b></div><input type="range" id="overshoot_lc" min="50" max="250" step="1"></div>
+      <div class="field"><div class="row">Overshoot, capitals <b id="v-overshoot_uc"></b></div><input type="range" id="overshoot_uc" min="50" max="250" step="1"></div>
+      <div class="field"><div class="row">Capital weight <b id="v-cap_weight"></b></div><input type="range" id="cap_weight" min="0" max="120" step="1"></div>
+      <div class="field"><div class="row">Round letters width, lowercase <b id="v-round_lc"></b></div><input type="range" id="round_lc" min="90" max="125" step="0.5"></div>
+      <div class="field"><div class="row">Round letters width, capitals <b id="v-round_uc"></b></div><input type="range" id="round_uc" min="90" max="125" step="0.5"></div>
+      <div class="field"><div class="row">Round letters side space <b id="v-round_space_lc"></b></div><input type="range" id="round_space_lc" min="-20" max="30" step="1"></div>
+      <div class="field"><div class="row">Vertical stroke weight <b id="v-stem_x"></b></div><input type="range" id="stem_x" min="-100" max="150" step="1"></div>
+      <div class="field"><div class="row">Horizontal stroke weight <b id="v-stem_y"></b></div><input type="range" id="stem_y" min="-150" max="100" step="1"></div>
+      <div class="field"><div class="row">n-shaped letters width (h m n u) <b id="v-width_n"></b></div><input type="range" id="width_n" min="85" max="115" step="0.5"></div>
+      <div class="field"><label class="row" style="justify-content:flex-start;gap:8px"><input type="checkbox" id="square_dots">Square dots on i and j</label></div>
       <div class="field"><div class="row">Alternate letters</div><div class="seg" id="alts"></div></div>
-      <div class="btns"><button class="btn ghost" id="reset">Reset</button></div>
+      <div class="btns"><button class="btn" id="preset-nm">Neue Montreal match</button><button class="btn" id="preset-sana">Sana Sans match</button><button class="btn ghost" id="reset">Reset</button></div>
+      <p class="hint" id="preset-new" hidden style="color:var(--text);background:var(--panel-2);border-radius:8px;padding:10px 12px;margin-bottom:8px">A newer Neue Montreal match is available. <a href="#" id="preset-load" style="color:inherit;text-decoration:underline">Load it</a> (your hand-drawn glyph edits are kept; slider changes are replaced).</p>
+      <p class="hint" id="preset-note">The match preset also sets lowercase height and spacing per weight, and moves each named weight to Neue Montreal's stroke thickness. Moving the spacing or lowercase-height slider replaces the per-weight values with one value.</p>
     </div>
 
     <div class="group">
       <div class="label">Preview</div>
-      <div class="field"><div class="row">Weight <b id="v-weight"></b></div><div class="seg" id="weights"></div></div>
+      <div class="field"><div class="row">Weight <b id="v-weight"></b></div><div class="seg" id="weights"></div><p class="hint" id="w-note" style="margin-top:8px"></p></div>
     </div>
 
     <div class="group">
@@ -145,38 +197,80 @@
     </section>
 
     <section>
-      <h2>Side by side</h2>
+      <div class="cmp-head"><h2>Compare with Neue Montreal</h2><div style="display:flex;gap:16px"><label><input type="checkbox" id="show-sf-cols">Also show SF Pro</label><label><input type="checkbox" id="show-bdo-cols">Also show BDO Grotesk original</label><label><input type="checkbox" id="show-it-cols">Also show Inter Tight</label></div></div>
+      <div class="sub">Display · 64 / 68</div>
+      <div class="disp" id="disp"></div>
+      <div class="sub">Body · 16 and 14</div>
       <div class="cols" id="cols"></div>
     </section>
 
     <section>
       <h2>Measurements</h2>
-      <p class="hint" style="margin-bottom:12px">Per 1000 units (1 em), read from the font files at the preview weight (a static reference file is measured as it is). Green = ours is within 2% of the reference.</p>
+      <p class="hint" style="margin-bottom:12px">Per 1000 units (1 em), read from the font files at the preview weight (a static reference file is measured as it is). "Ours vs reference" compares proportions relative to each font's cap height (cap height and ink are compared directly). Green = within 2%.</p>
       <div id="metrics"></div>
     </section>
 
     <section>
-      <h2>Glyphs</h2>
-      <p class="hint" style="margin-bottom:12px">Ours filled, reference outlined, same baseline and the size match chosen above.</p>
-      <div class="grid" id="grid"></div>
+      <div class="cmp-head"><h2>Glyph editor</h2></div>
+      <p class="hint" style="margin-bottom:12px">Edit any glyph's outline. Edits are saved with the settings and added to every weight when the font builds. The reference is drawn faintly behind as a guide. Click a letter in the glyph list below to open it here.</p>
+      <div class="edwrap" id="edwrap" tabindex="0">
+        <div class="edbar">
+          <button class="eb" id="ed-prev" title="Previous glyph ( [ )">‹</button>
+          <input id="ed-char" class="edchar" maxlength="2" title="Type a character to edit">
+          <button class="eb" id="ed-next" title="Next glyph ( ] )">›</button>
+          <span class="sep"></span>
+          <button class="eb" id="ed-undo" title="Undo (Cmd Z)">Undo</button><button class="eb" id="ed-redo" title="Redo (Shift Cmd Z)">Redo</button>
+          <span class="sep"></span>
+          <button class="eb" id="ed-zout" title="Zoom out ( - )">−</button><button class="eb" id="ed-fit" title="Fit to view ( 0 )">Fit</button><button class="eb" id="ed-zin" title="Zoom in ( + )">+</button>
+          <span class="sep"></span>
+          <label><input type="checkbox" id="ed-ref" checked>Reference</label>
+          <label><input type="checkbox" id="ed-fill" checked>Fill</label>
+          <label><input type="checkbox" id="ed-snap" checked>Snap</label>
+          <span style="flex:1"></span>
+          <span class="edinfo" id="ed-info"></span>
+          <span class="sep"></span>
+          <button class="eb" id="ed-reset" title="Remove all edits on this glyph">Reset glyph</button>
+          <button class="eb" id="ed-full" title="Full screen ( F )">Full screen</button>
+        </div>
+        <div class="editor" id="editor"></div>
+        <div class="edhelp"><b>Select</b> click · Shift-click adds · drag empty space selects an area · Tab next point &nbsp;|&nbsp; <b>Move</b> drag or arrow keys (Shift = 10) · Shift while dragging = straight · Alt = move a point without its handles / break a smooth curve · Ctrl = no snapping &nbsp;|&nbsp; <b>Points</b> double-click the outline to add · Alt-double-click a straight edge to make it a curve · Delete removes &nbsp;|&nbsp; <b>Spacing</b> drag the left or right side line &nbsp;|&nbsp; <b>View</b> pinch or Cmd-scroll to zoom · Space-drag to pan · F full screen · [ ] previous / next glyph</div>
+      </div>
+      <div style="height:40px"></div>
+      <div class="cmp-head"><h2>Glyphs</h2></div>
+      <p class="hint" style="margin-bottom:12px">Every glyph, one per row. Pick any font and weight for each of the three columns. All columns are scaled to the first column's cap height and share a baseline. "Overlay" draws column 1 filled with column 2 outlined on top.</p>
+      <div class="glist" id="grid"></div>
     </section>
   </main>
 </div>
 
 <script>
-const DEFAULTS = { family: 'Tuned Grotesk', width: 100, tracking: 0, xheight: 100, alternates: [] };
+const DEFAULTS = { family: 'SK Sans', width: 100, tracking: 0, xheight: 100, alternates: [],
+  width_lc: 100, width_uc: 100, ascender: 100, descender: 100, weight_map: null, xheight_masters: null, tracking_masters: null,
+  overshoot_lc: 100, overshoot_uc: 100, cap_weight: 0, round_lc: 100, round_uc: 100, round_space_lc: 0, extra_masters: null,
+  width_lc_masters: null, width_uc_masters: null, width_fig_masters: null, space_masters: null, cap_weight_masters: null,
+  round_lc_masters: null, round_uc_masters: null, round_space_lc_masters: null, cap_height: null, space: 100, width_fig: null,
+  stem_x: 0, stem_y: 0, width_n: 100, stem_x_masters: null, stem_y_masters: null, width_n_masters: null, square_dots: false, glyph_edits: null, preset_rev: null };
+const SLIDERS = ['width', 'tracking', 'xheight', 'width_lc', 'width_uc', 'ascender', 'descender', 'overshoot_lc', 'overshoot_uc', 'cap_weight', 'round_lc', 'round_uc', 'round_space_lc', 'stem_x', 'stem_y', 'width_n'];
+// sliders whose value can also be set per weight by the preset ("*_masters")
+const PER_WEIGHT = { tracking: 'tracking_masters', xheight: 'xheight_masters', width_lc: 'width_lc_masters', width_uc: 'width_uc_masters',
+  cap_weight: 'cap_weight_masters', round_lc: 'round_lc_masters', round_uc: 'round_uc_masters', round_space_lc: 'round_space_lc_masters',
+  stem_x: 'stem_x_masters', stem_y: 'stem_y_masters', width_n: 'width_n_masters' };
 const ALTS = [ ['ss01', 'Ra'], ['ss02', '0'], ['ss03', 'R'], ['ss04', 'gt'], ['ss05', 'o'], ['ss06', 'Oo'], ['ss07', 'o'] ];
 const WEIGHTS = [300, 400, 500, 600, 700, 800, 900];
-const HERO = ['Product designer', ' with five years of experience across ', 'health tech, retail and adtech.'];
+const HERO = ['Simon Knudsen', ' is a product designer with five years at ', 'fast-paced SaaS startups.'];
 const BODY = 'I take products from user research through UI, prototyping and testing to shipped front-end code, and build the design systems that keep them consistent.';
-const GLYPHS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789æøåÆØÅ&?!@';
+// Every letter, figure and the common punctuation/symbols, for the glyph list.
+const GLYPHS = [...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789æøåÆØÅéüß.,:;!?\'"‘’“”-–—()[]{}/\\&@#%*+=<>€$£→·•'];
 
 const $ = (id) => document.getElementById(id);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
-let settings = { ...DEFAULTS, ...store.get('fontlab.settings', {}) };
-let weight = store.get('fontlab.weight', 500);
+// v2: the lab now starts on SK Sans (the Neue Montreal match preset) instead
+// of plain BDO; Reset still goes back to the untouched BDO original.
+let settings = { ...DEFAULTS, ...store.get('fontlab.settings.v2', {}) };
+const FRESH = !store.get('fontlab.settings.v2', null);
+let weight = store.get('fontlab.weight.v2', 400);  // start on Regular vs Regular
 let py = null, oursBytes = null, oursFamily = null, oursSeq = 0, refs = [], activeRef = store.get('fontlab.activeRef', null);
 
 // ---------------------------------------------------------------- engine
@@ -185,7 +279,7 @@ async function boot() {
     py = await loadPyodide();
     await py.loadPackage(['fonttools']);
     await py.loadPackage(['brotli']).catch(() => {});
-    const files = ['fontlab.py', 'base/rule.json', ...WEIGHTS.map((w) => `base/wght-${w}.ttf`)];
+    const files = ['fontlab.py', 'base/rule.json', 'BDOGrotesk-VF-balanced.ttf', ...[...WEIGHTS, 355, 469, 638, 765, 890].map((w) => `base/wght-${w}.ttf`)];
     py.FS.mkdirTree('/lab/base');
     await Promise.all(files.map(async (f) => {
       const buf = new Uint8Array(await (await fetch(f)).arrayBuffer());
@@ -245,13 +339,23 @@ async function addRef(name, buf, persist = true) {
   if (!activeRef || !refs.some((r) => r.id === activeRef)) activeRef = id;
   renderRefs(); renderAll();
 }
+// Neue Montreal ships static weights; pick the one nearest the preview
+// weight (it has no Medium/Bold/Black, so 500/700/900 use a neighbour).
+const NM_FOR = { 300: 'Light', 400: 'Regular', 600: 'Semibold', 800: 'Extrabold' };
+function matchRef() {
+  const want = NM_FOR[weight];
+  $('w-note').textContent = want ? `Compared with Neue Montreal ${want}, the same weight.` : 'Neue Montreal has no file at this weight, so there is no like-for-like comparison. Use 300, 400, 600 or 800.';
+  if (!want) return;
+  const r = refs.find((x) => new RegExp(`NeueMontreal-${want}\\.`, 'i').test(x.name));
+  if (r && r.id !== activeRef) { activeRef = r.id; store.set('fontlab.activeRef', activeRef); renderRefs(); }
+}
 async function loadRefs() {
   for (const r of await dbAll()) await addRef(r.name, r.buf, false);
   try { // optional: fonts placed in public/font-lab/reference/ (git-ignored)
     const list = await (await fetch('reference/manifest.json')).json();
     for (const f of list) await addRef(f, await (await fetch('reference/' + f)).arrayBuffer(), false);
   } catch {}
-  renderRefs(); renderAll();
+  matchRef(); renderRefs(); renderAll();
 }
 function renderRefs() {
   $('refs').innerHTML = '';
@@ -311,7 +415,7 @@ function renderAll() {
   const mr = r ? measure('ref-' + r.id, new Uint8Array(r.buf), `'${r.fam}'`) : null;
   const mb = measure('bdo-' + weight, py.FS.readFile(`/lab/base/wght-${weight}.ttf`), 'BDO');
   const scale = refScale($('ov-match').value, mo, mr);
-  renderOverlay(r, scale, mo); renderCols(r); renderMetrics(mb, mo, mr); renderGrid(r, scale);
+  renderOverlay(r, scale, mo); renderCols(r); renderMetrics(mb, mo, mr); renderGrid(r); renderEditor();
 }
 const SVGNS = 'http://www.w3.org/2000/svg';
 function svgText(fam, text, size, x, y, mode) {
@@ -336,53 +440,555 @@ function renderOverlay(r, scale, mo) {
   st.innerHTML = ''; st.appendChild(svg);
 }
 function renderCols(r) {
-  const cols = [['BDO Grotesk (original)', 'BDO'], [settings.family + ' (ours)', `'${oursFamily}'`], [r ? r.name + ' (reference)' : 'Reference', r ? `'${r.fam}'` : null]];
-  $('cols').innerHTML = '';
-  for (const [tag, fam] of cols) {
+  const fonts = [[settings.family + ' (ours)', `'${oursFamily}'`], [r ? r.name.replace(/\.(otf|ttf|woff2?)$/i, '') + ' (reference)' : 'Neue Montreal', r ? `'${r.fam}'` : null]];
+  if ($('show-sf-cols').checked && sfBytes) fonts.push(['SF Pro Display (display) · SF Pro Text (body)', 'SFLab', true]);
+  if ($('show-bdo-cols').checked) fonts.push(['BDO Grotesk (original)', 'BDO']);
+  if ($('show-it-cols').checked && interTightBytes) fonts.push(['Inter Tight', 'InterTightLab']);
+  const sfStyle = (isSF, opsz) => isSF ? `;font-optical-sizing:none;font-variation-settings:'opsz' ${opsz}` : '';
+  // Display: stacked full-width rows, so line lengths compare directly.
+  $('disp').innerHTML = '';
+  for (const [tag, fam, isSF] of fonts) {
+    const row = document.createElement('div'); row.className = 'row';
+    const t = document.createElement('div'); t.className = 'tag'; t.textContent = tag; row.appendChild(t);
+    if (!fam) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Add a Neue Montreal file on the left to compare.'; row.appendChild(e); }
+    else {
+      const d = document.createElement('div'); d.className = 'd'; d.style.cssText = `font-family:${fam};font-weight:${weight}` + sfStyle(isSF, 28);
+      d.innerHTML = '<span></span><span class="dim"></span><span></span>';
+      d.querySelectorAll('span').forEach((x, i) => x.textContent = HERO[i]);
+      row.appendChild(d);
+    }
+    $('disp').appendChild(row);
+  }
+  // Body: side by side columns.
+  $('cols').innerHTML = ''; $('cols').style.setProperty('--n', fonts.length);
+  for (const [tag, fam, isSF] of fonts) {
     const c = document.createElement('div'); c.className = 'col';
     const t = document.createElement('div'); t.className = 'tag'; t.textContent = tag; c.appendChild(t);
-    if (!fam) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Add a reference font on the left to compare.'; c.appendChild(e); $('cols').appendChild(c); continue; }
-    const box = document.createElement('div'); box.style.cssText = `font-family:${fam};font-weight:${weight};display:flex;flex-direction:column;gap:16px`;
-    box.innerHTML = `<div class="h"><span></span><span class="dim"></span><span></span></div><div class="p"></div><div class="s">Projects · Archive · About · Contact</div><div class="ui"><span>View projects</span><span>Contact</span></div>`;
-    box.querySelectorAll('.h span').forEach((s, i) => s.textContent = HERO[i]);
-    box.querySelector('.p').textContent = BODY;
+    if (!fam) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Add a Neue Montreal file on the left to compare.'; c.appendChild(e); $('cols').appendChild(c); continue; }
+    const box = document.createElement('div'); box.style.cssText = `font-family:${fam};font-weight:${weight};display:flex;flex-direction:column;gap:16px` + sfStyle(isSF, 17);
+    box.innerHTML = `<div class="p" style="color:var(--text)"></div><div class="p"></div><div class="s">Projects · Archive · About · Contact</div><div class="ui"><span>View projects</span><span>Contact</span></div>`;
+    const ps = box.querySelectorAll('.p');
+    ps[0].textContent = HERO.join('');
+    ps[1].textContent = BODY; ps[1].style.fontSize = '14px';
     c.appendChild(box); $('cols').appendChild(c);
   }
 }
 function renderMetrics(mb, mo, mr) {
   const fmt = (v) => v == null ? '–' : (Math.round(v * 10) / 10).toString();
   let h = `<table><thead><tr><th></th><th>BDO original</th><th>Ours</th><th>Reference</th><th>Ours vs reference</th></tr></thead><tbody>`;
+  const CAP = 'Cap height (H)';
   for (const k of Object.keys(mo)) {
-    const d = mr ? (mo[k] - mr[k]) / mr[k] * 100 : null;
+    // Compare proportions, not raw units: each value relative to its own cap
+    // height, so BDO's 2% taller caps don't make every row look 2% off.
+    // Cap height itself and the ink % are compared as they are.
+    const rel = k !== CAP && !k.startsWith('Ink') && !k.startsWith('Contrast');
+    const d = mr ? (rel ? ((mo[k] / mo[CAP]) / (mr[k] / mr[CAP]) - 1) * 100 : (mo[k] - mr[k]) / mr[k] * 100) : null;
     h += `<tr><td>${k}</td><td>${fmt(mb[k])}</td><td>${fmt(mo[k])}</td><td>${fmt(mr?.[k])}</td><td class="d ${d != null && Math.abs(d) <= 2 ? 'close' : ''}">${d == null ? '–' : (d > 0 ? '+' : '') + d.toFixed(1) + '%'}</td></tr>`;
   }
   $('metrics').innerHTML = h + '</tbody></table>';
 }
-function renderGrid(r, scale) {
-  $('grid').innerHTML = '';
+// ---------------------------------------------------------------- glyph editor
+// A small outline editor: select / multi-select, drag with snapping and
+// alignment guides, smooth-curve handling, add / delete points, side
+// bearings, zoom + pan, undo / redo, numeric fields. Edits are stored as an
+// ordered list of ops per glyph (see fontlab._apply_edits) and applied to
+// every weight on build.
+const ED = { char: store.get('fontlab.edChar', '1'), name: null, pts: [], adv: 0, composite: false, missing: false, m: {},
+  view: null, sel: new Set(), drag: null, guides: [], hover: null, undo: [], redo: [], pendingSel: null, nudge: null,
+  space: false, full: false, size: [0, 0], svg: null, layer: null, raf: 0 };
+function outlineOf(bytes, ch) {
+  py.globals.set('B', bytes); py.globals.set('C', ch);
+  const r = py.runPython('fontlab.glyph_outline(B.to_py() if hasattr(B, "to_py") else B, C)');
+  if (!r) return null;
+  const o = r.toJs({ dict_converter: Object.fromEntries }); r.destroy?.(); return o;
+}
+function quadPath(contours) { // TrueType outline -> SVG path (implied on-curve points)
+  let d = '';
+  for (const c of contours) {
+    if (!c.length) continue;
+    const pts = c.map(([x, y, on]) => ({ x, y, on }));
+    let s0 = pts.findIndex((p) => p.on);
+    if (s0 < 0) { const a = pts[0], b = pts[pts.length - 1]; pts.unshift({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, on: true }); s0 = 0; }
+    const seq = pts.slice(s0).concat(pts.slice(0, s0)); seq.push(seq[0]);
+    d += `M${seq[0].x} ${seq[0].y}`;
+    for (let i = 1; i < seq.length; i++) {
+      const p = seq[i];
+      if (p.on) { d += `L${p.x} ${p.y}`; continue; }
+      const n = seq[i + 1] || seq[0];
+      const end = n.on ? n : { x: (p.x + n.x) / 2, y: (p.y + n.y) / 2 };
+      d += `Q${p.x} ${p.y} ${end.x} ${end.y}`; if (n.on) i++;
+    }
+    d += 'Z';
+  }
+  return d;
+}
+const edRange = (i) => { const c = ED.pts[i].c; let a = i, b = i; while (a > 0 && ED.pts[a - 1].c === c) a--; while (b < ED.pts.length - 1 && ED.pts[b + 1].c === c) b++; return [a, b]; };
+const edPrev = (i) => { const [a, b] = edRange(i); return i === a ? b : i - 1; };
+const edNext = (i) => { const [a, b] = edRange(i); return i === b ? a : i + 1; };
+function edCollinear(a, p, b) { // a - p - b in one straight line, on opposite sides of p
+  const ux = a.x - p.x, uy = a.y - p.y, vx = b.x - p.x, vy = b.y - p.y, lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
+  if (!lu || !lv) return false;
+  return Math.abs(ux * vy - uy * vx) / (lu * lv) < 0.06 && ux * vx + uy * vy < 0;
+}
+const edSmooth = (i) => { const p = ED.pts[i]; if (!p.on) return false; const a = ED.pts[edPrev(i)], b = ED.pts[edNext(i)]; return (!a.on || !b.on) && edCollinear(a, p, b); };
+const toScr = (x, y) => [ED.view.tx + x * ED.view.s, ED.view.ty - y * ED.view.s];
+const toFont = (X, Y) => [(X - ED.view.tx) / ED.view.s, (ED.view.ty - Y) / ED.view.s];
+const edPos = (e) => { const r = ED.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function edLines() { // metric lines, same heights merged into one label
+  const m = ED.m, raw = [['Baseline', 0], ['x-height', m['Lowercase height (x)']], ['Cap height', m['Cap height (H)']], ['Ascender', m['Ascender (d)']], ['Descender', m['Descender (p)'] != null ? -m['Descender (p)'] : null]];
+  const out = [];
+  for (const [l, y] of raw) { if (y == null) continue; const yy = Math.round(y), ex = out.find((o) => o[1] === yy); if (ex) ex[0] += ' / ' + l; else out.push([l, yy]); }
+  return out;
+}
+function edFit() {
+  const [w, h] = ED.size, m = ED.m;
+  const top = Math.max(m['Ascender (d)'] || 750, m['Cap height (H)'] || 715) + 70, bot = -(m['Descender (p)'] || 180) - 70, x0 = -140, x1 = ED.adv + 140;
+  const s = Math.min(w / (x1 - x0), h / (top - bot));
+  ED.view = { s, tx: (w - (x1 + x0) * s) / 2, ty: (h + (top + bot) * s) / 2 };
+}
+function edZoom(k, X, Y) {
+  const v = ED.view; if (!v) return;
+  if (X == null) { X = ED.size[0] / 2; Y = ED.size[1] / 2; }
+  const s = Math.min(60, Math.max(0.05, v.s * k)); k = s / v.s;
+  v.tx = X - (X - v.tx) * k; v.ty = Y - (Y - v.ty) * k; v.s = s; edDraw();
+}
+function edLoad(force) {
+  if (!py || !oursBytes || !ED.svg) return;
+  if (!force && (ED.drag || ED.nudge || pending)) return; // the local outline is ahead of the built font
+  const o = outlineOf(oursBytes, ED.char), prevName = ED.name;
+  ED.missing = !o; ED.composite = !!(o && o.composite); ED.name = o ? o.name : null; ED.adv = o ? o.advance : 0;
+  ED.pts = [];
+  if (o) o.contours.forEach((c, ci) => c.forEach((p) => ED.pts.push({ x: p[0], y: p[1], on: !!p[2], c: ci })));
+  ED.m = fileMetrics('ours-' + oursSeq, oursBytes) || {};
+  if (ED.name !== prevName) { ED.sel.clear(); ED.view = null; ED.pendingSel = null; }
+  if (ED.pendingSel) { ED.sel = new Set(ED.pendingSel.filter((i) => i < ED.pts.length)); ED.pendingSel = null; }
+  else ED.sel = new Set([...ED.sel].filter((i) => i < ED.pts.length));
+  edDraw();
+}
+function renderEditor() { edLoad(); }
+function edSegments() {
+  const out = []; let i = 0;
+  while (i < ED.pts.length) {
+    const [a, b] = edRange(i);
+    for (let j = a; j <= b; j++) {
+      const p = ED.pts[j], nx = ED.pts[j === b ? a : j + 1], pv = ED.pts[j === a ? b : j - 1];
+      if (p.on && nx.on) out.push({ line: true, i: j, p0: p, p1: nx });
+      else if (!p.on) out.push({ i: j, c: p, prevOff: !pv.on,
+        p0: pv.on ? pv : { x: (pv.x + p.x) / 2, y: (pv.y + p.y) / 2 }, p2: nx.on ? nx : { x: (nx.x + p.x) / 2, y: (nx.y + p.y) / 2 } });
+    }
+    i = b + 1;
+  }
+  return out;
+}
+function edNearestSeg(fx, fy) {
+  let best = null;
+  for (const s of edSegments()) for (let k = 1; k < 40; k++) {
+    const t = k / 40, u = 1 - t;
+    const x = s.line ? s.p0.x + (s.p1.x - s.p0.x) * t : u * u * s.p0.x + 2 * u * t * s.c.x + t * t * s.p2.x;
+    const y = s.line ? s.p0.y + (s.p1.y - s.p0.y) * t : u * u * s.p0.y + 2 * u * t * s.c.y + t * t * s.p2.y;
+    const d = Math.hypot(x - fx, y - fy);
+    if (!best || d < best.d) best = { d, s, t, x, y };
+  }
+  return best;
+}
+function edHit(X, Y) {
+  let best = -1, bd = 7.5;
+  ED.pts.forEach((p, i) => { const [a, b] = toScr(p.x, p.y), d = Math.hypot(a - X, b - Y) - (ED.sel.has(i) ? 0.5 : 0); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+function edDrawSoon() { if (!ED.raf) ED.raf = requestAnimationFrame(() => { ED.raf = 0; edDraw(); }); }
+function edDraw() {
+  if (!ED.svg) return;
+  const r = $('editor').getBoundingClientRect(); if (!r.width) return;
+  ED.size = [r.width, r.height];
+  $('ed-msg').textContent = ED.missing ? 'This character is not in the font.' : ED.composite ? `"${ED.char}" is built from other glyphs (a letter plus an accent). Edit those parts instead, for example the base letter.` : '';
+  const L = ED.layer; L.innerHTML = '';
+  edInfo(); edButtons();
+  if (ED.missing || ED.composite || !ED.name) return;
+  if (!ED.view) edFit();
+  const { s, tx, ty } = ED.view, [w, h] = ED.size;
+  const E = (tag, at, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); (parent || L).appendChild(e); return e; };
+  const label = (x, y, txt, fill, anchor) => { const t = E('text', { x, y, fill: fill || 'var(--text-3)', 'font-size': 11, 'font-family': 'BDO', 'text-anchor': anchor || 'start' }); t.textContent = txt; return t; };
+  for (const [lab, y] of edLines()) { const Y = ty - y * s; E('line', { x1: 0, x2: w, y1: Y, y2: Y, stroke: 'var(--text-3)', 'stroke-width': 1, 'stroke-dasharray': '4 6', opacity: 0.6 }); label(8, Y - 5, `${lab} ${y}`); }
+  const xs = ED.pts.map((p) => p.x), lsb = xs.length ? Math.min(...xs) : 0, rsb = xs.length ? ED.adv - Math.max(...xs) : 0;
+  for (const [x, txt] of [[0, `Left side ${Math.round(lsb)}`], [ED.adv, `Right side ${Math.round(rsb)} · width ${Math.round(ED.adv)}`]]) {
+    const X = tx + x * s; E('line', { x1: X, x2: X, y1: 0, y2: h, stroke: 'var(--text-3)', 'stroke-width': 1, opacity: 0.7 }); label(X + 6, h - 10, txt);
+  }
+  const rf = ref();
+  if ($('ed-ref').checked && rf) { // reference: a faint guide behind, same cap height, centred on our width
+    const capO = ED.m['Cap height (H)'] || 715, capR = (fileMetrics('ref-' + rf.id, new Uint8Array(rf.buf)) || {})['Cap height (H)'] || 715;
+    const g = E('g', { transform: `translate(${tx},${ty}) scale(${s})` });
+    const t = E('text', { x: ED.adv / 2, y: 0, 'text-anchor': 'middle', 'font-family': `'${rf.fam}'`, 'font-size': 1000 * capO / capR, fill: 'var(--ref)', opacity: 0.3 }, g); t.textContent = ED.char;
+  }
+  const g2 = E('g', { transform: `translate(${tx},${ty}) scale(${s},${-s})` });
+  E('path', { d: edContourPath(), fill: $('ed-fill').checked ? 'var(--ours)' : 'none', 'fill-opacity': 0.8, stroke: 'var(--ours)', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, g2);
+  const GUIDE = '#ff4fd8';
+  for (const gd of ED.guides) { // alignment guides while dragging
+    if (gd.x != null) { const X = tx + gd.x * s; E('line', { x1: X, x2: X, y1: 0, y2: h, stroke: GUIDE, 'stroke-width': 1 }); }
+    else { const Y = ty - gd.y * s; E('line', { x1: 0, x2: w, y1: Y, y2: Y, stroke: GUIDE, 'stroke-width': 1 }); }
+    ED.pts.forEach((p, j) => { if (ED.drag?.moved?.has(j)) return; if ((gd.x != null && p.x === gd.x) || (gd.y != null && p.y === gd.y)) { const [X, Y] = toScr(p.x, p.y); E('circle', { cx: X, cy: Y, r: 9, fill: 'none', stroke: GUIDE, 'stroke-width': 1.5 }); } });
+  }
+  ED.pts.forEach((p, i) => { // handle lines
+    if (p.on) return;
+    const [X, Y] = toScr(p.x, p.y);
+    for (const k of [edPrev(i), edNext(i)]) {
+      const q = ED.pts[k], [QX, QY] = toScr(q.x, q.y);
+      if (q.on) E('line', { x1: X, y1: Y, x2: QX, y2: QY, stroke: 'var(--ref)', 'stroke-width': 1, opacity: 0.7 });
+      else if (k === edNext(i)) { E('line', { x1: X, y1: Y, x2: QX, y2: QY, stroke: 'var(--ref)', 'stroke-width': 1, opacity: 0.35 }); E('circle', { cx: (X + QX) / 2, cy: (Y + QY) / 2, r: 2, fill: 'var(--ref)', opacity: 0.6 }); }
+    }
+  });
+  ED.pts.forEach((p, i) => {
+    const [X, Y] = toScr(p.x, p.y), on = ED.sel.has(i), fill = on ? '#fff' : p.on ? 'var(--ref)' : 'var(--panel)';
+    if (!p.on) E('circle', { cx: X, cy: Y, r: on ? 5 : 4, fill, stroke: 'var(--ref)', 'stroke-width': 1.5 });
+    else if (edSmooth(i)) E('circle', { cx: X, cy: Y, r: on ? 6.5 : 5.5, fill, stroke: 'var(--ref)', 'stroke-width': 1.5 });
+    else { const k = on ? 6 : 5; E('rect', { x: X - k, y: Y - k, width: 2 * k, height: 2 * k, fill, stroke: 'var(--ref)', 'stroke-width': 1.5 }); }
+  });
+  if (ED.sel.size && ED.sel.size <= 8) for (const i of ED.sel) { const p = ED.pts[i], [X, Y] = toScr(p.x, p.y); label(X + 11, Y - 9, `${p.x}, ${p.y}`, 'var(--text)'); }
+  if (ED.hover) { const [X, Y] = toScr(ED.hover.x, ED.hover.y); E('circle', { cx: X, cy: Y, r: 5, fill: 'none', stroke: '#fff', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }); }
+  const d = ED.drag;
+  if (d && d.type === 'marquee') E('rect', { x: Math.min(d.X0, d.X1), y: Math.min(d.Y0, d.Y1), width: Math.abs(d.X1 - d.X0), height: Math.abs(d.Y1 - d.Y0), fill: 'rgba(255,255,255,0.06)', stroke: '#fff', 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+}
+function edContourPath() {
+  const cs = []; let i = 0;
+  while (i < ED.pts.length) { const [a, b] = edRange(i); cs.push(ED.pts.slice(a, b + 1).map((p) => [p.x, p.y, p.on])); i = b + 1; }
+  return quadPath(cs);
+}
+function edInfo() {
+  const box = $('ed-info'); if (box.contains(document.activeElement)) return;
+  if (!ED.name || ED.composite || ED.missing) { box.innerHTML = ''; return; }
+  const xs = ED.pts.map((p) => p.x), lsb = xs.length ? Math.min(...xs) : 0, rsb = xs.length ? ED.adv - Math.max(...xs) : 0;
+  const inp = (k, v) => `<input data-k="${k}" type="number" value="${Math.round(v)}">`;
+  let h = '';
+  const sel = [...ED.sel];
+  if (sel.length === 1) { const p = ED.pts[sel[0]]; h += `<span>${!p.on ? 'Handle' : edSmooth(sel[0]) ? 'Smooth point' : 'Corner point'}</span><span>X ${inp('x', p.x)}</span><span>Y ${inp('y', p.y)}</span>`; }
+  else if (sel.length === 2) { const a = ED.pts[sel[0]], b = ED.pts[sel[1]]; h += `<span>Δx <b>${Math.abs(a.x - b.x)}</b></span><span>Δy <b>${Math.abs(a.y - b.y)}</b></span><span>Distance <b>${Math.hypot(a.x - b.x, a.y - b.y).toFixed(1)}</b></span>`; }
+  else if (sel.length > 2) h += `<span><b>${sel.length}</b> points</span>`;
+  h += `<span>Left ${inp('lsb', lsb)}</span><span>Right ${inp('rsb', rsb)}</span>`;
+  box.innerHTML = h;
+  box.querySelectorAll('input').forEach((el) => { el.onchange = () => {
+    const v = Math.round(+el.value); if (!Number.isFinite(v)) return;
+    const k = el.dataset.k; edFlushNudge();
+    if (k === 'x' || k === 'y') { const i = [...ED.sel][0], p = ED.pts[i], dx = k === 'x' ? v - p.x : 0, dy = k === 'y' ? v - p.y : 0; p.x += dx; p.y += dy; edCommit([['m', i, dx, dy]]); }
+    else if (k === 'lsb') { const d = v - Math.round(lsb); ED.pts.forEach((p) => { p.x += d; }); ED.adv += d; edCommit([['sh', d], ['adv', d]]); }
+    else if (k === 'rsb') { const d = v - Math.round(rsb); ED.adv += d; edCommit([['adv', d]]); }
+    el.blur(); edDraw();
+  }; });
+}
+function edButtons() { $('ed-undo').disabled = !ED.undo.length; $('ed-redo').disabled = !ED.redo.length; }
+function edCommit(ops, selAfter) {
+  ops = ops.filter((o) => o[0] !== 'm' || o[2] || o[3]).filter((o) => !(o[0] === 'adv' || o[0] === 'sh') || o[1]);
+  if (!ops.length || !ED.name) return;
+  ED.undo.push(JSON.stringify(settings.glyph_edits || null)); if (ED.undo.length > 300) ED.undo.shift(); ED.redo = [];
+  const all = { ...(settings.glyph_edits || {}) };
+  const list = (all[ED.name] || []).map((o) => typeof o[0] === 'string' ? [...o] : ['m', ...o]);
+  for (const op of ops) {
+    if (op[0] === 'm') { // fold into an earlier move of the same point, if nothing structural came after it
+      let k = list.length - 1, hit = null;
+      while (k >= 0 && list[k][0] === 'm') { if (list[k][1] === op[1]) { hit = list[k]; break; } k--; }
+      if (hit) { hit[2] += op[2]; hit[3] += op[3]; continue; }
+    }
+    list.push(op);
+  }
+  all[ED.name] = list;
+  if (selAfter) ED.pendingSel = selAfter;
+  change({ glyph_edits: all });
+}
+function edRestore(from, to) {
+  edFlushNudge(); if (!from.length) return;
+  to.push(JSON.stringify(settings.glyph_edits || null));
+  ED.sel.clear(); change({ glyph_edits: JSON.parse(from.pop()) }); edButtons();
+}
+const edUndo = () => edRestore(ED.undo, ED.redo), edRedo = () => edRestore(ED.redo, ED.undo);
+function edWithHandles(ids, alt) { // on-curve points carry their curve handles along (Alt: move the point alone)
+  const out = new Set(ids);
+  if (!alt) for (const j of ids) if (ED.pts[j].on) for (const k of [edPrev(j), edNext(j)]) if (!ED.pts[k].on) out.add(k);
+  return out;
+}
+function edStartMove(i, X, Y, alt) {
+  const moved = new Map(), add = (j) => { if (!moved.has(j)) moved.set(j, { x: ED.pts[j].x, y: ED.pts[j].y }); };
+  for (const j of edWithHandles(ED.sel, alt)) add(j);
+  const cons = []; // dragging one handle: keep the curve smooth through its on-curve neighbours
+  if (!alt && ED.sel.size === 1 && !ED.pts[i].on) for (const a of new Set([edPrev(i), edNext(i)])) {
+    const A = ED.pts[a]; if (!A.on) continue;
+    const o = edPrev(a) === i ? edNext(a) : edPrev(a); if (o === i) continue;
+    const O = ED.pts[o]; if (!edCollinear(ED.pts[i], A, O)) continue;
+    if (O.on) cons.push({ type: 'line', a, o }); else { add(o); cons.push({ type: 'mirror', a, o, len: Math.hypot(O.x - A.x, O.y - A.y) }); }
+  }
+  const [fx, fy] = toFont(X, Y);
+  return { type: 'move', i, X0: X, Y0: Y, fx, fy, moved, cons, did: false };
+}
+function edDragMove(e, X, Y) {
+  const d = ED.drag, s = ED.view.s;
+  if (d.type === 'pan') { ED.view.tx = d.tx + X - d.X; ED.view.ty = d.ty + Y - d.Y; return edDraw(); }
+  if (d.type === 'marquee') {
+    d.X1 = X; d.Y1 = Y; const sel = new Set(d.add ? d.base : []);
+    const x0 = Math.min(d.X0, X), x1 = Math.max(d.X0, X), y0 = Math.min(d.Y0, Y), y1 = Math.max(d.Y0, Y);
+    ED.pts.forEach((p, j) => { const [a, b] = toScr(p.x, p.y); if (a >= x0 && a <= x1 && b >= y0 && b <= y1) sel.add(j); });
+    ED.sel = sel; return edDraw();
+  }
+  if (d.type === 'rsb') { ED.adv = Math.round(d.adv + (X - d.X) / s); return edDraw(); }
+  if (d.type === 'lsb') { d.d = Math.round((X - d.X) / s); ED.pts.forEach((p, j) => { p.x = d.orig[j] - d.d; }); ED.adv = d.adv - d.d; return edDraw(); }
+  if (!d.did && Math.hypot(X - d.X0, Y - d.Y0) < 3) return;
+  d.did = true;
+  const [fx, fy] = toFont(X, Y); let dx = fx - d.fx, dy = fy - d.fy;
+  if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; } // Shift: straight horizontal / vertical
+  const o = d.moved.get(d.i); let px = o.x + dx, py = o.y + dy; ED.guides = [];
+  const lines = d.cons.filter((c) => c.type === 'line');
+  if (lines.length === 1) { // a handle leaving a straight line stays on that line's direction
+    const A = ED.pts[lines[0].a], O = ED.pts[lines[0].o], ux = A.x - O.x, uy = A.y - O.y, l2 = ux * ux + uy * uy;
+    const t = Math.max(0.02, ((px - A.x) * ux + (py - A.y) * uy) / l2); px = A.x + ux * t; py = A.y + uy * t;
+  } else if ($('ed-snap').checked && !e.ctrlKey) { // snap to other points, the metric lines and the side lines
+    const thr = 7 / s, xs = [0, ED.adv], ys = edLines().map((l) => l[1]);
+    ED.pts.forEach((p, j) => { if (!d.moved.has(j)) { xs.push(p.x); ys.push(p.y); } });
+    const near = (list, v) => { let b = null; for (const c of list) if (Math.abs(c - v) < thr && (b === null || Math.abs(c - v) < Math.abs(b - v))) b = c; return b; };
+    const bx = e.shiftKey && dx === 0 ? null : near(xs, px), by = e.shiftKey && dy === 0 ? null : near(ys, py);
+    if (bx !== null) { px = bx; ED.guides.push({ x: bx }); }
+    if (by !== null) { py = by; ED.guides.push({ y: by }); }
+  }
+  dx = Math.round(px - o.x); dy = Math.round(py - o.y);
+  for (const [j, q] of d.moved) { ED.pts[j].x = q.x + dx; ED.pts[j].y = q.y + dy; }
+  for (const c of d.cons) if (c.type === 'mirror') { // the opposite handle turns to stay in line, keeping its length
+    const A = ED.pts[c.a], H = ED.pts[d.i], ux = A.x - H.x, uy = A.y - H.y, l = Math.hypot(ux, uy) || 1;
+    ED.pts[c.o].x = Math.round(A.x + ux / l * c.len); ED.pts[c.o].y = Math.round(A.y + uy / l * c.len);
+  }
+  edDraw();
+}
+function edDragEnd(e) {
+  const d = ED.drag; ED.drag = null; ED.guides = [];
+  if (!d) return;
+  if (d.type === 'move') {
+    if (!d.did) { if (!e.shiftKey) ED.sel = new Set([d.i]); }
+    else edCommit([...d.moved].map(([j, q]) => ['m', j, ED.pts[j].x - q.x, ED.pts[j].y - q.y]));
+  } else if (d.type === 'rsb') edCommit([['adv', ED.adv - d.adv]]);
+  else if (d.type === 'lsb') edCommit([['sh', -d.d], ['adv', -d.d]]);
+  else if (d.type === 'marquee' && Math.hypot(d.X1 - d.X0, d.Y1 - d.Y0) < 3 && !d.add) ED.sel.clear();
+  edDraw();
+}
+function edNudge(dx, dy, alt) {
+  if (!ED.sel.size) return;
+  if (!ED.nudge) ED.nudge = { moved: new Map(), t: 0 };
+  for (const j of edWithHandles(ED.sel, alt)) { if (!ED.nudge.moved.has(j)) ED.nudge.moved.set(j, { x: ED.pts[j].x, y: ED.pts[j].y }); ED.pts[j].x += dx; ED.pts[j].y += dy; }
+  clearTimeout(ED.nudge.t); ED.nudge.t = setTimeout(edFlushNudge, 400); edDraw();
+}
+function edFlushNudge() {
+  const n = ED.nudge; if (!n) return;
+  clearTimeout(n.t); ED.nudge = null;
+  edCommit([...n.moved].map(([j, q]) => ['m', j, ED.pts[j].x - q.x, ED.pts[j].y - q.y]));
+}
+function edDelete() {
+  edFlushNudge(); const ids = [...ED.sel].sort((a, b) => b - a); if (!ids.length) return;
+  ED.sel.clear(); edCommit(ids.map((i) => ['del', i]), []);
+}
+function edOpen(ch, scroll) {
+  if (!ch) return; edFlushNudge();
+  ED.char = ch; store.set('fontlab.edChar', ch); $('ed-char').value = ch; edLoad(true);
+  if (scroll) $('edwrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function edStep(n) { const i = GLYPHS.indexOf(ED.char); edOpen(GLYPHS[(Math.max(0, i) + n + GLYPHS.length) % GLYPHS.length]); }
+function edFull(on) { ED.full = on; $('edwrap').classList.toggle('full', on); $('ed-full').textContent = on ? 'Exit full screen' : 'Full screen'; ED.view = null; requestAnimationFrame(edDraw); }
+function edInit() {
+  const box = $('editor');
+  box.innerHTML = '<div class="note" id="ed-msg"></div>';
+  const svg = ED.svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); box.appendChild(svg);
+  ED.layer = document.createElementNS(SVGNS, 'g'); svg.appendChild(ED.layer);
+  const wrap = $('edwrap');
+  svg.onpointerdown = (e) => {
+    wrap.focus({ preventScroll: true });
+    if (ED.composite || ED.missing || !ED.view) return;
+    const [X, Y] = edPos(e); svg.setPointerCapture(e.pointerId); ED.hover = null;
+    if (ED.space || e.button === 1) { ED.drag = { type: 'pan', X, Y, tx: ED.view.tx, ty: ED.view.ty }; return; }
+    edFlushNudge();
+    const i = edHit(X, Y);
+    if (i >= 0) {
+      if (e.shiftKey) { if (ED.sel.has(i)) { ED.sel.delete(i); return edDraw(); } ED.sel.add(i); }
+      else if (!ED.sel.has(i)) ED.sel = new Set([i]);
+      ED.drag = edStartMove(i, X, Y, e.altKey); return edDraw();
+    }
+    const side = (x) => Math.abs(ED.view.tx + x * ED.view.s - X) < 5;
+    if (side(ED.adv)) { ED.drag = { type: 'rsb', X, adv: ED.adv }; return; }
+    if (side(0)) { ED.drag = { type: 'lsb', X, adv: ED.adv, orig: ED.pts.map((p) => p.x), d: 0 }; return; }
+    ED.drag = { type: 'marquee', X0: X, Y0: Y, X1: X, Y1: Y, add: e.shiftKey, base: new Set(ED.sel) };
+  };
+  svg.onpointermove = (e) => {
+    if (!ED.view) return;
+    const [X, Y] = edPos(e);
+    if (ED.drag) return edDragMove(e, X, Y);
+    const side = (x) => Math.abs(ED.view.tx + x * ED.view.s - X) < 5;
+    let hover = null, cur = 'default';
+    if (ED.space) cur = 'grab';
+    else if (edHit(X, Y) >= 0) cur = 'move';
+    else { const [fx, fy] = toFont(X, Y), n = ED.pts.length ? edNearestSeg(fx, fy) : null;
+      if (n && n.d * ED.view.s < 7) { hover = { x: n.x, y: n.y }; cur = 'copy'; } else if (side(0) || side(ED.adv)) cur = 'ew-resize'; }
+    svg.style.cursor = cur;
+    if (!!hover !== !!ED.hover || (hover && (hover.x !== ED.hover.x || hover.y !== ED.hover.y))) { ED.hover = hover; edDrawSoon(); }
+  };
+  svg.onpointerup = svg.onpointercancel = (e) => edDragEnd(e);
+  svg.onpointerleave = () => { if (ED.hover) { ED.hover = null; edDrawSoon(); } };
+  svg.ondblclick = (e) => { // add a point on the outline (Alt on a straight line: add a curve handle)
+    if (!ED.view || ED.composite) return;
+    const [X, Y] = edPos(e); if (edHit(X, Y) >= 0) return;
+    const [fx, fy] = toFont(X, Y), n = edNearestSeg(fx, fy); if (!n || n.d * ED.view.s > 8) return;
+    const t = +n.t.toFixed(3), sg = n.s;
+    if (sg.line) edCommit([[e.altKey ? 'insc' : 'ins', sg.i, t]], [sg.i + 1]);
+    else edCommit([['ins', sg.i, t]], [sg.i + (sg.prevOff ? 1 : 0) + 1]);
+  };
+  svg.addEventListener('wheel', (e) => { // pinch / Cmd-scroll zooms; plain scroll pans in full screen
+    const zoom = e.ctrlKey || e.metaKey; if ((!zoom && !ED.full) || !ED.view) return;
+    e.preventDefault(); const [X, Y] = edPos(e);
+    if (zoom) edZoom(Math.exp(-e.deltaY * 0.01), X, Y); else { ED.view.tx -= e.deltaX; ED.view.ty -= e.deltaY; edDraw(); }
+  }, { passive: false });
+  wrap.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') e.target.blur(); return; }
+    const mod = e.metaKey || e.ctrlKey, st = e.shiftKey ? 10 : 1, k = e.key;
+    const arrows = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, st], ArrowDown: [0, -st] };
+    if (arrows[k]) edNudge(arrows[k][0], arrows[k][1], e.altKey);
+    else if (k === 'Backspace' || k === 'Delete') edDelete();
+    else if (mod && k.toLowerCase() === 'z') (e.shiftKey ? edRedo : edUndo)();
+    else if (mod && k.toLowerCase() === 'a') { ED.sel = new Set(ED.pts.map((_, i) => i)); edDraw(); }
+    else if (k === 'Escape') { if (ED.sel.size) { ED.sel.clear(); edDraw(); } else if (ED.full) edFull(false); }
+    else if (k === ' ') { ED.space = true; ED.svg.style.cursor = 'grab'; }
+    else if (k === 'Tab') { const n = ED.pts.length; if (n) { const c = ED.sel.size ? [...ED.sel][0] : -1; ED.sel = new Set([(c + (e.shiftKey ? -1 : 1) + n) % n]); edDraw(); } }
+    else if (mod) return;
+    else if (k === 'f') edFull(!ED.full);
+    else if (k === '[') edStep(-1); else if (k === ']') edStep(1);
+    else if (k === '0') { ED.view = null; edDraw(); }
+    else if (k === '+' || k === '=') edZoom(1.25); else if (k === '-') edZoom(0.8);
+    else return;
+    e.preventDefault();
+  });
+  wrap.addEventListener('keyup', (e) => { if (e.key === ' ') { ED.space = false; ED.svg.style.cursor = 'default'; } });
+  new ResizeObserver(() => edDraw()).observe(box);
+  $('ed-char').value = ED.char;
+  $('ed-char').oninput = () => { const v = [...$('ed-char').value].pop(); if (v) edOpen(v); };
+  $('ed-char').onfocus = () => $('ed-char').select();
+  for (const id of ['ed-ref', 'ed-fill']) $(id).onchange = edDraw;
+  $('ed-undo').onclick = edUndo; $('ed-redo').onclick = edRedo;
+  $('ed-zin').onclick = () => edZoom(1.25); $('ed-zout').onclick = () => edZoom(0.8); $('ed-fit').onclick = () => { ED.view = null; edDraw(); };
+  $('ed-prev').onclick = () => edStep(-1); $('ed-next').onclick = () => edStep(1);
+  $('ed-full').onclick = () => edFull(!ED.full);
+  $('ed-reset').onclick = () => {
+    if (!ED.name || !(settings.glyph_edits || {})[ED.name]) return;
+    edFlushNudge(); ED.undo.push(JSON.stringify(settings.glyph_edits)); ED.redo = [];
+    const all = { ...settings.glyph_edits }; delete all[ED.name]; ED.sel.clear();
+    change({ glyph_edits: Object.keys(all).length ? all : null });
+  };
+}
+edInit();
+
+// ---------------------------------------------------------------- glyph list
+// Three columns, each with its own font + weight. Fonts: SK Sans (our build,
+// any weight), BDO original, Inter and Inter Tight (self-hosted, OFL) and Neue Montreal (the
+// reference files: one per weight), or an overlay of columns 1 + 2.
+const NM_WEIGHTS = { Hairline: 100, Light: 300, Regular: 400, 'Text-Book': 450, Semibold: 600, Extrabold: 800 };
+const FONT_KINDS = [['ours', null], ['bdo', 'BDO Grotesk (original)'], ['inter', 'Inter'], ['itight', 'Inter Tight'], ['nm', 'Neue Montreal'], ['sfd', 'SF Pro Display'], ['sft', 'SF Pro Text'], ['overlay', 'Overlay of 1 + 2']];
+// SF Pro: macOS's own variable system font (SFNS.ttf), copied into the
+// git-ignored reference/ folder. Display = optical size 28, Text = 17.
+const SF_OPSZ = { sfd: 28, sft: 17 };
+let gcols = store.get('fontlab.gcols', [{ font: 'ours', w: 400 }, { font: 'nm', w: 400 }, { font: 'inter', w: 400 }]);
+let interBytes = null, interTightBytes = null, sfBytes = null;
+fetch('reference/SFNS.ttf').then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(async (b) => {
+  sfBytes = new Uint8Array(b);
+  const f = new FontFace('SFLab', b, { weight: '1 1000' }); await f.load(); document.fonts.add(f); renderAll();
+}).catch(() => {});
+fetch('fonts/InterTight-latin-wght.woff2').then((r) => r.arrayBuffer()).then(async (b) => {
+  interTightBytes = new Uint8Array(b);
+  const f = new FontFace('InterTightLab', b, { weight: '100 900' }); await f.load(); document.fonts.add(f); renderAll();
+}).catch(() => {});
+fetch('fonts/Inter-latin-wght.woff2').then((r) => r.arrayBuffer()).then(async (b) => {
+  interBytes = new Uint8Array(b);
+  const f = new FontFace('InterLab', b, { weight: '100 900' }); await f.load(); document.fonts.add(f); renderAll();
+}).catch(() => {});
+function nmFiles() { // { weight: ref } for the Neue Montreal upright files we have
+  const out = {};
+  for (const r of refs) for (const [k, w] of Object.entries(NM_WEIGHTS)) if (new RegExp(`NeueMontreal${k === 'Text-Book' ? 'Text-Book' : '-' + k}\\.`, 'i').test(r.name)) out[w] = r;
+  return out;
+}
+function weightsFor(kind) {
+  if (kind === 'nm') return Object.keys(nmFiles()).map(Number).sort((a, b) => a - b);
+  if (kind === 'inter' || kind === 'itight' || kind === 'sfd' || kind === 'sft') return [100, 200, 300, 400, 500, 600, 700, 800, 900];
+  return WEIGHTS;
+}
+const skCache = new Map();
+function skAt(w) { // our font as a static file at weight w (cached per settings)
+  if (w === weight && oursFamily) return { fam: `'${oursFamily}'`, bytes: oursBytes, key: 'ours-' + oursSeq };
+  const k = JSON.stringify(settings) + '|' + w;
+  if (!skCache.has(k)) {
+    py.globals.set('S', py.toPy(settings)); py.globals.set('W', w);
+    const bytes = py.runPython('fontlab.build(M, S.to_py() if hasattr(S, "to_py") else S, static_weight=W)').toJs();
+    const fam = 'sk-' + skCache.size + '-' + w;
+    const face = new FontFace(fam, bytes, { weight: '1 1000' }); document.fonts.add(face); face.load().then(renderAll);
+    skCache.set(k, { fam: `'${fam}'`, bytes, key: 'sk-' + k });
+  }
+  return skCache.get(k);
+}
+function resolveCol(c) { // -> { name, fam, weight, cap }
+  const cap = (key, bytes) => (fileMetrics(key, bytes) || {})['Cap height (H)'] || 700;
+  if (c.font === 'ours') { const f = skAt(c.w); return { name: `${settings.family} ${c.w}`, fam: f.fam, weight: c.w, cap: cap(f.key, f.bytes) }; }
+  if (c.font === 'bdo') { const b = py.FS.readFile(`/lab/base/wght-${c.w}.ttf`); return { name: `BDO Grotesk ${c.w}`, fam: 'BDO', weight: c.w, cap: cap('bdo-' + c.w, b) }; }
+  if (c.font === 'inter') return interBytes ? { name: `Inter ${c.w}`, fam: 'InterLab', weight: c.w, cap: cap('inter', interBytes) } : null;
+  if (c.font === 'itight') return interTightBytes ? { name: `Inter Tight ${c.w}`, fam: 'InterTightLab', weight: c.w, cap: cap('itight', interTightBytes) } : null;
+  if (c.font === 'sfd' || c.font === 'sft') return sfBytes ? { name: `${c.font === 'sfd' ? 'SF Pro Display' : 'SF Pro Text'} ${c.w}`, fam: 'SFLab', weight: c.w, vs: `'opsz' ${SF_OPSZ[c.font]}`, cap: cap('sf', sfBytes) } : null;
+  if (c.font === 'nm') { const r = nmFiles()[c.w]; return r ? { name: r.name.replace(/\.(otf|ttf|woff2?)$/i, ''), fam: `'${r.fam}'`, weight: 400, cap: cap('ref-' + r.id, new Uint8Array(r.buf)) } : null; }
+  return null;
+}
+function renderGrid() {
+  if (!py || !oursFamily) return;
+  const g = $('grid'); g.innerHTML = '';
+  const head = document.createElement('div'); head.className = 'ghead'; head.style.setProperty('--gc', 3);
+  head.appendChild(document.createElement('span'));
+  gcols.forEach((c, i) => {
+    const box = document.createElement('div'); box.className = 'gp';
+    const fs = document.createElement('select'); fs.className = 'gf';
+    fs.innerHTML = FONT_KINDS.filter(([k]) => k !== 'overlay' || i === 2).map(([k, n]) => `<option value="${k}">${n || settings.family + ' (ours)'}</option>`).join('');
+    fs.value = c.font;
+    const ws = document.createElement('select'); ws.className = 'gw';
+    const opts = c.font === 'overlay' ? [] : weightsFor(c.font);
+    if (opts.length && !opts.includes(c.w)) c.w = opts.reduce((a, b) => Math.abs(b - c.w) < Math.abs(a - c.w) ? b : a);
+    ws.innerHTML = opts.map((w) => `<option value="${w}">${w}</option>`).join(''); ws.value = c.w; ws.hidden = !opts.length;
+    fs.onchange = () => { gcols[i] = { ...c, font: fs.value }; store.set('fontlab.gcols', gcols); renderGrid(); };
+    ws.onchange = () => { gcols[i] = { ...c, w: +ws.value }; store.set('fontlab.gcols', gcols); renderGrid(); };
+    box.append(fs, ws); head.appendChild(box);
+  });
+  g.appendChild(head);
+  const res = gcols.map((c) => c.font === 'overlay' ? 'overlay' : resolveCol(c));
+  const capRef = res[0] && res[0] !== 'overlay' ? res[0].cap : 700;
+  const size = 96, base = 118;
+  const sz = (r) => size * capRef / r.cap;
+  const t = (r, ch, cls) => { const e = svgText(r.fam, ch, sz(r), 150, base, cls); e.setAttribute('text-anchor', 'middle'); e.setAttribute('font-weight', r.weight);
+    if (r.vs) e.setAttribute('style', `font-optical-sizing:none;font-variation-settings:${r.vs}`); return e; };
+  const cell = (draw) => { const c = document.createElement('div'); const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); svg.setAttribute('viewBox', '0 0 300 150'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); draw(svg); c.appendChild(svg); return c; };
   for (const ch of GLYPHS) {
-    const c = document.createElement('div'); c.className = 'cell';
-    const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('viewBox', '0 0 100 120'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
-    const o = svgText(`'${oursFamily}'`, ch, 72, 50, 84, 'ours'); o.setAttribute('text-anchor', 'middle'); svg.appendChild(o);
-    if (r) { const f = svgText(`'${r.fam}'`, ch, 72 * scale, 50, 84, 'ref'); f.setAttribute('text-anchor', 'middle'); f.setAttribute('stroke-width', 0.8); svg.appendChild(f); }
-    c.appendChild(svg);
-    const s = document.createElement('small'); s.textContent = ch; c.appendChild(s);
-    $('grid').appendChild(c);
+    const row = document.createElement('div'); row.className = 'grow'; row.style.setProperty('--gc', 3);
+    const l = document.createElement('div'); l.className = 'gl'; l.textContent = ch; l.style.cursor = 'pointer'; l.title = 'Open in the glyph editor';
+    l.onclick = () => edOpen(ch, true);
+    row.appendChild(l);
+    for (const r of res) {
+      if (r === 'overlay') row.appendChild(cell((s) => { if (res[0] && res[0] !== 'overlay') s.appendChild(t(res[0], ch, 'ours')); if (res[1] && res[1] !== 'overlay') { const f = t(res[1], ch, 'ref'); f.setAttribute('stroke-width', 1); s.appendChild(f); } }));
+      else if (!r) row.appendChild(cell(() => {}));
+      else row.appendChild(cell((s) => s.appendChild(t(r, ch, 'ours'))));
+    }
+    g.appendChild(row);
   }
 }
 
 // ---------------------------------------------------------------- controls
 function syncControls() {
-  for (const k of ['width', 'tracking', 'xheight']) $(k).value = settings[k];
+  for (const k of SLIDERS) $(k).value = settings[k];
   $('family').value = settings.family;
-  $('v-width').textContent = settings.width + '%';
-  $('v-tracking').textContent = (settings.tracking > 0 ? '+' : '') + settings.tracking;
-  $('v-xheight').textContent = settings.xheight + '%';
+  const r1 = (v) => Math.round(v * 10) / 10;
+  for (const k of ['width', 'width_lc', 'width_uc', 'ascender', 'descender', 'overshoot_lc', 'overshoot_uc', 'round_lc', 'round_uc', 'width_n'])
+    $('v-' + k).textContent = settings[PER_WEIGHT[k]] ? 'per weight' : r1(settings[k]) + '%';
+  $('v-cap_weight').textContent = settings.cap_weight_masters ? 'per weight' : '+' + Math.round(settings.cap_weight);
+  $('v-round_space_lc').textContent = settings.round_space_lc_masters ? 'per weight' : r1(settings.round_space_lc);
+  for (const k of ['stem_x', 'stem_y']) $('v-' + k).textContent = settings[PER_WEIGHT[k]] ? 'per weight' : (settings[k] > 0 ? '+' : '') + Math.round(settings[k]);
+  $('square_dots').checked = !!settings.square_dots;
+  $('v-tracking').textContent = settings.tracking_masters ? 'per weight' : (settings.tracking > 0 ? '+' : '') + settings.tracking;
+  $('v-xheight').textContent = settings.xheight_masters ? 'per weight' : settings.xheight + '%';
   $('v-weight').textContent = weight;
   document.querySelectorAll('#alts .chip').forEach((b) => b.classList.toggle('on', settings.alternates.includes(b.dataset.tag)));
   document.querySelectorAll('#weights button').forEach((b) => b.classList.toggle('on', +b.dataset.w === weight));
 }
-function change(patch) { settings = { ...settings, ...patch }; store.set('fontlab.settings', settings); syncControls(); rebuild(); }
+function change(patch) { settings = { ...settings, ...patch }; store.set('fontlab.settings.v2', settings); syncControls(); rebuild(); }
 
 for (const [tag, sample] of ALTS) {
   const b = document.createElement('button'); b.className = 'chip'; b.dataset.tag = tag;
@@ -393,16 +999,31 @@ for (const [tag, sample] of ALTS) {
 }
 for (const w of WEIGHTS) {
   const b = document.createElement('button'); b.textContent = w; b.dataset.w = w;
-  b.onclick = () => { weight = w; store.set('fontlab.weight', w); syncControls(); rebuild(); };
+  b.title = NM_FOR[w] ? `Compare with Neue Montreal ${NM_FOR[w]}` : 'No Neue Montreal file at this weight';
+  if (!NM_FOR[w]) b.style.opacity = 0.5;
+  b.onclick = () => { weight = w; store.set('fontlab.weight.v2', w); matchRef(); syncControls(); rebuild(); };
   $('weights').appendChild(b);
 }
 let t;
-for (const k of ['width', 'tracking', 'xheight']) {
-  $(k).oninput = () => { settings[k] = +$(k).value; syncControls(); clearTimeout(t); t = setTimeout(() => change({}), 150); };
+for (const k of SLIDERS) {
+  $(k).oninput = () => {
+    settings[k] = +$(k).value;
+    if (PER_WEIGHT[k]) settings[PER_WEIGHT[k]] = null;  // one value replaces the per-weight ones
+    syncControls(); clearTimeout(t); t = setTimeout(() => change({}), 150);
+  };
 }
+$('square_dots').onchange = () => change({ square_dots: $('square_dots').checked });
+$('preset-nm').onclick = async () => {
+  try { const p = await (await fetch('neue-montreal-match.json', { cache: 'no-store' })).json(); change({ ...DEFAULTS, ...p, glyph_edits: settings.glyph_edits }); }
+  catch (e) { setStatus('Could not load the preset: ' + e.message); }
+};
+$('preset-sana').onclick = async () => {
+  try { const p = await (await fetch('sana-sans-match.json', { cache: 'no-store' })).json(); change({ ...DEFAULTS, ...p, glyph_edits: settings.glyph_edits }); }
+  catch (e) { setStatus('Could not load the preset: ' + e.message); }
+};
 $('family').onchange = () => change({ family: $('family').value.trim() || DEFAULTS.family });
-$('reset').onclick = () => change({ ...DEFAULTS, family: settings.family });
-for (const id of ['ov-text', 'ov-size', 'ov-match', 'show-ours', 'show-ref', 'show-bdo']) $(id).oninput = renderAll;
+$('reset').onclick = () => change({ ...DEFAULTS, family: settings.family, glyph_edits: settings.glyph_edits });
+for (const id of ['ov-text', 'ov-size', 'ov-match', 'show-ours', 'show-ref', 'show-bdo', 'show-bdo-cols', 'show-sf-cols', 'show-it-cols']) $(id).oninput = renderAll;
 
 const drop = $('drop');
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
@@ -433,6 +1054,16 @@ function download(blob, name) { const a = document.createElement('a'); a.href = 
 
 document.documentElement.style.setProperty('--f-bdo', 'BDO');
 syncControls();
+// Tell the user when the preset file is newer than the settings in this browser.
+fetch('neue-montreal-match.json', { cache: 'no-store' }).then((r) => r.json()).then((p) => {
+  // Only offer a newer Neue Montreal match while that preset is the one in use.
+  const show = () => { $('preset-new').hidden = settings.preset_rev === p.preset_rev || String(settings.preset_rev).startsWith('sana'); };
+  setTimeout(show, 1500);
+  $('preset-load').onclick = (e) => { e.preventDefault(); change({ ...DEFAULTS, ...p, glyph_edits: settings.glyph_edits }); show(); };
+  $('preset-nm').addEventListener('click', () => setTimeout(show, 800));
+  $('preset-sana').addEventListener('click', () => setTimeout(show, 800));
+}).catch(() => {});
+if (FRESH) fetch('neue-montreal-match.json').then((r) => r.json()).then((p) => change({ ...DEFAULTS, ...p })).catch(() => {});
 document.fonts.load(`500 16px BDO`).then(() => { renderCols(null); });
 loadRefs();
 boot();
